@@ -416,7 +416,7 @@ One file per pack: `src/games/<id>/content/<pack-id>.json`.
 | `decoration` | `none`, `tape`, `pushpin`, `planets`, `chalk-smudge` | Elements marked `data-feature`: the flash card and dialogs |
 | `icons` | `thin`, `regular`, `bold` | Every icon's line weight |
 
-Parts only paint: a test fails on any parts CSS that changes size, spacing or position, on decorations that could take space or taps, and on animation outside `prefers-reduced-motion: no-preference`. **For components:** a card uses `bg-card` so it gets the theme's surface; a card that's the focus of a screen gets `data-feature` for decorations; buttons use `Button`.
+Parts only paint: a test fails on any parts CSS that changes size, spacing or position, on decorations that could take space or taps, and on animation in a rule that doesn't start with `[data-motion='on']`, the app's Animations switch ([ADR 0022](decisions/0022-feedback.md)). **For components:** a card uses `bg-card` so it gets the theme's surface; a card that's the focus of a screen gets `data-feature` for decorations; buttons use `Button`.
 
 Tailwind's built-in palette is switched off, so classes like `bg-red-500` produce nothing; a test fails if any file uses one. A theme pull request is one JSON file. **Fonts** come from a list of system fonts and open-licensed (OFL) fonts bundled from npm; a font downloads only when text on the page uses it. Adding a font to the list is a code change. Game-specific skins (e.g. Mafia's werewolf names) are **content**, not themes.
 
@@ -430,7 +430,7 @@ Tailwind's built-in palette is switched off, so classes like `bg-red-500` produc
 - Every machine has a test that plays a full game from the initial phase to a final phase with a fixed seed, a test that `validateMachine(machine)` returns no problems, and tests for each guard and action.
 - A new runtime dependency must be justified in the pull request description. Prefer none.
 - Changes to `sdk/` or the content pack format need a decision record in `docs/decisions/`.
-- Mobile-first: works one-handed on a 360px-wide phone, tap targets ≥ 44px, respects `prefers-reduced-motion`, readable at arm's length.
+- Mobile-first: works one-handed on a 360px-wide phone, tap targets ≥ 44px, animates only with the Animations switch on (`motion-safe:`; on a first visit it follows the phone's reduced-motion setting, ADR 0022), readable at arm's length.
 - No `TODO` without a linked issue.
 - No secrets. The site is fully static and needs no environment variables to build or run. Never commit `.env*` files.
 

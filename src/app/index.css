@@ -3,6 +3,14 @@
 @import "./theme/parts.css";
 
 /*
+ * The Animations switch (ADR 0022). Tailwind's motion-safe: and motion-reduce: normally read the phone's
+ * reduced-motion setting, which a page can't change. Here they read data-motion on <html> instead, which the app
+ * sets from the player's choice (and, on a first visit, from that same phone setting).
+ */
+@custom-variant motion-safe (&:where([data-motion='on'], [data-motion='on'] *));
+@custom-variant motion-reduce (&:where([data-motion='off'], [data-motion='off'] *));
+
+/*
  * Theme tokens (standard §11). Every color, the corner radius, the fonts and the animation speed are CSS variables.
  * Their values come from the theme files in src/themes/: the app writes the chosen theme's values on <html>
  * (ADR 0010), so this file declares none of its own.

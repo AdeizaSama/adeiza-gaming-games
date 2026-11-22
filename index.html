@@ -14,6 +14,13 @@
           for (var name in look.attributes) document.documentElement.setAttribute(name, look.attributes[name])
         }
       } catch (error) {}
+      // Animations on or off, the same way (ADR 0022): the player's choice, or on a first visit the phone's setting.
+      // The app does it again once it starts (src/app/settings/deviceSetting.ts).
+      try {
+        var motion = localStorage.getItem('ku-zo-wasa:motion')
+        if (motion !== 'on' && motion !== 'off') motion = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on'
+        document.documentElement.setAttribute('data-motion', motion)
+      } catch (error) {}
     </script>
   </head>
   <body>

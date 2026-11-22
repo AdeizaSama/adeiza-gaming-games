@@ -4,7 +4,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 
 **Keep it in sync.** A pull request that adds, removes or changes a test updates this file in the same commit. The "Test" column is the test's name in the code, so you can search for it.
 
-**Counts:** 504 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
+**Counts:** 509 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
 
 | Area | File | Runtime tests | Compile-time checks |
 |---|---|---|---|
@@ -64,6 +64,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [Bundled fonts](#bundled-fonts) | `src/app/theme/fonts.test.ts` | 2 | |
 | [Theme picker](#theme-picker) | `src/app/theme/picker.test.tsx` | 2 | |
 | [Theme parts](#theme-parts) | `src/app/theme/parts.test.ts` | 4 | |
+| [Device settings](#device-settings) | `src/app/settings/deviceSetting.test.ts` | 5 | |
 | [UI components](#ui-components) | `src/ui/ui.test.tsx` | 8 | |
 | [Game session](#game-session) | `src/sdk/game/useGameSession.test.ts` | 9 | |
 | [Interaction primitives](#interaction-primitives) | `src/sdk/interactions/interactions.test.tsx` | 10 | |
@@ -931,10 +932,22 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 
 | # | Test | Feature | Input | Expected output | Why |
 |---|---|---|---|---|---|
-| 333 | passes paint: colors, gradients, edges, shadows, tilt, and decorations that take no space | `paintOnlyProblems` | A card with a gradient, border color, shadow, tilt and `position: relative`; a sized, absolute decoration; a fixed background layer animated inside the reduced-motion query; keyframes moving background and opacity | No problems | Everything a part needs to look like paper or glass is allowed. |
-| 334 | reports layout changes, decorations that could take space or taps, and motion that ignores reduced motion | `paintOnlyProblems` | A card setting padding, font size, border width and absolute position; a decoration that isn't absolute and takes taps; an animation outside the query; keyframes animating width | One message for each, in order | Each rule of ADR 0011 is checked, so the check on `parts.css` means something. |
-| 335 | only paints | `parts.css` | The file | No problems | A theme can't move, resize or crowd anything, or animate for players who asked their phone not to. |
+| 333 | passes paint: colors, gradients, edges, shadows, tilt, and decorations that take no space | `paintOnlyProblems` | A card with a gradient, border color, shadow, tilt and `position: relative`; a sized, absolute decoration; a fixed background layer animated under `[data-motion='on']`; keyframes moving background and opacity | No problems | Everything a part needs to look like paper or glass is allowed. |
+| 334 | reports layout changes, decorations that could take space or taps, and motion that ignores the Animations switch | `paintOnlyProblems` | A card setting padding, font size, border width and absolute position; a decoration that isn't absolute and takes taps; an animation, and a transition inside the old reduced-motion query, neither under `[data-motion='on']`; keyframes animating width | One message for each, in order | Each rule of ADR 0011 is checked, so the check on `parts.css` means something. |
+| 335 | only paints | `parts.css` | The file | No problems | A theme can't move, resize or crowd anything, or animate for players who switched animations off. |
 | 336 | has CSS for every option a theme can pick, except each part's plain default | `parts.css`, `themeParts` | Every option of surface, button, background and decoration | A selector like `[data-surface='paper']` for each | An option in the schema without CSS would let a theme pick a look that does nothing. |
+
+## Device settings
+
+`src/app/settings/deviceSetting.test.ts`, testing `src/app/settings/deviceSetting.ts` (ADR 0022): switches remembered on this device, and the Animations switch on the page.
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 522 | starts from its starting value, then from what was picked on this device | `deviceSetting` | Nothing saved; `off` saved; `maybe` saved | The starting value; off; the starting value | A first visit uses the phone's setting (or the default); a choice wins after that. |
+| 523 | remembers a change and tells every listener, until it stops listening | `set`, `subscribe` | Listen, set off, stop, set on | Off, saved as `off`, the listener called once | A switch flipped in a dialog changes the page behind it at once. |
+| 524 | still works with storage switched off: the choice just isn't remembered | Storage off | Reading and writing throw | The starting value; then off | Private browsing mustn't break a switch. |
+| 525 | writes data-motion on <html>, which the CSS reads | `applyMotion` | Off, then on | `data-motion="off"`, then `"on"` | `motion-safe:` and the theme parts' animations read this attribute. |
+| 526 | is put back by index.html before the app starts: the choice, or the phone's setting on a first visit | `index.html` | A phone set to reduce motion, nothing saved; then `on` saved | `off`; then `on` | The first paint already moves, or doesn't, as the player chose. |
 
 ## Theme tokens
 

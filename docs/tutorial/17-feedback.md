@@ -24,3 +24,20 @@
 ### How to verify
 
 Read the ADR.
+
+---
+
+## Step 2: An Animations setting the page can read
+
+**What:**
+
+- `src/app/settings/deviceSetting.ts`: `deviceSetting(key, starting)`, a switch remembered on this device as `on` or `off`, that tells every listener when it changes (React components read it with `use()`). `motion` is the first: on a first visit, what the phone's reduced-motion setting says.
+- `applyMotion` writes it on `<html>` as `data-motion`. `main.tsx` applies it at start and on every change; `index.html` does it before the first paint, like the theme.
+- `src/app/index.css`: Tailwind's `motion-safe:` and `motion-reduce:` redefined with `@custom-variant` to read `data-motion` instead of the phone's setting. Every existing `motion-safe:animate-pulse` and `motion-reduce:transition-none` follows the switch without changing.
+- `src/app/theme/parts.css`: the starfield drifts under `[data-motion='on'][data-background='starfield']` instead of inside `@media (prefers-reduced-motion: no-preference)`. The theme parts check (`paintOnly.ts`) now asks for that.
+
+**Why an attribute:** a web page can read the phone's reduced-motion setting but can't change it. CSS can read an attribute the page sets, so the attribute becomes the one place both the phone's setting and the player's choice end up.
+
+### How to verify
+
+`pnpm test src/app/settings src/app/theme`. Run `pnpm build` and search the CSS in `dist/assets/` for `prefers-reduced-motion`: there's none; `data-motion=on` is there instead.
