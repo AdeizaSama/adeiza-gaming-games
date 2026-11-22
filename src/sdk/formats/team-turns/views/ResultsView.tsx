@@ -1,12 +1,23 @@
 import type { MachineEvent } from '../../../machine/types'
+import { useFeedback } from '../../../feedback/feedback'
 import { Leaderboard, rank } from '../../../interactions/Leaderboard'
+import { useOnce } from '../../../interactions/useOnce'
 import type { TeamTurnsConfig } from '../config'
 import type { TeamTurnsViewProps } from './types'
 
-/** The format's default `results` view: who won, and the standings. In Free Play (ADR 0019), the player's score. */
+/**
+ * The format's default `results` view: who won, and the standings. In Free Play (ADR 0019), the player's score. It
+ * celebrates as it appears (ADR 0022), so a refresh on the results celebrates again.
+ */
 export function ResultsView<Item, Turn, Event extends MachineEvent, Config extends TeamTurnsConfig>({
   context,
 }: TeamTurnsViewProps<Item, Turn, Event, Config>) {
+  const { play, celebrate } = useFeedback()
+  // The end of the game (ADR 0022): a fanfare, and confetti for a winner, or for any score in Free Play.
+  useOnce(() => {
+    play('fanfare')
+    if (!context.config.solo || context.scores[0] > 0) celebrate()
+  })
   if (context.config.solo) {
     const score = context.scores[0]
     return (

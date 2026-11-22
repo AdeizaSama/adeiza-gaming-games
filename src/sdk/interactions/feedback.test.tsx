@@ -10,6 +10,8 @@ import { FlipCard } from './FlipCard'
 import { Handoff } from './Handoff'
 import { MultipleChoice } from './MultipleChoice'
 import { PickCard } from './PickCard'
+import { PromptCard } from './PromptCard'
+import { Review } from './Review'
 import { Summary } from './Summary'
 
 /** Draws `ui` with a spy for feedback, and returns the spy: `sounds()` lists every sound asked for. */
@@ -96,6 +98,23 @@ describe('feedback from the primitives (ADR 0022)', () => {
     expect(summary.sounds()).toEqual(['round-end'])
     await user.click(screen.getByRole('button', { name: 'Next' }))
     expect(summary.sounds()).toEqual(['round-end', 'tap'])
+  })
+
+  it('PromptCard and Review: an answer ticked on chimes and bounces, ticked off clicks; a review change clicks', async () => {
+    const user = userEvent.setup()
+    const board = (on: boolean) => <PromptCard prompt="Fruits" answers={[{ text: 'Mango', on }]} onToggle={() => {}} />
+    const prompt = withFeedback(board(false))
+    await user.click(screen.getByRole('button', { name: 'Mango' }))
+    prompt.rerender(board(true))
+    expect(screen.getByRole('button', { name: 'Mango' }).className).toContain('motion-safe:animate-pop')
+    await user.click(screen.getByRole('button', { name: 'Mango' }))
+    expect(prompt.sounds()).toEqual(['correct', 'tap'])
+    prompt.rerender(null)
+
+    const review = withFeedback(<Review title="Lions" rows={[{ text: 'Gala', result: 'Got it', tone: 'good' }]} onToggle={() => {}} onDone={() => {}} />)
+    await user.click(screen.getByRole('button', { name: 'Adjust' }))
+    await user.click(screen.getByRole('button', { name: /Gala/ }))
+    expect(review.sounds()).toEqual(['tap'])
   })
 
   describe('Countdown', () => {

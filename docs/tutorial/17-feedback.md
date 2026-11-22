@@ -129,3 +129,19 @@ The Countdown's own `navigator.vibrate(300)` is gone: the app's feedback buzzes 
 ### How to verify
 
 `pnpm test src/sdk/interactions/feedback.test.tsx`. Move `play(...)` in `MultipleChoice` into the render, and the "after a refresh" test fails.
+
+---
+
+## Step 8: The board, the review and the results
+
+**What:**
+
+- `PromptCard` (Name Ten's board): an answer ticked on chimes `correct` and bounces; ticked off, a `tap`.
+- `Review` (Charades and Name Ten): changing a card's result clicks.
+- The format's `ResultsView`: a `fanfare` and `celebrate()` as it appears, once (`useOnce`). In Free Play, confetti only for a score above 0.
+
+Every game's own views were checked: Charades, Trivia Night and Pairs play entirely through primitives (`FlashCard`, `MultipleChoice`, `FlipCard`, `PickCard`, `Countdown`), so they have their feedback already. Their own plain buttons (Lock in, Continue, Next question) stay quiet: a click on every button would bury the sounds that mean something.
+
+### How to verify
+
+`pnpm test src/sdk`. Play a Free Play round of French Match-Up to the end with Animations on: confetti from both bottom corners.

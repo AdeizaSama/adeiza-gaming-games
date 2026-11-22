@@ -4,7 +4,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 
 **Keep it in sync.** A pull request that adds, removes or changes a test updates this file in the same commit. The "Test" column is the test's name in the code, so you can search for it.
 
-**Counts:** 536 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
+**Counts:** 539 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
 
 | Area | File | Runtime tests | Compile-time checks |
 |---|---|---|---|
@@ -73,7 +73,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [Game session](#game-session) | `src/sdk/game/useGameSession.test.ts` | 9 | |
 | [Feedback](#feedback) | `src/sdk/feedback/feedback.test.tsx` | 3 | |
 | [Interaction primitives](#interaction-primitives) | `src/sdk/interactions/interactions.test.tsx` | 9 | |
-| [Primitive feedback](#primitive-feedback) | `src/sdk/interactions/feedback.test.tsx` | 8 | |
+| [Primitive feedback](#primitive-feedback) | `src/sdk/interactions/feedback.test.tsx` | 9 | |
 | [Summary and Leaderboard](#summary-and-leaderboard) | `src/sdk/interactions/summary.test.tsx` | 5 | |
 | [Review](#review) | `src/sdk/interactions/review.test.tsx` | 3 | |
 | [PromptCard](#promptcard) | `src/sdk/interactions/promptcard.test.tsx` | 3 | |
@@ -83,7 +83,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [A pause after time runs out](#a-pause-after-time-runs-out) | `src/sdk/interactions/settle.test.tsx` | 3 | |
 | [Markdown](#markdown) | `src/sdk/interactions/markdown.test.ts` | 5 | |
 | [Instruction](#instruction) | `src/sdk/interactions/instruction.test.tsx` | 3 | |
-| [Team-turns views](#team-turns-views) | `src/sdk/formats/team-turns/views/views.test.tsx` | 5 | |
+| [Team-turns views](#team-turns-views) | `src/sdk/formats/team-turns/views/views.test.tsx` | 7 | |
 | [Game screen](#game-screen) | `src/app/play/GameScreen.test.tsx` | 3 | |
 | [Playing Name Ten](#playing-name-ten) | `src/app/play/nameTen.test.tsx` | 1 | |
 | [Playing Pairs](#playing-pairs) | `src/app/play/pairs.test.tsx` | 1 | |
@@ -1078,6 +1078,7 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 | 552 | Handoff and Summary: the turn starts with its sound; a summary stings once as it appears, and clicks on Next | `Handoff`, `Summary` | Start; a summary drawn twice, then Next | `turn-start`, the name popping in; `round-end` once; then `tap` | A turn has a start and an end players can hear. |
 | 553 | Countdown: ticks each second from warnAt, and sounds time up when it runs out while showing | `Countdown` | 13 s, warn at 3; 9 s pass; 4 more | Nothing; then three ticks and `time-up` | The last seconds are heard as well as seen. |
 | 554 | Countdown: ends a turn that was already over when it appeared, as after a refresh, in silence | `Countdown` | Ends at 5 s, shown at 10 s | `onTimeUp` once; no sound | A reopened game doesn't buzz at players. |
+| 555 | PromptCard and Review: an answer ticked on chimes and bounces, ticked off clicks; a review change clicks | `PromptCard`, `Review` | Tick Mango on, then off; Adjust a review and tap a card | `correct`, Mango bouncing, then `tap`; `tap` | The judge's ticks are heard across the room. |
 
 ## Summary and Leaderboard
 
@@ -1184,6 +1185,8 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 | 210 | turn summary: shows the turn's points, and Next, or See results after the last turn | `TurnSummaryView` | Round 1; then round 2 (the last turn) | "scored 3 points" and Next (sends `next`); then See results | The button says where `next` will go, using the format's own `turnsRemaining`. |
 | 377 | turn summary: every team's score so far, this turn included, and the rounds each has played | `standingsOf` | Lions, Eagles, Hawks: round 2, Eagles just scored 4 on 5; then the first turn, 3 points | Lions 6 (2 played), Eagles 9 (2, current), Hawks 2 (1); then 3/1, 0/0, 0/0 | Teams play in order, so the round counts for the team that just played and everyone before it; this turn's points show before the format banks them (ADR 0013). |
 | 211 | results: names the winner, or says it's a tie | `ResultsView` | Scores 5 and 8; then 6 and 6 | "Eagles won!"; then "It's a tie!" | A draw needs its own headline. |
+| 556 | the results celebrate with a fanfare and confetti, once, as they appear | `ResultsView` | Results drawn, then drawn again | `fanfare` once; confetti once | The end of a game should feel like one (ADR 0022). |
+| 557 | the results celebrate in Free Play, with confetti only for a score above nothing | `ResultsView`, solo | Free Play scoring 0; then 3 | Fanfare, no confetti; then confetti | Confetti for nothing would feel like mockery. |
 
 ## Playing Name Ten
 

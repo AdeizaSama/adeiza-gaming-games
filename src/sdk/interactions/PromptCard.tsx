@@ -1,5 +1,7 @@
 import { Check } from 'lucide-react'
 import { Button } from '../../ui/button'
+import { cn } from '../../ui/cn'
+import { useFeedback } from '../feedback/feedback'
 
 export interface PromptAnswer {
   text: string
@@ -29,6 +31,7 @@ export interface PromptCardProps {
  */
 export function PromptCard({ label = 'Category', prompt, answers, onToggle }: PromptCardProps) {
   const got = answers.filter((answer) => answer.on).length
+  const { play } = useFeedback()
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       {/* data-feature: the theme's decorations go on this card (ADR 0011). */}
@@ -46,8 +49,12 @@ export function PromptCard({ label = 'Category', prompt, answers, onToggle }: Pr
             <Button
               variant={answer.on ? 'success' : 'outline'}
               aria-pressed={answer.on}
-              className="h-full w-full justify-between gap-1 px-3 text-left leading-tight"
-              onClick={() => onToggle(index)}
+              // An answer ticked on bounces and chimes; ticked off, a click (ADR 0022).
+              className={cn('h-full w-full justify-between gap-1 px-3 text-left leading-tight', answer.on && 'motion-safe:animate-pop')}
+              onClick={() => {
+                play(answer.on ? 'tap' : 'correct')
+                onToggle(index)
+              }}
             >
               <span className="min-w-0 break-words">{answer.text}</span>
               {answer.on && <Check aria-hidden className="size-4 shrink-0" />}

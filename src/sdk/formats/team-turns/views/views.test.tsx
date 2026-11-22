@@ -2,6 +2,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
+import { FeedbackProvider } from '../../../feedback/feedback'
 import type { TeamTurnsContext } from '../rules'
 import { HandoffView } from './HandoffView'
 import { ResultsView } from './ResultsView'
@@ -25,6 +26,38 @@ function context(changes: Partial<Context> = {}): Context {
 }
 
 const points = (turn: { got: number }) => turn.got
+
+describe('the results celebrate (ADR 0022)', () => {
+  const results = (ctx: Context) => {
+    const feedback = { play: vi.fn(), celebrate: vi.fn() }
+    const view = render(
+      <FeedbackProvider value={feedback}>
+        <ResultsView context={ctx} send={() => {}} points={points} />
+      </FeedbackProvider>,
+    )
+    return { feedback, view }
+  }
+
+  it('with a fanfare and confetti, once, as they appear', () => {
+    const { feedback, view } = results(context({ scores: [5, 8] }))
+    view.rerender(
+      <FeedbackProvider value={feedback}>
+        <ResultsView context={context({ scores: [5, 8] })} send={() => {}} points={points} />
+      </FeedbackProvider>,
+    )
+    expect(feedback.play.mock.calls).toEqual([['fanfare']])
+    expect(feedback.celebrate).toHaveBeenCalledOnce()
+  })
+
+  it('in Free Play, with confetti only for a score above nothing', () => {
+    const solo = (score: number) => context({ config: { teams: ['You'], rounds: 1, seconds: 60, packs: ['test'], tags: [], solo: true }, scores: [score], current: 0 })
+    const none = results(solo(0))
+    expect(none.feedback.play).toHaveBeenCalledWith('fanfare')
+    expect(none.feedback.celebrate).not.toHaveBeenCalled()
+    none.view.unmount()
+    expect(results(solo(3)).feedback.celebrate).toHaveBeenCalledOnce()
+  })
+})
 
 describe('team-turns default views in Free Play', () => {
   const solo = (changes: Partial<Context> = {}) =>
