@@ -53,3 +53,18 @@ Read the ADR.
 ### How to verify
 
 `pnpm test src/app/theme/picker.test.tsx`. Run `pnpm dev`, pick Space Travel, open Theme and switch Animations off: the stars stop drifting behind the dialog.
+
+---
+
+## Step 4: How the SDK asks for feedback
+
+**What:** `src/sdk/feedback/feedback.tsx`:
+
+- `soundNames`: the ten sounds a primitive can ask for (tap, correct, wrong, skip, flip, tick, time-up, turn-start, round-end, fanfare). Each is a file the app will look for.
+- `useFeedback()` gives `play(name)` and `celebrate()`. With no `FeedbackProvider` around, both do nothing.
+
+**Why a context:** primitives live in the SDK, which can't read storage or know about the app's switches (standard §9). A context lets a primitive say "this was right" and leaves what that sounds like to whoever is listening. Tests and games get silence for free; a test that wants to check a sound gives its own provider with a spy.
+
+### How to verify
+
+`pnpm test src/sdk/feedback`.

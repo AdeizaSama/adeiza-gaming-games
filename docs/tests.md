@@ -4,7 +4,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 
 **Keep it in sync.** A pull request that adds, removes or changes a test updates this file in the same commit. The "Test" column is the test's name in the code, so you can search for it.
 
-**Counts:** 510 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
+**Counts:** 513 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
 
 | Area | File | Runtime tests | Compile-time checks |
 |---|---|---|---|
@@ -67,6 +67,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [Device settings](#device-settings) | `src/app/settings/deviceSetting.test.ts` | 5 | |
 | [UI components](#ui-components) | `src/ui/ui.test.tsx` | 8 | |
 | [Game session](#game-session) | `src/sdk/game/useGameSession.test.ts` | 9 | |
+| [Feedback](#feedback) | `src/sdk/feedback/feedback.test.tsx` | 3 | |
 | [Interaction primitives](#interaction-primitives) | `src/sdk/interactions/interactions.test.tsx` | 10 | |
 | [Summary and Leaderboard](#summary-and-leaderboard) | `src/sdk/interactions/summary.test.tsx` | 5 | |
 | [Review](#review) | `src/sdk/interactions/review.test.tsx` | 3 | |
@@ -977,6 +978,16 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 | 187 | uses theme colors for its variant, and lets the caller adjust it | Button | `variant="success"`, `className="w-full"` | Classes include `bg-success` and `w-full` | Variants come from tokens; screens can still size buttons. |
 | 188 | is a text field that can be found by its label and typed into | Input | Labelled "Team 1", type `Lions` | Found by its label; value `Lions` | Team names are typed here; a field without a usable label is invisible to screen readers. |
 | 242 | opens as a modal with its title and buttons, and asks to close on a tap outside it | Dialog | Closed; then open, titled "Quit this game?"; tap its button; tap outside | No dialog; then a dialog by that name, with a description marked `data-feature` for decorations, and unable to scroll sideways; `onClose` not called for the button, called once for the outside tap | The browser's `<dialog>` is opened by a method, not an attribute: the component must turn the `open` prop into calls. A tap outside is a natural "never mind". |
+
+## Feedback
+
+`src/sdk/feedback/feedback.test.tsx`, testing `src/sdk/feedback/feedback.tsx` (ADR 0022): how primitives ask for sounds and celebrations. Screen tests (happy-dom).
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 528 | is silent with no provider: asking for it does nothing and never throws | `useFeedback` | A button asking for `correct` and a celebration, tapped with no provider | Nothing happens; no error | Games and their tests run without the app's sounds. |
+| 529 | goes to the provider's feedback when there is one | `FeedbackProvider` | The same button inside a provider with spies | `play('correct')`; `celebrate()` once | The app decides what a sound means; the primitive only asks. |
+| 530 | names each sound once, as a file name | `soundNames` | The list | No repeats; each lowercase words joined by hyphens | Each name is a file in `public/sounds/`. |
 
 ## Game session
 
