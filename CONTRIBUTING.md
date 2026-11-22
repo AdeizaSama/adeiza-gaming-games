@@ -78,7 +78,7 @@ Cards in the library show a picture, found by its file name in the game's `image
 
 WebP is best; AVIF, PNG and JPEG work too. Cards are 4:3 in the grid and square when featured on the home page, cut to fit from the middle: 1200×900 covers both, as long as the subject sits in the middle. Keep each file under about 100 KB. Illustrations work better than photos at card size; no real people, logos or brands.
 
-Use a picture you made, or one whose license lets anyone reuse it (CC0 or CC BY), and add a line for it to the folder's `CREDITS.md`: the file, where it's from, its license and its author. Without a picture, a card shows the game's icon on the theme's colors, so a picture is never required. `pnpm test` fails for a file named after nothing (a typo in the variant id). See [ADR 0021](docs/decisions/0021-library-pages.md).
+Use a picture you made, or one whose license lets anyone reuse it (CC0 or CC BY), and add a line for it to the folder's `CREDITS.md`: the file, where it's from, its license and its author. A picture made with an AI image tool is fine if the tool's terms let you use what it makes: name the tool as its source and release it as CC0 1.0, as the shipped pictures are. Without a picture, a card shows the game's icon on the theme's colors, so a picture is never required. `pnpm test` fails for a file named after nothing (a typo in the variant id). See [ADR 0021](docs/decisions/0021-library-pages.md).
 
 ### Add a sound (no code)
 
