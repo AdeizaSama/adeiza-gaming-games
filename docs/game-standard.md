@@ -14,7 +14,7 @@ Changes to this standard, the SDK (`src/sdk/`) or the content pack format need a
 |---|---|---|---|
 | **Format** | The outer loop: how turns, rounds and scoring flow ([§7](#7-formats)) | `team-turns`, `host-led` | Core maintainers, rarely |
 | **Game** | What happens inside a turn: interaction, events, scoring rules, content shape | Charades, Name Ten, Trivia Night, Pairs | Developers |
-| **Variant** | Settings + content only. Same rules. A JSON file; what Browse lists ([ADR 0018](decisions/0018-variants.md)) | "Naija Charades (Back to School Edition)", "Masculin ou féminin ?" | Anyone, no code |
+| **Variant** | Settings + content only. Same rules. A JSON file; what Browse lists ([ADR 0018](decisions/0018-variants.md)) | "Charades: Back to School", "Masculin ou féminin ?" | Anyone, no code |
 
 A format is the outer loop, a game fills in the turn, and a variant fills in the settings and content. Name Ten is not a Charades variant: its turn is different, so it's a separate game in the same format. Masculin ou féminin ? is a Trivia Night variant: the same turn, with its own pack and defaults. In code and docs, say **Game** (`defineGame`).
 

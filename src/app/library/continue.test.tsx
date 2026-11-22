@@ -60,7 +60,7 @@ describe('continuing a saved game', () => {
     expect(summarizeSave()).toMatchObject({ status: 'ok', summary: { variant: { id: 'naija-back-to-school' } } })
     unmount()
     renderAt('/') // coming back to the home page later
-    expect(screen.getByRole('link', { name: /Continue Naija Charades \(Back to School Edition\)/ })).toBeDefined()
+    expect(screen.getByRole('link', { name: /Continue Charades: Back to School/ })).toBeDefined()
   })
 
   it('offers nothing to continue for a finished game', () => {
