@@ -14,7 +14,7 @@ Short documents that record a decision about the project's contracts: the Game S
 | [0008](0008-settings-and-presets.md) | Game settings and presets on setup | Accepted; amended by 0018 (presets replaced by variants) |
 | [0009](0009-rules.md) | Rules | Accepted |
 | [0010](0010-theme-files.md) | Theme files | Accepted |
-| [0011](0011-theme-parts.md) | Theme parts | Accepted |
+| [0011](0011-theme-parts.md) | Theme parts | Accepted; amended by 0022 (animations follow the app's switch) |
 | [0012](0012-name-ten.md) | Name Ten: an answer board and a judge | Accepted |
 | [0013](0013-fit-the-screen-and-standings.md) | A board that fits the screen, and standings after every turn | Accepted |
 | [0014](0014-a-phase-before-the-turn.md) | A phase before the turn | Accepted; amends 0004 |
@@ -25,6 +25,7 @@ Short documents that record a decision about the project's contracts: the Game S
 | [0019](0019-free-play.md) | Free Play | Accepted; amends 0004 |
 | [0020](0020-pairs.md) | Pairs: flip cards, match-up and odd-one-out | Accepted |
 | [0021](0021-library-pages.md) | Library pages: home, browse, custom, categories and images | Accepted |
+| [0022](0022-feedback.md) | Feedback: sound, motion and celebration | Accepted; amends 0011 (motion rule) |
 
 ## Writing one
 
