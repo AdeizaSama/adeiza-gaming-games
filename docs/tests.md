@@ -4,7 +4,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 
 **Keep it in sync.** A pull request that adds, removes or changes a test updates this file in the same commit. The "Test" column is the test's name in the code, so you can search for it.
 
-**Counts:** 539 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
+**Counts:** 540 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
 
 | Area | File | Runtime tests | Compile-time checks |
 |---|---|---|---|
@@ -65,7 +65,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [Theme picker](#theme-picker) | `src/app/theme/picker.test.tsx` | 3 | |
 | [Theme parts](#theme-parts) | `src/app/theme/parts.test.ts` | 4 | |
 | [Device settings](#device-settings) | `src/app/settings/deviceSetting.test.ts` | 5 | |
-| [Sound player](#sound-player) | `src/app/feedback/soundPlayer.test.ts` | 3 | |
+| [Sound player](#sound-player) | `src/app/feedback/soundPlayer.test.ts` | 4 | |
 | [App feedback](#app-feedback) | `src/app/feedback/appFeedback.test.ts` | 3 | |
 | [Sound button](#sound-button) | `src/app/feedback/soundToggle.test.tsx` | 8 | |
 | [Feedback animations](#feedback-animations) | `src/app/feedback/animations.test.ts` | 2 | |
@@ -962,6 +962,7 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 
 | # | Test | Feature | Input | Expected output | Why |
 |---|---|---|---|---|---|
+| 558 | are each listed in public/sounds/README.md, the list of files to add | The sound list | `soundNames`; the README's table | The same names, in the same order | Whoever adds the sounds works from that list; it can't drift from the code. |
 | 531 | loads nothing until the first sound, then every sound once, and plays the one asked for | Loading | Make a player; play `correct`; then `flip` and `correct` | No fetch; then every sound fetched once and `correct` played; then three played, still one fetch each | Phones start audio only from a tap; later sounds must play at once. |
 | 532 | stays silent, without an error, for a missing file or one that isn't audio | Missing files | `wrong` (404) and `tap` (the app's page) | Nothing played, nothing thrown | Until the sound files are added, the app is silent, not broken. |
 | 533 | wakes a suspended context on a tap, and does nothing at all where there's no Web Audio | Suspended, none | A suspended context; then no Web Audio | `resume()` called; then no fetch | Phones suspend audio until a tap; tests and old browsers have none. |

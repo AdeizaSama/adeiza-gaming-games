@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { soundNames } from '../../sdk/feedback/feedback'
+import readme from '../../../public/sounds/README.md?raw'
 import { soundPlayer, soundUrl } from './soundPlayer'
 
 /** A stand-in for Web Audio: decodes "audio" text, refuses anything else, and records what it played. */
@@ -31,6 +32,13 @@ function fakeFetch() {
 }
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0))
+
+describe('the sound files', () => {
+  it('are each listed in public/sounds/README.md, the list of files to add', () => {
+    const listed = [...readme.matchAll(/^\| `([a-z-]+)\.mp3` \|/gm)].map(([, name]) => name)
+    expect(listed).toEqual([...soundNames])
+  })
+})
 
 describe('soundPlayer', () => {
   it('loads nothing until the first sound, then every sound once, and plays the one asked for', async () => {

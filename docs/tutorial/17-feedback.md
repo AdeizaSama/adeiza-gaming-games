@@ -145,3 +145,45 @@ Every game's own views were checked: Charades, Trivia Night and Pairs play entir
 ### How to verify
 
 `pnpm test src/sdk`. Play a Free Play round of French Match-Up to the end with Animations on: confetti from both bottom corners.
+
+---
+
+## Step 9: The sound list, credits and docs
+
+**What:**
+
+- `public/sounds/README.md`: the ten files to add, when each plays, how long it should be and what to look for; the format (MP3, mono, 96–128 kbps, silence trimmed) and where to find CC0 sounds. A test fails if the table and `soundNames` disagree. `public/sounds/CREDITS.md`: an empty table for the files' sources and licenses.
+- `src/games/*/images/CREDITS.md`: a line for each picture, its source, license and author still to be filled in.
+- The standard's §6 (feedback: ask in the tap's handler; `motion-safe:` classes) and §9 (`sdk/feedback/`, `public/sounds/`); CONTRIBUTING's "Add a sound (no code)"; README's license section.
+
+Files in `public/` are served as they are, at the same path: `public/sounds/correct.mp3` is `/sounds/correct.mp3`. No build step touches them, which is why the code can name them before they exist.
+
+### How to verify
+
+`pnpm test`. Drop any short MP3 into `public/sounds/` as `correct.mp3`, run `pnpm dev`, and answer a Trivia question right.
+
+---
+
+## Chapter summary
+
+| Step | What | SDK change? |
+|---|---|---|
+| 1 | ADR 0022: feedback | |
+| 2 | An Animations setting the page can read (`data-motion`) | |
+| 3 | The Animations switch in the Theme dialog | |
+| 4 | `useFeedback`: how the SDK asks | Yes: `src/sdk/feedback/` |
+| 5 | Sound with Web Audio, buzzes, and a Sound button on every page | |
+| 6 | Shake, pop, flip and pop-in; confetti | |
+| 7 | The primitives answer taps | Yes: primitives' taps, `useOnce` |
+| 8 | Name Ten's board, reviews, and the results celebrate | Yes: `PromptCard`, `Review`, `ResultsView` |
+| 9 | The sound list, credits and docs | |
+
+Also: one commit fixing four tests that still used the Back to School variants' old names.
+
+**What we learned:**
+
+- Feedback belongs to the moment something happens, not to what's on screen: a saved game redraws its last screen, and anything tied to drawing replays.
+- When a setting must reach CSS and the platform's own setting can't be changed, an attribute on `<html>` is the meeting point; redefining Tailwind's variants kept every existing class working.
+- A host that answers missing files with the app's page means "the file exists" can't be checked by status; decoding is the real test.
+
+**Tests:** 540 runtime tests and 31 compile-time checks.
