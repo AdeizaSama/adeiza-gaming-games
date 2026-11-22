@@ -112,13 +112,4 @@ describe('Countdown', () => {
     act(() => vi.advanceTimersByTime(5_000))
     expect(timer().className).toContain('text-warning')
   })
-
-  it('vibrates when time runs out, on phones that can', () => {
-    const vibrate = vi.fn(() => true)
-    vi.stubGlobal('navigator', { ...navigator, vibrate })
-    render(<Countdown endsAt={1_000} onTimeUp={() => {}} />)
-    act(() => vi.advanceTimersByTime(1_000))
-    expect(vibrate).toHaveBeenCalledTimes(1)
-    vi.unstubAllGlobals()
-  })
 })

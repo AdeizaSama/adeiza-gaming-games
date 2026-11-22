@@ -1,5 +1,6 @@
 import { Button } from '../../ui/button'
 import { cn } from '../../ui/cn'
+import { useFeedback } from '../feedback/feedback'
 import { textSize } from './FlashCard'
 
 export interface FlipCardProps {
@@ -23,12 +24,17 @@ export interface FlipCardProps {
  * Not yet on the left and Knew it on the right, like FlashCard's Skip and Got it.
  */
 export function FlipCard({ label, front, back, flipped, onFlip, onKnew, onNotYet }: FlipCardProps) {
+  const { play } = useFeedback()
   return (
     <div className="flex w-full flex-1 flex-col gap-6">
       {/* data-feature: the theme's decorations (tape, pins…) go on this card (ADR 0011). */}
       <div
         data-feature
-        className="flex flex-1 flex-col items-center justify-center gap-4 rounded-xl bg-card p-6 text-center text-card-foreground shadow-sm"
+        // The card turns over when it's flipped (ADR 0022).
+        className={cn(
+          'flex flex-1 flex-col items-center justify-center gap-4 rounded-xl bg-card p-6 text-center text-card-foreground shadow-sm',
+          flipped && 'motion-safe:animate-flip-in',
+        )}
       >
         {label && <p className="text-base font-medium tracking-wide text-muted-foreground uppercase">{label}</p>}
         <p className={cn(textSize(front), 'font-heading leading-tight font-bold text-balance break-words')}>{front}</p>
@@ -43,15 +49,35 @@ export function FlipCard({ label, front, back, flipped, onFlip, onKnew, onNotYet
       </div>
       {flipped ? (
         <div className="grid grid-cols-2 gap-4">
-          <Button size="lg" variant="outline" onClick={onNotYet}>
+          <Button
+            size="lg"
+            variant="outline"
+            onClick={() => {
+              play('skip')
+              onNotYet()
+            }}
+          >
             Not yet
           </Button>
-          <Button size="lg" variant="success" onClick={onKnew}>
+          <Button
+            size="lg"
+            variant="success"
+            onClick={() => {
+              play('correct')
+              onKnew()
+            }}
+          >
             Knew it
           </Button>
         </div>
       ) : (
-        <Button size="lg" onClick={onFlip}>
+        <Button
+          size="lg"
+          onClick={() => {
+            play('flip')
+            onFlip()
+          }}
+        >
           Show the answer
         </Button>
       )}

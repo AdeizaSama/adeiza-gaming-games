@@ -103,3 +103,29 @@ Read the ADR.
 ### How to verify
 
 `pnpm test src/app/feedback/animations.test.ts`. `pnpm build` lists a `confetti.module-….js` of its own.
+
+---
+
+## Step 7: The primitives answer back
+
+**What:** the shared primitives ask for feedback with `useFeedback()`, in their tap handlers:
+
+| Primitive | Sound | Motion |
+|---|---|---|
+| `MultipleChoice` | `correct` or `wrong` on the pick | the pick bounces or shakes |
+| `PickCard` | `tap` on a tile; on Check, `correct` if every pick is right, else `wrong` | after Check, right picks bounce and wrong ones shake |
+| `FlipCard` | `flip`; `correct` for Knew it; `skip` for Not yet | the card turns over |
+| `FlashCard` | `correct` for Got it; `skip` for Skip | each new word grows in |
+| `Handoff` | `turn-start` on Start | the team's name grows in |
+| `Summary` | `round-end` as it appears; `tap` on Next | |
+| `Countdown` | `tick` each second from the warning; `time-up` at zero | (its pulse, already there) |
+
+`src/sdk/interactions/useOnce.ts` runs something once when a screen first shows, even in React's development mode, which shows each component twice to check it. The summary's sting uses it; the results' fanfare will too.
+
+The Countdown's own `navigator.vibrate(300)` is gone: the app's feedback buzzes for `time-up`, and only with Sound on.
+
+**Why the tap and not the result:** `MultipleChoice` shows its result from `picked`, which the machine keeps. Play the sound when `picked` is set, and every refresh replays the last answer's buzz. In the tap handler, it plays once, when the player answers. The Countdown works the same way: a turn already over when the timer appears (a game reopened later) ends in silence.
+
+### How to verify
+
+`pnpm test src/sdk/interactions/feedback.test.tsx`. Move `play(...)` in `MultipleChoice` into the render, and the "after a refresh" test fails.

@@ -1,6 +1,7 @@
 import { Check, X } from 'lucide-react'
 import { Button } from '../../ui/button'
 import { cn } from '../../ui/cn'
+import { useFeedback } from '../feedback/feedback'
 
 export interface PickCardProps {
   /** A small line above the prompt, e.g. "Find their partners". */
@@ -45,6 +46,7 @@ export function pickResult(picked: readonly number[], answers: readonly number[]
  */
 export function PickCard({ label, prompts, options, need, picked, answers, checked, onPick, onCheck }: PickCardProps) {
   const full = picked.length >= need
+  const { play } = useFeedback()
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       {/* data-feature: the theme's decorations go on this card (ADR 0011). */}
@@ -72,8 +74,17 @@ export function PickCard({ label, prompts, options, need, picked, answers, check
                 aria-pressed={checked ? undefined : picked.includes(index)}
                 // Not `disabled`: that would fade the result. A tap that can't count does nothing.
                 aria-disabled={locked}
-                className={cn('h-full min-h-11 w-full gap-2 px-3 py-2 text-center leading-tight', extra)}
-                onClick={() => !locked && onPick(index)}
+                className={cn(
+                  'h-full min-h-11 w-full gap-2 px-3 py-2 text-center leading-tight',
+                  extra,
+                  // After Check, wrong picks shake and right ones bounce (ADR 0022).
+                  checked && picked.includes(index) && (answers.includes(index) ? 'motion-safe:animate-pop' : 'motion-safe:animate-shake'),
+                )}
+                onClick={() => {
+                  if (locked) return
+                  play('tap')
+                  onPick(index)
+                }}
               >
                 <span className="min-w-0 break-words">{option}</span>
                 {Icon && <Icon aria-label={result} className="size-4 shrink-0" />}
@@ -83,7 +94,15 @@ export function PickCard({ label, prompts, options, need, picked, answers, check
         })}
       </ul>
       {!checked && (
-        <Button size="lg" disabled={!full} onClick={onCheck}>
+        <Button
+          size="lg"
+          disabled={!full}
+          onClick={() => {
+            // Every pick right: the chime. Any wrong: the buzz.
+            play(picked.every((index) => answers.includes(index)) ? 'correct' : 'wrong')
+            onCheck()
+          }}
+        >
           Check
         </Button>
       )}

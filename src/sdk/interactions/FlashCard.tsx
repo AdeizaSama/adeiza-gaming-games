@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import { Button } from '../../ui/button'
 import { cn } from '../../ui/cn'
+import { useFeedback } from '../feedback/feedback'
 
 export interface FlashCardProps {
   /** What the team has to guess. */
@@ -50,6 +51,7 @@ export function textSize(text: string): string {
  * Skip is on the left and Got it on the right, where a right thumb rests: the more common tap is the easier one.
  */
 export function FlashCard({ text, hint, tone, icon: Icon, onGot, onSkip, gotLabel = 'Got it', skipLabel = 'Skip', skipDisabled = false }: FlashCardProps) {
+  const { play } = useFeedback()
   return (
     <div className="flex w-full flex-1 flex-col gap-6">
       {/* data-feature: the theme's decorations (tape, pins…) go on this card (ADR 0011). */}
@@ -68,13 +70,31 @@ export function FlashCard({ text, hint, tone, icon: Icon, onGot, onSkip, gotLabe
         ) : (
           hint && <p className="text-base font-medium tracking-wide text-muted-foreground uppercase">{hint}</p>
         )}
-        <p className={cn(textSize(text), 'font-heading leading-tight font-bold text-balance break-words')}>{text}</p>
+        {/* A new card's word grows in (ADR 0022): `key` makes React draw a fresh one for each word, so it animates again. */}
+        <p key={text} className={cn(textSize(text), 'font-heading leading-tight font-bold text-balance break-words motion-safe:animate-pop-in')}>
+          {text}
+        </p>
       </div>
       <div className="grid grid-cols-2 gap-4">
-        <Button size="lg" variant="outline" disabled={skipDisabled} onClick={onSkip}>
+        <Button
+          size="lg"
+          variant="outline"
+          disabled={skipDisabled}
+          onClick={() => {
+            play('skip')
+            onSkip()
+          }}
+        >
           {skipLabel}
         </Button>
-        <Button size="lg" variant="success" onClick={onGot}>
+        <Button
+          size="lg"
+          variant="success"
+          onClick={() => {
+            play('correct')
+            onGot()
+          }}
+        >
           {gotLabel}
         </Button>
       </div>

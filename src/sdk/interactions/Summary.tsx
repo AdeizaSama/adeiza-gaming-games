@@ -1,5 +1,7 @@
 import { Button } from '../../ui/button'
 import { cn } from '../../ui/cn'
+import { useFeedback } from '../feedback/feedback'
+import { useOnce } from './useOnce'
 import { useSettled } from './useSettled'
 
 export interface SummarySection {
@@ -43,6 +45,9 @@ export interface SummaryProps {
 export function Summary({ title, points, sections = [], standings = [], actionLabel = 'Next', onNext }: SummaryProps) {
   const shown = sections.filter((section) => section.items.length > 0)
   const settled = useSettled()
+  const { play } = useFeedback()
+  // The turn's sting as the summary appears (ADR 0022).
+  useOnce(() => play('round-end'))
   return (
     <section className="flex flex-1 flex-col gap-8 p-6">
       <header className="flex flex-col items-center gap-2 pt-8 text-center">
@@ -89,7 +94,15 @@ export function Summary({ title, points, sections = [], standings = [], actionLa
           </div>
         ))}
       </div>
-      <Button size="lg" className="w-full" disabled={!settled} onClick={onNext}>
+      <Button
+        size="lg"
+        className="w-full"
+        disabled={!settled}
+        onClick={() => {
+          play('tap')
+          onNext()
+        }}
+      >
         {actionLabel}
       </Button>
     </section>

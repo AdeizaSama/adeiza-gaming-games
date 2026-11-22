@@ -4,7 +4,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 
 **Keep it in sync.** A pull request that adds, removes or changes a test updates this file in the same commit. The "Test" column is the test's name in the code, so you can search for it.
 
-**Counts:** 529 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
+**Counts:** 536 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
 
 | Area | File | Runtime tests | Compile-time checks |
 |---|---|---|---|
@@ -72,7 +72,8 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [UI components](#ui-components) | `src/ui/ui.test.tsx` | 8 | |
 | [Game session](#game-session) | `src/sdk/game/useGameSession.test.ts` | 9 | |
 | [Feedback](#feedback) | `src/sdk/feedback/feedback.test.tsx` | 3 | |
-| [Interaction primitives](#interaction-primitives) | `src/sdk/interactions/interactions.test.tsx` | 10 | |
+| [Interaction primitives](#interaction-primitives) | `src/sdk/interactions/interactions.test.tsx` | 9 | |
+| [Primitive feedback](#primitive-feedback) | `src/sdk/interactions/feedback.test.tsx` | 8 | |
 | [Summary and Leaderboard](#summary-and-leaderboard) | `src/sdk/interactions/summary.test.tsx` | 5 | |
 | [Review](#review) | `src/sdk/interactions/review.test.tsx` | 3 | |
 | [PromptCard](#promptcard) | `src/sdk/interactions/promptcard.test.tsx` | 3 | |
@@ -1061,8 +1062,22 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 | 198 | calls onTimeUp once, when time runs out | Countdown | Ends at 3 s; check at 2.9 s, then at 7.9 s | Not called, then called once; shows 0 | `time_up` must be sent once, not on every tick after the end. |
 | 199 | calls onTimeUp straight away if the time has already passed | Countdown | Ends at 5 s, shown at 10 s | Called once immediately | A turn whose time ran out while the phone was locked (or, from chapter 05, before a refresh) ends at once. |
 | 200 | turns to the warning color from warnAt seconds left | Countdown | Ends at 15 s, warn at 10; after 5 s | No warning class, then `text-warning` | Players see time running out without reading the number. |
-| 201 | vibrates when time runs out, on phones that can | Countdown | A phone with `vibrate`; ends at 1 s | `vibrate` called once | The team acting may not be looking at the screen. |
 | 469 | shows a toned hint as a badge in that color with its icon, and outlines the card in it; a plain hint stays plain | `FlashCard` `tone`, `icon` | Gala, "Sing or hum it", primary, music icon; then "Category" with no tone | A badge in primary with the music icon, the card outlined in primary; then muted text and no outline | Cards that are played differently look different; Name Ten's category card doesn't change. |
+
+## Primitive feedback
+
+`src/sdk/interactions/feedback.test.tsx`, testing the sounds and animations of the primitives (ADR 0022). Screen tests (happy-dom), each inside a `FeedbackProvider` with a spy.
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 547 | MultipleChoice: right or wrong on the tap, a bounce or a shake on the pick, and nothing once answered | `MultipleChoice` | Tap a wrong option; tap another; then a fresh card, tap the right one | `wrong`, the pick shaking; nothing more; then `correct`, the pick bouncing | The phone answers the tap, once. |
+| 548 | MultipleChoice: a card drawn with its answer already picked, as after a refresh, makes no sound | Resume | A card with its pick | No sound | Feedback comes from taps, so a reopened game stays quiet. |
+| 549 | PickCard: a click for each tile, then right if every pick is, wrong if any isn't, and wrong picks shake | `PickCard` | Pick a wrong tile, Check; then the right one, Check | `tap`, `wrong`, the pick shaking; then `correct` | One verdict for the set, as the score is for the set. |
+| 550 | FlipCard: a flip, then right for Knew it and a skip for Not yet; the card turns once flipped | `FlipCard` | Show the answer; Knew it; Not yet | `flip`, `correct`, `skip`; the card with the flip animation | Turning a card should feel like turning a card. |
+| 551 | FlashCard: right for Got it, a skip for Skip, and each new word grows in | `FlashCard` | Got it; Skip | `correct`, `skip`; the word with the pop-in animation | Charades' pace: each card arrives, each answer is heard. |
+| 552 | Handoff and Summary: the turn starts with its sound; a summary stings once as it appears, and clicks on Next | `Handoff`, `Summary` | Start; a summary drawn twice, then Next | `turn-start`, the name popping in; `round-end` once; then `tap` | A turn has a start and an end players can hear. |
+| 553 | Countdown: ticks each second from warnAt, and sounds time up when it runs out while showing | `Countdown` | 13 s, warn at 3; 9 s pass; 4 more | Nothing; then three ticks and `time-up` | The last seconds are heard as well as seen. |
+| 554 | Countdown: ends a turn that was already over when it appeared, as after a refresh, in silence | `Countdown` | Ends at 5 s, shown at 10 s | `onTimeUp` once; no sound | A reopened game doesn't buzz at players. |
 
 ## Summary and Leaderboard
 

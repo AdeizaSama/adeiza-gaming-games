@@ -26,7 +26,7 @@ A primitive plays a sound (and, on phones that can, a short buzz) **when it's ta
 | `FlipCard` | Show the answer; Knew it; Not yet | `flip`; `correct`; `skip` | the card turns |
 | `FlashCard` | Got it; Skip | `correct`; `skip` | |
 | `Handoff` | Start | `turn-start` | the name pops in |
-| `Summary` | Next | `tap` | |
+| `Summary` | Next | `round-end` as it appears (once); `tap` on Next | |
 
 Two come from the clock, not a tap: `Countdown` ticks each second from the warning (10 seconds by default) and plays `time-up` at zero. And the results celebrate when they appear: `fanfare` and confetti. A refresh on the results screen celebrates again; we accept that.
 
