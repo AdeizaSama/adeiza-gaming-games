@@ -83,7 +83,7 @@ Read the ADR.
 
 **Why the host's missing file matters:** `vercel.json` sends every address that isn't a file to `index.html`, so `/sounds/correct.mp3` before it exists answers with the app's page and a success code. Checking the response isn't enough; decoding it fails, and that failure is what makes it silent.
 
-**Found on the way:** the pictures commit renamed two variants (Charades: Back to School, Name Ten: Back To School) and four tests still looked for the old names, so `main` was failing. Fixed in its own commit before this step.
+**Found on the way:** the pictures commit renamed two variants (Charades: Back to School, Name Ten: Back To School) and four tests still looked for the old names, so `main` was failing. Fixed in its own commit before this step; later, Name Ten's became "Back to School" too, to match.
 
 ### How to verify
 

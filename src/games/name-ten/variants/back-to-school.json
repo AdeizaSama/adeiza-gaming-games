@@ -1,7 +1,7 @@
 {
   "$schema": "../../../../schemas/variant.schema.json",
   "id": "back-to-school",
-  "name": "Name Ten: Back To School",
+  "name": "Name Ten: Back to School",
   "tagline": "Subjects, snacks and school days: name ten before the clock runs out.",
   "categories": ["party", "naija", "school"],
   "packs": ["back-to-school"],
