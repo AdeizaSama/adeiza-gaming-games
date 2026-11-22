@@ -41,3 +41,15 @@ Read the ADR.
 ### How to verify
 
 `pnpm test src/app/settings src/app/theme`. Run `pnpm build` and search the CSS in `dist/assets/` for `prefers-reduced-motion`: there's none; `data-motion=on` is there instead.
+
+---
+
+## Step 3: The Animations switch
+
+**What:** `src/app/theme/ThemePicker.tsx`: under the themes, an Animations switch ("Shakes, confetti and moving backgrounds."). A checkbox with `role="switch"`, so a screen reader says on or off. It reads `motion.use()` and sets `motion.set()`; `main.tsx` is already listening and changes `data-motion`.
+
+**Why in the Theme dialog:** how the app looks and how it moves are one decision for most players, and the dialog is already where it's made.
+
+### How to verify
+
+`pnpm test src/app/theme/picker.test.tsx`. Run `pnpm dev`, pick Space Travel, open Theme and switch Animations off: the stars stop drifting behind the dialog.

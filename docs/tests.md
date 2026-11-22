@@ -4,7 +4,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 
 **Keep it in sync.** A pull request that adds, removes or changes a test updates this file in the same commit. The "Test" column is the test's name in the code, so you can search for it.
 
-**Counts:** 509 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
+**Counts:** 510 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
 
 | Area | File | Runtime tests | Compile-time checks |
 |---|---|---|---|
@@ -62,7 +62,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [Theme tokens](#theme-tokens) | `src/app/theme.test.ts` | 6 | |
 | [Applying a theme](#applying-a-theme) | `src/app/theme/themes.test.tsx` | 4 | |
 | [Bundled fonts](#bundled-fonts) | `src/app/theme/fonts.test.ts` | 2 | |
-| [Theme picker](#theme-picker) | `src/app/theme/picker.test.tsx` | 2 | |
+| [Theme picker](#theme-picker) | `src/app/theme/picker.test.tsx` | 3 | |
 | [Theme parts](#theme-parts) | `src/app/theme/parts.test.ts` | 4 | |
 | [Device settings](#device-settings) | `src/app/settings/deviceSetting.test.ts` | 5 | |
 | [UI components](#ui-components) | `src/ui/ui.test.tsx` | 8 | |
@@ -925,6 +925,7 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 |---|---|---|---|---|---|
 | 329 | opens from the library header and lists every theme, with the one in use picked | Picker | Sunset picked; open the library; tap Theme | A "Theme" dialog listing every theme (Chalkboard, Space Travel, Sticky Notes, Sunrise, Sunset) with its description, in id order; Sunset picked | Players see every theme by name, and which one they're on. |
 | 330 | applies a theme as soon as it's tapped, and remembers it | Picker | Sunrise in use; tap Theme, then Sunset, then Done; open the library again and tap Theme | The page is Sunset (dark) straight away; the dialog closes; Sunset still picked | The theme shows behind the dialog, so players see it before they decide, and it stays picked. |
+| 527 | switches animations on and off from the same dialog, and remembers it | Animations switch | Animations on; open Theme; tap Animations | The switch on, then off; the setting off and saved as `off` | One place for how the app looks and moves (ADR 0022). |
 
 ## Theme parts
 
