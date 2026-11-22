@@ -88,3 +88,18 @@ Read the ADR.
 ### How to verify
 
 `pnpm test src/app/feedback`. Run `pnpm dev`: every page has the speaker button; on a phone, tap it on the play screen and it stays off on every other page.
+
+---
+
+## Step 6: The animations, and confetti
+
+**What:**
+
+- `src/app/index.css`: four keyframes, each a Tailwind `animate-…` utility: `shake` (a wrong pick, side to side), `pop` (a right pick, a small bounce), `flip-in` (a card turning to show its back), `pop-in` (a name growing in). Components use them as `motion-safe:animate-shake`, so they follow the Animations switch.
+- `src/app/feedback/confetti.ts`: two bursts from the bottom corners, with `canvas-confetti` (ISC license, 4.2 KB gzip). Imported with `import()` the first time it's needed, so Vite puts it in a file of its own that only the results screen loads. The app's `celebrate` now calls it, with Animations on.
+
+**Why only transform and opacity:** a phone can animate those on its graphics chip without working out the page's layout again, so they stay smooth on a cheap phone. A test reads `index.css` and fails on any keyframe that moves something else.
+
+### How to verify
+
+`pnpm test src/app/feedback/animations.test.ts`. `pnpm build` lists a `confetti.module-….js` of its own.

@@ -1,5 +1,6 @@
 import { motion, sound } from '../settings/deviceSetting'
 import { appFeedback } from './appFeedback'
+import { shootConfetti } from './confetti'
 import { soundPlayer } from './soundPlayer'
 
 /**
@@ -10,5 +11,5 @@ export const feedback = appFeedback({
   player: soundPlayer(),
   sound,
   motion,
-  confetti: () => {},
+  confetti: () => void shootConfetti(),
 })

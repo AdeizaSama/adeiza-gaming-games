@@ -4,7 +4,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 
 **Keep it in sync.** A pull request that adds, removes or changes a test updates this file in the same commit. The "Test" column is the test's name in the code, so you can search for it.
 
-**Counts:** 527 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
+**Counts:** 529 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
 
 | Area | File | Runtime tests | Compile-time checks |
 |---|---|---|---|
@@ -68,6 +68,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [Sound player](#sound-player) | `src/app/feedback/soundPlayer.test.ts` | 3 | |
 | [App feedback](#app-feedback) | `src/app/feedback/appFeedback.test.ts` | 3 | |
 | [Sound button](#sound-button) | `src/app/feedback/soundToggle.test.tsx` | 8 | |
+| [Feedback animations](#feedback-animations) | `src/app/feedback/animations.test.ts` | 2 | |
 | [UI components](#ui-components) | `src/ui/ui.test.tsx` | 8 | |
 | [Game session](#game-session) | `src/sdk/game/useGameSession.test.ts` | 9 | |
 | [Feedback](#feedback) | `src/sdk/feedback/feedback.test.tsx` | 3 | |
@@ -982,6 +983,15 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 |---|---|---|---|---|---|
 | 537–543 | is on /, /games, /custom, /charades, /charades/naija-back-to-school, /charades/rules and /chess | Every page | Each address | A Sound button, pressed (on) | Sound is never more than a tap away. Runs once per address (`it.each`). |
 | 544 | is on the play screen next to Quit, and switches sound off and on, remembered | Play screen | Start a game; tap Sound twice | Off, saved as `off`; then on | The play screen is where a quiet room needs it most. |
+
+## Feedback animations
+
+`src/app/feedback/animations.test.ts`, testing the keyframes in `src/app/index.css` and `src/app/feedback/confetti.ts` (ADR 0022).
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 545 | only move transform or opacity, and each has a Tailwind name | Keyframes | Every `@keyframes` in `index.css` | fade-in, shake, pop, flip-in, pop-in; only `transform` and `opacity`; an `--animate-…` for each | Phones animate those two without laying out the page again; a name is how components use them. |
+| 546 | shoots confetti in two bursts from the bottom corners, and gives up quietly if it can't | `shootConfetti` | A stand-in library; then one that fails to load | Two bursts, from bottom left and bottom right; then nothing thrown | Confetti is a bonus: a failure mustn't reach the results screen. |
 
 ## Theme tokens
 
