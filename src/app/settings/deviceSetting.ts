@@ -72,3 +72,6 @@ export const motion = deviceSetting('ku-zo-wasa:motion', phoneAllowsMotion)
 export function applyMotion(on: boolean, root: HTMLElement = globalThis.document.documentElement): void {
   root.setAttribute('data-motion', on ? 'on' : 'off')
 }
+
+/** Sound (ADR 0022): sounds and short buzzes. On by default: a party game in silence feels broken. */
+export const sound = deviceSetting('ku-zo-wasa:sound', () => true)

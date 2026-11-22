@@ -4,7 +4,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 
 **Keep it in sync.** A pull request that adds, removes or changes a test updates this file in the same commit. The "Test" column is the test's name in the code, so you can search for it.
 
-**Counts:** 513 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
+**Counts:** 527 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
 
 | Area | File | Runtime tests | Compile-time checks |
 |---|---|---|---|
@@ -65,6 +65,9 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [Theme picker](#theme-picker) | `src/app/theme/picker.test.tsx` | 3 | |
 | [Theme parts](#theme-parts) | `src/app/theme/parts.test.ts` | 4 | |
 | [Device settings](#device-settings) | `src/app/settings/deviceSetting.test.ts` | 5 | |
+| [Sound player](#sound-player) | `src/app/feedback/soundPlayer.test.ts` | 3 | |
+| [App feedback](#app-feedback) | `src/app/feedback/appFeedback.test.ts` | 3 | |
+| [Sound button](#sound-button) | `src/app/feedback/soundToggle.test.tsx` | 8 | |
 | [UI components](#ui-components) | `src/ui/ui.test.tsx` | 8 | |
 | [Game session](#game-session) | `src/sdk/game/useGameSession.test.ts` | 9 | |
 | [Feedback](#feedback) | `src/sdk/feedback/feedback.test.tsx` | 3 | |
@@ -950,6 +953,35 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 | 524 | still works with storage switched off: the choice just isn't remembered | Storage off | Reading and writing throw | The starting value; then off | Private browsing mustn't break a switch. |
 | 525 | writes data-motion on <html>, which the CSS reads | `applyMotion` | Off, then on | `data-motion="off"`, then `"on"` | `motion-safe:` and the theme parts' animations read this attribute. |
 | 526 | is put back by index.html before the app starts: the choice, or the phone's setting on a first visit | `index.html` | A phone set to reduce motion, nothing saved; then `on` saved | `off`; then `on` | The first paint already moves, or doesn't, as the player chose. |
+
+## Sound player
+
+`src/app/feedback/soundPlayer.test.ts`, testing `src/app/feedback/soundPlayer.ts` (ADR 0022) with a stand-in for Web Audio and the server.
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 531 | loads nothing until the first sound, then every sound once, and plays the one asked for | Loading | Make a player; play `correct`; then `flip` and `correct` | No fetch; then every sound fetched once and `correct` played; then three played, still one fetch each | Phones start audio only from a tap; later sounds must play at once. |
+| 532 | stays silent, without an error, for a missing file or one that isn't audio | Missing files | `wrong` (404) and `tap` (the app's page) | Nothing played, nothing thrown | Until the sound files are added, the app is silent, not broken. |
+| 533 | wakes a suspended context on a tap, and does nothing at all where there's no Web Audio | Suspended, none | A suspended context; then no Web Audio | `resume()` called; then no fetch | Phones suspend audio until a tap; tests and old browsers have none. |
+
+## App feedback
+
+`src/app/feedback/appFeedback.test.ts`, testing `src/app/feedback/appFeedback.ts` (ADR 0022): what a primitive's request does, by the Sound and Animations switches.
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 534 | plays sounds with Sound on, and buzzes for right, wrong and time up only | Sound on | correct, wrong, tap, time-up | All four played; buzzes of 30, 40-60-40 and 300 ms | A buzz for everything would numb; these three matter in a noisy room. |
+| 535 | is silent and still with Sound off, and follows the switch as it changes | Sound off | `correct` with Sound off; then on | Nothing; then played | Haptics follow the Sound switch (ADR 0022). |
+| 536 | celebrates with confetti only with Animations on, and survives a phone that can't vibrate | Celebrate | Animations off; on; a vibrate that throws | No confetti; confetti once; no error | Confetti is motion; a missing vibration must never break a tap. |
+
+## Sound button
+
+`src/app/feedback/soundToggle.test.tsx`, testing `src/app/feedback/SoundToggle.tsx` on every page (ADR 0022). Screen tests (happy-dom).
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 537–543 | is on /, /games, /custom, /charades, /charades/naija-back-to-school, /charades/rules and /chess | Every page | Each address | A Sound button, pressed (on) | Sound is never more than a tap away. Runs once per address (`it.each`). |
+| 544 | is on the play screen next to Quit, and switches sound off and on, remembered | Play screen | Start a game; tap Sound twice | Off, saved as `off`; then on | The play screen is where a quiet room needs it most. |
 
 ## Theme tokens
 

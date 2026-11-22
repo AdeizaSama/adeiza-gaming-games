@@ -10,6 +10,7 @@ import { useGameSession, type SessionOptions } from '../../sdk/game/useGameSessi
 import type { MachineEvent, MachineState } from '../../sdk/machine/types'
 import { Button } from '../../ui/button'
 import { Dialog } from '../../ui/dialog'
+import { SoundToggle } from '../feedback/SoundToggle'
 import { useWakeLock } from './useWakeLock'
 
 export interface GameScreenProps<
@@ -58,15 +59,19 @@ export function GameScreen<
     // Exactly the screen's height (ADR 0013): a view can fill what's left under the quit bar, like Name Ten's board, and
     // a taller one scrolls inside the area below, so the quit bar stays put.
     <main className="mx-auto flex h-dvh w-full max-w-md flex-col">
-      {/* Quit asks first: one stray tap mustn't end a game. Not on the results, which have their own buttons. */}
-      {!ended && (
-        <div className="flex px-2 pt-2">
+      {/* Quit asks first: one stray tap mustn't end a game. Not on the results, which have their own buttons. Sound
+          stays on the right, results included (ADR 0022). */}
+      <div className="flex items-center justify-between px-2 pt-2">
+        {!ended ? (
           <Button variant="ghost" onClick={() => setQuitting(true)}>
             <X aria-hidden className="size-5" />
             Quit
           </Button>
-        </div>
-      )}
+        ) : (
+          <span />
+        )}
+        <SoundToggle />
+      </div>
       <Dialog open={quitting} onClose={() => setQuitting(false)} title="Quit this game?" description="The scores will be lost.">
         <Button variant="destructive" onClick={onQuit}>
           Quit game

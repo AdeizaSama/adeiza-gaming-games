@@ -25,6 +25,7 @@ import {
   type SetupTab,
 } from './savedSetup'
 import { loadTeams, saveTeams } from './savedTeams'
+import { SoundToggle } from '../feedback/SoundToggle'
 import { backLink } from './backLink'
 
 /** The limits the schema allows (standard §7). */
@@ -125,10 +126,13 @@ export function SetupScreen<
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-8 p-6">
       <header className="flex flex-col gap-2">
-        <Link to={back.to} className="flex min-h-11 items-center gap-1 self-start text-muted-foreground">
-          <ChevronLeft aria-hidden className="size-5" />
-          {back.label}
-        </Link>
+        <div className="flex items-center justify-between">
+          <Link to={back.to} className="flex min-h-11 items-center gap-1 text-muted-foreground">
+            <ChevronLeft aria-hidden className="size-5" />
+            {back.label}
+          </Link>
+          <SoundToggle />
+        </div>
         <h1 className="text-4xl font-bold">{variant?.name ?? game.meta.name}</h1>
         <p className="text-lg text-muted-foreground">{variant?.tagline ?? game.meta.tagline}</p>
         <Link to={`/${game.meta.id}/rules`} state={{ fromSetup: true }} className="flex min-h-11 items-center gap-2 self-start font-semibold text-primary">

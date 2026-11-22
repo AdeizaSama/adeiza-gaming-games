@@ -68,3 +68,23 @@ Read the ADR.
 ### How to verify
 
 `pnpm test src/sdk/feedback`.
+
+---
+
+## Step 5: Sound, and a button for it on every page
+
+**What:**
+
+- `src/app/feedback/soundPlayer.ts`: plays `public/sounds/<name>.mp3` with Web Audio. Nothing loads until the first sound (phones only start audio from a tap); then every sound is fetched and decoded once. A missing file, or one that isn't audio, is remembered as silent.
+- `src/app/feedback/appFeedback.ts`: what a primitive's `play` and `celebrate` do in the app. With Sound on, the sound, and a short buzz for `correct`, `wrong` and `time-up` (phones that can vibrate; not iPhones). With Animations on, confetti (next step).
+- `sound` in `src/app/settings/deviceSetting.ts`: on by default.
+- `App.tsx` wraps every page in `FeedbackProvider` with the app's feedback.
+- `src/app/feedback/SoundToggle.tsx`: the Sound button, on the home page (beside Theme), Browse, Custom game, setup, rules, the play screen (beside Quit, and on the results) and Page not found.
+
+**Why the host's missing file matters:** `vercel.json` sends every address that isn't a file to `index.html`, so `/sounds/correct.mp3` before it exists answers with the app's page and a success code. Checking the response isn't enough; decoding it fails, and that failure is what makes it silent.
+
+**Found on the way:** the pictures commit renamed two variants (Charades: Back to School, Name Ten: Back To School) and four tests still looked for the old names, so `main` was failing. Fixed in its own commit before this step.
+
+### How to verify
+
+`pnpm test src/app/feedback`. Run `pnpm dev`: every page has the speaker button; on a phone, tap it on the play screen and it stays off on every other page.
