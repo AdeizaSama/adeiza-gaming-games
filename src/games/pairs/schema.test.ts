@@ -21,12 +21,23 @@ describe('Pairs content', () => {
   const packs = loadPacks(import.meta.glob('./content/*.json', { eager: true, import: 'default' }), itemSchema, itemKey)
   const pack = (id: string) => packs.find((candidate) => candidate.id === id)!
 
-  it('ships Français–anglais: two-way, every English meaning one word’s, every noun with its article', () => {
+  it('ships Français–anglais: two-way, every English meaning one word’s, each a noun, verb or linking word, every noun with its article', () => {
     const words = pack('francais-anglais').items
-    expect(words.length).toBeGreaterThanOrEqual(150)
+    expect(words.length).toBeGreaterThanOrEqual(450)
     const backs = words.map((item) => item.back.toLowerCase())
     expect(new Set(backs).size).toBe(backs.length) // match-up needs each partner to be one word's
-    for (const item of words) expect(item.front, item.front).toMatch(/^(le |la |l')/)
+    for (const item of words) {
+      // Exactly one part of speech, so players can play nouns, verbs or linking words alone.
+      expect(item.tags.filter((tag) => ['nouns', 'verbs', 'linking-words'].includes(tag)), item.front).toHaveLength(1)
+      if (item.tags.includes('nouns')) expect(item.front, item.front).toMatch(/^(le |la |les |l')/)
+    }
+  })
+
+  it('shows the gender of every l’ noun in Français–anglais, which the article hides', () => {
+    for (const item of pack('francais-anglais').items.filter((word) => word.tags.includes('nouns'))) {
+      // Each l' word in the front says (m), (f) or (m/f) right after it, as in "l'école (f)" or "l'an (m) / l'année (f)".
+      for (const word of item.front.matchAll(/(?:^|\/ )l'[^/(]+?(?= \(| \/|$)(?: \(([^)]*)\))?/g)) expect(word[1], item.front).toMatch(/^(m|f|m\/f)$/)
+    }
   })
 
   it('ships Les thèmes: one-way, every theme with at least 7 words, so odd-one-out always has a full group', () => {

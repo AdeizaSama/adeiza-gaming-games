@@ -4,6 +4,7 @@ import { fonts } from '../../sdk/theme/fonts'
 import type { Theme } from '../../sdk/theme/schema'
 import { Button } from '../../ui/button'
 import { Dialog } from '../../ui/dialog'
+import { motion } from '../settings/deviceSetting'
 import { pickTheme, startingTheme, themes } from './themes'
 
 /**
@@ -41,9 +42,27 @@ export function ThemePicker() {
             </label>
           ))}
         </div>
+        <AnimationsSwitch />
         <Button onClick={() => setOpen(false)}>Done</Button>
       </Dialog>
     </>
+  )
+}
+
+/**
+ * The Animations switch (ADR 0022): shakes, confetti, a card that turns, a drifting starfield. A checkbox with the
+ * switch role, so screen readers say "on" and "off". The page follows at once (`main.tsx` listens).
+ */
+function AnimationsSwitch() {
+  const on = motion.use()
+  return (
+    <label className="flex items-center gap-3 rounded-xl border-line border-border p-3">
+      <input type="checkbox" role="switch" className="size-5 shrink-0 accent-primary" checked={on} onChange={(event) => motion.set(event.target.checked)} />
+      <span className="flex flex-col">
+        <span className="font-semibold">Animations</span>
+        <span className="text-sm text-muted-foreground">Shakes, confetti and moving backgrounds.</span>
+      </span>
+    </label>
   )
 }
 

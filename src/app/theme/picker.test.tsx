@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it } from 'vitest'
 import App from '../App'
+import { motion } from '../settings/deviceSetting'
 import { findTheme, pickTheme } from './themes'
 
 function renderLibrary() {
@@ -55,5 +56,18 @@ describe('theme picker', () => {
     renderLibrary()
     await user.click(screen.getByRole('button', { name: 'Theme' }))
     expect(radio('Sunset').checked).toBe(true)
+  })
+
+  it('switches animations on and off from the same dialog, and remembers it', async () => {
+    const user = userEvent.setup()
+    motion.set(true)
+    renderLibrary()
+    await user.click(screen.getByRole('button', { name: 'Theme' }))
+    const animations = screen.getByRole<HTMLInputElement>('switch', { name: /Animations/ })
+    expect(animations.checked).toBe(true)
+    await user.click(animations)
+    expect(animations.checked).toBe(false)
+    expect(motion.get()).toBe(false)
+    expect(localStorage.getItem('ku-zo-wasa:motion')).toBe('off')
   })
 })

@@ -78,7 +78,11 @@ Cards in the library show a picture, found by its file name in the game's `image
 
 WebP is best; AVIF, PNG and JPEG work too. Cards are 4:3 in the grid and square when featured on the home page, cut to fit from the middle: 1200×900 covers both, as long as the subject sits in the middle. Keep each file under about 100 KB. Illustrations work better than photos at card size; no real people, logos or brands.
 
-Use a picture you made, or one whose license lets anyone reuse it (CC0 or CC BY), and add a line for it to the folder's `CREDITS.md`: the file, where it's from, its license and its author. Without a picture, a card shows the game's icon on the theme's colors, so a picture is never required. `pnpm test` fails for a file named after nothing (a typo in the variant id). See [ADR 0021](docs/decisions/0021-library-pages.md).
+Use a picture you made, or one whose license lets anyone reuse it (CC0 or CC BY), and add a line for it to the folder's `CREDITS.md`: the file, where it's from, its license and its author. A picture made with an AI image tool is fine if the tool's terms let you use what it makes: name the tool as its source and release it as CC0 1.0, as the shipped pictures are. Without a picture, a card shows the game's icon on the theme's colors, so a picture is never required. `pnpm test` fails for a file named after nothing (a typo in the variant id). See [ADR 0021](docs/decisions/0021-library-pages.md).
+
+### Add a sound (no code)
+
+The sound effects are files in `public/sounds/`, one per name: `correct.mp3`, `wrong.mp3`, `fanfare.mp3` and the rest. [The list](public/sounds/README.md) says when each plays, how long it should be and what to look for. Drop a file in with exactly that name (an MP3; a WAV works too, but is about ten times bigger, so compress it before it ships), credit it in `public/sounds/CREDITS.md` (CC0, or CC BY with credit), and it plays: a missing file is silent, so nothing breaks before it's there. See [ADR 0022](docs/decisions/0022-feedback.md).
 
 ### Fix a game's rules (no code)
 
@@ -162,4 +166,4 @@ If something your game needs isn't in the SDK (a primitive, or a word in a share
 
 ## License
 
-By contributing, you agree that your code is licensed under [MIT](https://opensource.org/license/mit) and your content packs under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pictures keep their own license, credited in `CREDITS.md` (see "Add a picture").
+By contributing, you agree that your code is licensed under [MIT](https://opensource.org/license/mit) and your content packs under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pictures and sounds keep their own license, credited in their folder's `CREDITS.md` (see "Add a picture" and "Add a sound").

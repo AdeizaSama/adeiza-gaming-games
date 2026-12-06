@@ -4,7 +4,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 
 **Keep it in sync.** A pull request that adds, removes or changes a test updates this file in the same commit. The "Test" column is the test's name in the code, so you can search for it.
 
-**Counts:** 504 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
+**Counts:** 547 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
 
 | Area | File | Runtime tests | Compile-time checks |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [Choice turn views](#choice-turn-views) | `src/sdk/formats/team-turns/choice/views.test.tsx` | 11 | |
 | [Trivia Night machine](#trivia-night-machine) | `src/games/trivia-night/machine.test.ts` | 2 | |
 | [Trivia Night game](#trivia-night-game) | `src/games/trivia-night/game.test.ts` | 2 | |
-| [Pairs content](#pairs-content) | `src/games/pairs/schema.test.ts` | 3 | |
+| [Pairs content](#pairs-content) | `src/games/pairs/schema.test.ts` | 4 | |
 | [Pairs settings](#pairs-settings) | `src/games/pairs/config.test.ts` | 1 | |
 | [Pairs machine](#pairs-machine) | `src/games/pairs/machine.test.ts` | 10 | |
 | [Pairs views](#pairs-views) | `src/games/pairs/views/views.test.tsx` | 5 | |
@@ -62,11 +62,18 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [Theme tokens](#theme-tokens) | `src/app/theme.test.ts` | 6 | |
 | [Applying a theme](#applying-a-theme) | `src/app/theme/themes.test.tsx` | 4 | |
 | [Bundled fonts](#bundled-fonts) | `src/app/theme/fonts.test.ts` | 2 | |
-| [Theme picker](#theme-picker) | `src/app/theme/picker.test.tsx` | 2 | |
+| [Theme picker](#theme-picker) | `src/app/theme/picker.test.tsx` | 3 | |
 | [Theme parts](#theme-parts) | `src/app/theme/parts.test.ts` | 4 | |
+| [Device settings](#device-settings) | `src/app/settings/deviceSetting.test.ts` | 7 | |
+| [Sound player](#sound-player) | `src/app/feedback/soundPlayer.test.ts` | 6 | |
+| [App feedback](#app-feedback) | `src/app/feedback/appFeedback.test.ts` | 4 | |
+| [Sound button](#sound-button) | `src/app/feedback/soundToggle.test.tsx` | 9 | |
+| [Feedback animations](#feedback-animations) | `src/app/feedback/animations.test.ts` | 2 | |
 | [UI components](#ui-components) | `src/ui/ui.test.tsx` | 8 | |
 | [Game session](#game-session) | `src/sdk/game/useGameSession.test.ts` | 9 | |
-| [Interaction primitives](#interaction-primitives) | `src/sdk/interactions/interactions.test.tsx` | 10 | |
+| [Feedback](#feedback) | `src/sdk/feedback/feedback.test.tsx` | 3 | |
+| [Interaction primitives](#interaction-primitives) | `src/sdk/interactions/interactions.test.tsx` | 9 | |
+| [Primitive feedback](#primitive-feedback) | `src/sdk/interactions/feedback.test.tsx` | 9 | |
 | [Summary and Leaderboard](#summary-and-leaderboard) | `src/sdk/interactions/summary.test.tsx` | 5 | |
 | [Review](#review) | `src/sdk/interactions/review.test.tsx` | 3 | |
 | [PromptCard](#promptcard) | `src/sdk/interactions/promptcard.test.tsx` | 3 | |
@@ -76,7 +83,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [A pause after time runs out](#a-pause-after-time-runs-out) | `src/sdk/interactions/settle.test.tsx` | 3 | |
 | [Markdown](#markdown) | `src/sdk/interactions/markdown.test.ts` | 5 | |
 | [Instruction](#instruction) | `src/sdk/interactions/instruction.test.tsx` | 3 | |
-| [Team-turns views](#team-turns-views) | `src/sdk/formats/team-turns/views/views.test.tsx` | 5 | |
+| [Team-turns views](#team-turns-views) | `src/sdk/formats/team-turns/views/views.test.tsx` | 7 | |
 | [Game screen](#game-screen) | `src/app/play/GameScreen.test.tsx` | 3 | |
 | [Playing Name Ten](#playing-name-ten) | `src/app/play/nameTen.test.tsx` | 1 | |
 | [Playing Pairs](#playing-pairs) | `src/app/play/pairs.test.tsx` | 1 | |
@@ -801,7 +808,8 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 | # | Test | Feature | Input | Expected output | Why |
 |---|---|---|---|---|---|
 | 482 | needs a front and a back of at most 60 characters, filling in no tags, and rejects an unknown field | Item schema | le chat / cat; a blank front and a 61-character back; an extra field; the key | Tags filled in; problems at `front` and `back`; one problem; `le chat` | A pair is two short sides. |
-| 483 | ships Français–anglais: two-way, every English meaning one word's, every noun with its article | The two-way pack | `francais-anglais` | At least 150 pairs; no English meaning twice; every front starts with le, la or l' | Match-up marks a tile right only if it's one word's partner; the article teaches the gender. |
+| 483 | ships Français–anglais: two-way, every English meaning one word's, each a noun, verb or linking word, every noun with its article | The two-way pack | `francais-anglais` | At least 450 pairs; no English meaning twice; each tagged with exactly one of nouns, verbs, linking-words; every noun's front starts with le, la, les or l' | Match-up marks a tile right only if it's one word's partner; one part of speech each lets players drill one kind; the article teaches the gender. |
+| 565 | shows the gender of every l' noun in Français–anglais, which the article hides | Genders | Every l' word in a noun's front, including both halves of "l'an (m) / l'année (f)" | Each followed by (m), (f) or (m/f) | "l'école" alone doesn't say it's feminine. |
 | 484 | ships Les thèmes: one-way, every theme with at least 7 words, so odd-one-out always has a full group | The one-way pack | `les-themes` | At least 5 themes, each with 7 or more words | An odd-one-out round is 7 words of a group and 3 from others. |
 
 ## Pairs settings
@@ -886,7 +894,7 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 
 | # | Test | Feature | Input | Expected output | Why |
 |---|---|---|---|---|---|
-| 465 | shows two featured variants at /, then Browse games and Custom game | Home page | Start at `/`; tap Back to School Trivia; tap Home; tap Browse games | Featured: Naija Charades (`/charades/naija-back-to-school`, "Charades · 2–20 players") and Back to School Trivia; links to `/games` and `/custom`; its setup; home; Browse | The home page stays short: two games to start with, and a page each to find more or set up your own (ADR 0021). |
+| 465 | shows two featured variants at /, then Browse games and Custom game | Home page | Start at `/`; tap Back to School Trivia; tap Home; tap Browse games | Featured: Charades: Back to School (`/charades/naija-back-to-school`, "Charades · 2–20 players") and Back to School Trivia; links to `/games` and `/custom`; its setup; home; Browse | The home page stays short: two games to start with, and a page each to find more or set up your own (ADR 0021). |
 | 520 | features two variants that exist | `featured` | `featuredIds` | Two, and both found in the registry | A renamed or removed variant would quietly drop off the home page. |
 | 466 | opens a variant's setup: Masculin ou féminin ? asks for teams, rounds, turn length and words a turn, nothing else | Variant setup | Start at `/games`; tap Masculin ou féminin ? | Its heading; 10 questions a turn; 60 seconds; no mode or order choice; no packs; "282 items to play" | The variant's open settings are the only ones shown. |
 | 180 | shows a game at its own address, from Custom game | Library, routing | Start at `/custom`; tap Charades | A link to `/charades` showing "2–20 players"; after the tap, Charades' setup screen | Each game's own setup is one tap from Custom game. |
@@ -924,6 +932,7 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 |---|---|---|---|---|---|
 | 329 | opens from the library header and lists every theme, with the one in use picked | Picker | Sunset picked; open the library; tap Theme | A "Theme" dialog listing every theme (Chalkboard, Space Travel, Sticky Notes, Sunrise, Sunset) with its description, in id order; Sunset picked | Players see every theme by name, and which one they're on. |
 | 330 | applies a theme as soon as it's tapped, and remembers it | Picker | Sunrise in use; tap Theme, then Sunset, then Done; open the library again and tap Theme | The page is Sunset (dark) straight away; the dialog closes; Sunset still picked | The theme shows behind the dialog, so players see it before they decide, and it stays picked. |
+| 527 | switches animations on and off from the same dialog, and remembers it | Animations switch | Animations on; open Theme; tap Animations | The switch on, then off; the setting off and saved as `off` | One place for how the app looks and moves (ADR 0022). |
 
 ## Theme parts
 
@@ -931,10 +940,67 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 
 | # | Test | Feature | Input | Expected output | Why |
 |---|---|---|---|---|---|
-| 333 | passes paint: colors, gradients, edges, shadows, tilt, and decorations that take no space | `paintOnlyProblems` | A card with a gradient, border color, shadow, tilt and `position: relative`; a sized, absolute decoration; a fixed background layer animated inside the reduced-motion query; keyframes moving background and opacity | No problems | Everything a part needs to look like paper or glass is allowed. |
-| 334 | reports layout changes, decorations that could take space or taps, and motion that ignores reduced motion | `paintOnlyProblems` | A card setting padding, font size, border width and absolute position; a decoration that isn't absolute and takes taps; an animation outside the query; keyframes animating width | One message for each, in order | Each rule of ADR 0011 is checked, so the check on `parts.css` means something. |
-| 335 | only paints | `parts.css` | The file | No problems | A theme can't move, resize or crowd anything, or animate for players who asked their phone not to. |
+| 333 | passes paint: colors, gradients, edges, shadows, tilt, and decorations that take no space | `paintOnlyProblems` | A card with a gradient, border color, shadow, tilt and `position: relative`; a sized, absolute decoration; a fixed background layer animated under `[data-motion='on']`; keyframes moving background and opacity | No problems | Everything a part needs to look like paper or glass is allowed. |
+| 334 | reports layout changes, decorations that could take space or taps, and motion that ignores the Animations switch | `paintOnlyProblems` | A card setting padding, font size, border width and absolute position; a decoration that isn't absolute and takes taps; an animation, and a transition inside the old reduced-motion query, neither under `[data-motion='on']`; keyframes animating width | One message for each, in order | Each rule of ADR 0011 is checked, so the check on `parts.css` means something. |
+| 335 | only paints | `parts.css` | The file | No problems | A theme can't move, resize or crowd anything, or animate for players who switched animations off. |
 | 336 | has CSS for every option a theme can pick, except each part's plain default | `parts.css`, `themeParts` | Every option of surface, button, background and decoration | A selector like `[data-surface='paper']` for each | An option in the schema without CSS would let a theme pick a look that does nothing. |
+
+## Device settings
+
+`src/app/settings/deviceSetting.test.ts`, testing `src/app/settings/deviceSetting.ts` (ADR 0022): switches remembered on this device, and the Animations switch on the page.
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 522 | starts from its starting value, then from what was picked on this device | `deviceSetting` | Nothing saved; `off` saved; `maybe` saved | The starting value; off; the starting value | A first visit uses the phone's setting (or the default); a choice wins after that. |
+| 523 | remembers a change and tells every listener, until it stops listening | `set`, `subscribe` | Listen, set off, stop, set on | Off, saved as `off`, the listener called once | A switch flipped in a dialog changes the page behind it at once. |
+| 524 | still works with storage switched off: the choice just isn't remembered | Storage off | Reading and writing throw | The starting value; then off | Private browsing mustn't break a switch. |
+| 525 | writes data-motion on <html>, which the CSS reads | `applyMotion` | Off, then on | `data-motion="off"`, then `"on"` | `motion-safe:` and the theme parts' animations read this attribute. |
+| 526 | is put back by index.html before the app starts: the choice, or the phone's setting on a first visit | `index.html` | A phone set to reduce motion, nothing saved; then `on` saved | `off`; then `on` | The first paint already moves, or doesn't, as the player chose. |
+| 562 | keeps one of its values, starts from the starting one, and ignores anything else found in storage | `storedSetting` | A low/medium/high setting; set high; read again; `loud` in storage | Medium; `high` saved and read back; then the starting value | The same store as the switches, for a choice of more than two. |
+| 563 | starts the volume on medium: 40% of each sound's loudness | `volumeLevels` | The levels; a fresh volume setting | 0.2, 0.4, 0.6; medium | The maintainer's levels and default (ADR 0022). |
+
+## Sound player
+
+`src/app/feedback/soundPlayer.test.ts`, testing `src/app/feedback/soundPlayer.ts` (ADR 0022) with a stand-in for Web Audio and the server.
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 558 | are each listed in public/sounds/README.md, the list of files to add | The sound list | `soundNames`; the README's table | The same names, in the same order | Whoever adds the sounds works from that list; it can't drift from the code. |
+| 531 | loads nothing until the first sound, then every sound once, and plays the one asked for | Loading | Make a player (`correct` as MP3 and WAV, `flip` as MP3, `skip` as WAV); play `correct`; then `flip` and `correct` | No fetch; then every MP3 fetched, a WAV only for sounds whose MP3 didn't decode, and `correct`'s MP3 played; then three played, no more fetches | Phones start audio only from a tap; later sounds must play at once; the smaller file wins. |
+| 559 | uses the WAV when there's no MP3 | WAV fallback | Play `skip`, which is only a WAV | `skip.wav` played | A sound can be tried out before it's compressed. |
+| 560 | plays each sound at the volume asked for, or full when none is | Gain | `correct` at 0.4; `flip` with none | Gains of 0.4 and 1 | The volume is a gain node between the sound and the speaker. |
+| 532 | stays silent, without an error, for a missing file or one that isn't audio | Missing files | `wrong` (no MP3, no WAV) and `tap` (the app's page, no WAV) | Nothing played, nothing thrown | Until the sound files are added, the app is silent, not broken. |
+| 533 | wakes a suspended context on a tap, and does nothing at all where there's no Web Audio | Suspended, none | A suspended context; then no Web Audio | `resume()` called; then no fetch | Phones suspend audio until a tap; tests and old browsers have none. |
+
+## App feedback
+
+`src/app/feedback/appFeedback.test.ts`, testing `src/app/feedback/appFeedback.ts` (ADR 0022): what a primitive's request does, by the Sound and Animations switches.
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 534 | plays sounds with Sound on, and buzzes for right, wrong and time up only | Sound on | correct, wrong, tap, time-up | All four played; buzzes of 30, 40-60-40 and 300 ms | A buzz for everything would numb; these three matter in a noisy room. |
+| 561 | plays at the chosen volume: low 20%, medium 40% (the start), high 60% | Volume | Play; set high, play; set low, play | 0.4, 0.6, 0.2 | Each level is a share of the file's own loudness (ADR 0022). |
+| 535 | is silent and still with Sound off, and follows the switch as it changes | Sound off | `correct` with Sound off; then on | Nothing; then played | Haptics follow the Sound switch (ADR 0022). |
+| 536 | celebrates with confetti only with Animations on, and survives a phone that can't vibrate | Celebrate | Animations off; on; a vibrate that throws | No confetti; confetti once; no error | Confetti is motion; a missing vibration must never break a tap. |
+
+## Sound button
+
+`src/app/feedback/soundToggle.test.tsx`, testing `src/app/feedback/SoundToggle.tsx` on every page (ADR 0022). Screen tests (happy-dom).
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 537–543 | is on /, /games, /custom, /charades, /charades/naija-back-to-school, /charades/rules and /chess | Every page | Each address | A Sound button | Sound is never more than a tap away. Runs once per address (`it.each`). |
+| 544 | is on the play screen next to Quit, and opens a picker: Off, Low, Medium or High, starting on Medium | Play screen | Start a game; tap Sound | A dialog named Sound with Off, Low, Medium, High; Medium checked | Volume is reachable mid-game, where a quiet room needs it most. |
+| 564 | turns sound off, or on at a volume, and remembers it | Picker | Pick Off; then High; then Done | Sound off, saved, Off checked; then on, volume `high` saved; the dialog closes | One place for whether and how loud. |
+
+## Feedback animations
+
+`src/app/feedback/animations.test.ts`, testing the keyframes in `src/app/index.css` and `src/app/feedback/confetti.ts` (ADR 0022).
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 545 | only move transform or opacity, and each has a Tailwind name | Keyframes | Every `@keyframes` in `index.css` | fade-in, shake, pop, flip-in, pop-in; only `transform` and `opacity`; an `--animate-…` for each | Phones animate those two without laying out the page again; a name is how components use them. |
+| 546 | shoots confetti in two bursts from the bottom corners, and gives up quietly if it can't | `shootConfetti` | A stand-in library; one that fails to load; a browser with no canvas | Two bursts, from bottom left and bottom right; nothing thrown; with no canvas, the library not even loaded | Confetti is a bonus: a failure mustn't reach the results screen, and the library fails later, out of reach of a `try`. |
 
 ## Theme tokens
 
@@ -963,6 +1029,16 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 | 187 | uses theme colors for its variant, and lets the caller adjust it | Button | `variant="success"`, `className="w-full"` | Classes include `bg-success` and `w-full` | Variants come from tokens; screens can still size buttons. |
 | 188 | is a text field that can be found by its label and typed into | Input | Labelled "Team 1", type `Lions` | Found by its label; value `Lions` | Team names are typed here; a field without a usable label is invisible to screen readers. |
 | 242 | opens as a modal with its title and buttons, and asks to close on a tap outside it | Dialog | Closed; then open, titled "Quit this game?"; tap its button; tap outside | No dialog; then a dialog by that name, with a description marked `data-feature` for decorations, and unable to scroll sideways; `onClose` not called for the button, called once for the outside tap | The browser's `<dialog>` is opened by a method, not an attribute: the component must turn the `open` prop into calls. A tap outside is a natural "never mind". |
+
+## Feedback
+
+`src/sdk/feedback/feedback.test.tsx`, testing `src/sdk/feedback/feedback.tsx` (ADR 0022): how primitives ask for sounds and celebrations. Screen tests (happy-dom).
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 528 | is silent with no provider: asking for it does nothing and never throws | `useFeedback` | A button asking for `correct` and a celebration, tapped with no provider | Nothing happens; no error | Games and their tests run without the app's sounds. |
+| 529 | goes to the provider's feedback when there is one | `FeedbackProvider` | The same button inside a provider with spies | `play('correct')`; `celebrate()` once | The app decides what a sound means; the primitive only asks. |
+| 530 | names each sound once, as a file name | `soundNames` | The list | No repeats; each lowercase words joined by hyphens | Each name is a file in `public/sounds/`. |
 
 ## Game session
 
@@ -994,8 +1070,23 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 | 198 | calls onTimeUp once, when time runs out | Countdown | Ends at 3 s; check at 2.9 s, then at 7.9 s | Not called, then called once; shows 0 | `time_up` must be sent once, not on every tick after the end. |
 | 199 | calls onTimeUp straight away if the time has already passed | Countdown | Ends at 5 s, shown at 10 s | Called once immediately | A turn whose time ran out while the phone was locked (or, from chapter 05, before a refresh) ends at once. |
 | 200 | turns to the warning color from warnAt seconds left | Countdown | Ends at 15 s, warn at 10; after 5 s | No warning class, then `text-warning` | Players see time running out without reading the number. |
-| 201 | vibrates when time runs out, on phones that can | Countdown | A phone with `vibrate`; ends at 1 s | `vibrate` called once | The team acting may not be looking at the screen. |
 | 469 | shows a toned hint as a badge in that color with its icon, and outlines the card in it; a plain hint stays plain | `FlashCard` `tone`, `icon` | Gala, "Sing or hum it", primary, music icon; then "Category" with no tone | A badge in primary with the music icon, the card outlined in primary; then muted text and no outline | Cards that are played differently look different; Name Ten's category card doesn't change. |
+
+## Primitive feedback
+
+`src/sdk/interactions/feedback.test.tsx`, testing the sounds and animations of the primitives (ADR 0022). Screen tests (happy-dom), each inside a `FeedbackProvider` with a spy.
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 547 | MultipleChoice: right or wrong on the tap, a bounce or a shake on the pick, and nothing once answered | `MultipleChoice` | Tap a wrong option; tap another; then a fresh card, tap the right one | `wrong`, the pick shaking; nothing more; then `correct`, the pick bouncing | The phone answers the tap, once. |
+| 548 | MultipleChoice: a card drawn with its answer already picked, as after a refresh, makes no sound | Resume | A card with its pick | No sound | Feedback comes from taps, so a reopened game stays quiet. |
+| 549 | PickCard: a click for each tile, then right if every pick is, wrong if any isn't, and wrong picks shake | `PickCard` | Pick a wrong tile, Check; then the right one, Check | `tap`, `wrong`, the pick shaking; then `correct` | One verdict for the set, as the score is for the set. |
+| 550 | FlipCard: a flip, then right for Knew it and a skip for Not yet; the card turns once flipped | `FlipCard` | Show the answer; Knew it; Not yet | `flip`, `correct`, `skip`; the card with the flip animation | Turning a card should feel like turning a card. |
+| 551 | FlashCard: right for Got it, a skip for Skip, and each new word grows in | `FlashCard` | Got it; Skip | `correct`, `skip`; the word with the pop-in animation | Charades' pace: each card arrives, each answer is heard. |
+| 552 | Handoff and Summary: the turn starts with its sound; a summary stings once as it appears, and clicks on Next | `Handoff`, `Summary` | Start; a summary drawn twice, then Next | `turn-start`, the name popping in; `round-end` once; then `tap` | A turn has a start and an end players can hear. |
+| 553 | Countdown: ticks each second from warnAt, and sounds time up when it runs out while showing | `Countdown` | 13 s, warn at 3; 9 s pass; 4 more | Nothing; then three ticks and `time-up` | The last seconds are heard as well as seen. |
+| 554 | Countdown: ends a turn that was already over when it appeared, as after a refresh, in silence | `Countdown` | Ends at 5 s, shown at 10 s | `onTimeUp` once; no sound | A reopened game doesn't buzz at players. |
+| 555 | PromptCard and Review: an answer ticked on chimes and bounces, ticked off clicks; a review change clicks | `PromptCard`, `Review` | Tick Mango on, then off; Adjust a review and tap a card | `correct`, Mango bouncing, then `tap`; `tap` | The judge's ticks are heard across the room. |
 
 ## Summary and Leaderboard
 
@@ -1102,6 +1193,8 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 | 210 | turn summary: shows the turn's points, and Next, or See results after the last turn | `TurnSummaryView` | Round 1; then round 2 (the last turn) | "scored 3 points" and Next (sends `next`); then See results | The button says where `next` will go, using the format's own `turnsRemaining`. |
 | 377 | turn summary: every team's score so far, this turn included, and the rounds each has played | `standingsOf` | Lions, Eagles, Hawks: round 2, Eagles just scored 4 on 5; then the first turn, 3 points | Lions 6 (2 played), Eagles 9 (2, current), Hawks 2 (1); then 3/1, 0/0, 0/0 | Teams play in order, so the round counts for the team that just played and everyone before it; this turn's points show before the format banks them (ADR 0013). |
 | 211 | results: names the winner, or says it's a tie | `ResultsView` | Scores 5 and 8; then 6 and 6 | "Eagles won!"; then "It's a tie!" | A draw needs its own headline. |
+| 556 | the results celebrate with a fanfare and confetti, once, as they appear | `ResultsView` | Results drawn, then drawn again | `fanfare` once; confetti once | The end of a game should feel like one (ADR 0022). |
+| 557 | the results celebrate in Free Play, with confetti only for a score above nothing | `ResultsView`, solo | Free Play scoring 0; then 3 | Fanfare, no confetti; then confetti | Confetti for nothing would feel like mockery. |
 
 ## Playing Name Ten
 
@@ -1203,7 +1296,7 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 |---|---|---|---|---|---|
 | 244 | describes a save by its teams and round, or as Free Play for one player | `describeSave` | 2 teams, round 2 of 3; 3 teams, round 1 of 1; one player | "Lions vs Eagles · Round 2 of 3"; "Lions, Eagles and Hawks · Round 1 of 1"; "Free Play" | Players recognise their game by who's playing and how far along it is. |
 | 245 | offers the unfinished game first in the library, and Continue carries on with it | Continue card | A save in round 2; open `/`; tap Continue | A "Continue Charades" link with the teams and round; then the handoff, "Round 2 of 2" | After a back swipe or a closed tab, getting back is one tap. |
-| 467 | names the variant a game was started from, and keeps it as the game is played | Continue, variants | Start Naija Charades from its setup; Start the turn; open `/` again | The save remembers `naija-back-to-school` after the play page saves; "Continue Naija Charades (Back to School Edition)" | Players see the name they picked, and the play page's saves don't drop it. |
+| 467 | names the variant a game was started from, and keeps it as the game is played | Continue, variants | Start Charades: Back to School from its setup; Start the turn; open `/` again | The save remembers `naija-back-to-school` after the play page saves; "Continue Charades: Back to School" | Players see the name they picked, and the play page's saves don't drop it. |
 | 246 | offers nothing to continue for a finished game | Continue card | A save at the results | No Continue link | There's nothing left to play in a finished game (ADR 0006). |
 | 247 | says when a save couldn't be restored, found by the library or by the play page | Discarded notice | An old-version save, opening `/`; then a save with an unknown phase, opening `/charades/play` | The notice with "older version of the app"; then the library with the notice naming the phase | A lost game is explained wherever it's found, never silent. The play page sends the reason to the library. |
 | 248 | asks before Start replaces an unfinished game: Continue saved game keeps it, Start new game replaces it | Replace question | A save in round 2; Start; Continue saved game | "Replace your saved game?" naming the teams and round; then the saved game, round 2 | One save per device: starting a new game must never silently destroy the old one. |

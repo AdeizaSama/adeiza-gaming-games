@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Button } from '../../ui/button'
 import { cn } from '../../ui/cn'
+import { useFeedback } from '../feedback/feedback'
 import { useSettled } from './useSettled'
 
 export interface ReviewRow {
@@ -46,6 +47,7 @@ const tones = {
 export function Review({ title, rows, onToggle, onDone, doneLabel = 'Done', noun = { one: 'card', many: 'cards' } }: ReviewProps) {
   const [unlocked, setUnlocked] = useState(false)
   const settled = useSettled()
+  const { play } = useFeedback()
   const article = /^[aeiou]/i.test(noun.one) ? 'an' : 'a'
   return (
     <section className="flex flex-1 flex-col gap-6 p-6">
@@ -74,7 +76,11 @@ export function Review({ title, rows, onToggle, onDone, doneLabel = 'Done', noun
             return (
               <li key={index}>
                 {unlocked ? (
-                  <button type="button" className={cn(rowClass, 'ring-1 ring-border active:bg-secondary')} onClick={() => onToggle(index)}>
+                  <button type="button" className={cn(rowClass, 'ring-1 ring-border active:bg-secondary')} onClick={() => {
+                      play('tap')
+                      onToggle(index)
+                    }}
+                  >
                     {content}
                   </button>
                 ) : (

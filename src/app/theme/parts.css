@@ -6,8 +6,8 @@
  * position: parts.test.ts reads this file and fails on anything else. In short:
  * - Cards are any `.bg-card` that isn't a text field. Buttons are the Button component: `button[data-variant]`.
  * - Decorations are ::before / ::after layers with position absolute or fixed and pointer-events none.
- * - Animations (and transitions) live only inside @media (prefers-reduced-motion: no-preference), and keyframes move
- *   only transform, opacity or background-position.
+ * - Animations (and transitions) live only in rules that start with [data-motion='on'], the app's Animations switch
+ *   (ADR 0022), and keyframes move only transform, opacity or background-position.
  * - Rules here aren't in a Tailwind layer, so they win over utility classes such as bg-card.
  */
 
@@ -169,13 +169,11 @@
     radial-gradient(circle at 45% 80%, color-mix(in oklch, var(--foreground) 85%, transparent) 1px, transparent 1.8px);
   background-size: 80px 80px, 160px 160px, 320px 320px;
 }
-@media (prefers-reduced-motion: no-preference) {
-  [data-background='starfield'] body::before {
-    position: fixed;
-    pointer-events: none;
-    animation: starfield-drift 60s linear infinite;
-    will-change: transform;
-  }
+[data-motion='on'][data-background='starfield'] body::before {
+  position: fixed;
+  pointer-events: none;
+  animation: starfield-drift 60s linear infinite;
+  will-change: transform;
 }
 @keyframes starfield-drift {
   from {

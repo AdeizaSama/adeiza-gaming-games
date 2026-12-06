@@ -1,5 +1,6 @@
 import { useLocation, useNavigate, useParams } from 'react-router'
 import { Instruction } from '../../sdk/interactions/Instruction'
+import { SoundToggle } from '../feedback/SoundToggle'
 import { NotFoundPage } from '../NotFoundPage'
 import { findGame } from '../registry'
 
@@ -20,6 +21,9 @@ export function RulesPage() {
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
+      <div className="flex justify-end px-2 pt-2">
+        <SoundToggle />
+      </div>
       <Instruction title={`How to play ${game.meta.name}`} text={game.rules} actionLabel="Back to setup" onAction={back} />
     </main>
   )

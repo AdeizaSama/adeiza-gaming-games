@@ -36,8 +36,8 @@ describe('Browse', () => {
     ])
     expect(pressed()).toBe('All')
     expect(names()).toEqual([
-      'Naija Charades (Back to School Edition)',
-      'Name Ten (Back to School Edition)',
+      'Charades: Back to School',
+      'Name Ten: Back to School',
       'Back to School Trivia',
       'Conjugaison française',
       'Masculin ou féminin ?',
@@ -54,7 +54,7 @@ describe('Browse', () => {
     renderAt('/games')
     await user.click(screen.getByRole('button', { name: 'Back to School' }))
     expect(pressed()).toBe('Back to School')
-    expect(names()).toEqual(['Naija Charades (Back to School Edition)', 'Name Ten (Back to School Edition)', 'Back to School Trivia'])
+    expect(names()).toEqual(['Charades: Back to School', 'Name Ten: Back to School', 'Back to School Trivia'])
 
     await user.click(screen.getByRole('link', { name: /Back to School Trivia/ }))
     expect(screen.getByRole('heading', { level: 1, name: 'Back to School Trivia' })).toBeDefined()

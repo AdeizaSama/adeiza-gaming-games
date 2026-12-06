@@ -27,7 +27,7 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: 'Ku Zo Wasa' })).toBeDefined()
     const featured = within(screen.getByRole('list', { name: 'Featured' })).getAllByRole('link')
     expect(featured.map((link) => [link.querySelector('h3')?.textContent, link.getAttribute('href')])).toEqual([
-      ['Naija Charades (Back to School Edition)', '/charades/naija-back-to-school'],
+      ['Charades: Back to School', '/charades/naija-back-to-school'],
       ['Back to School Trivia', '/trivia-night/back-to-school'],
     ])
     expect(featured[0].textContent).toContain('Charades · 2–20 players')

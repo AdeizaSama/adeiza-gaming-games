@@ -1,6 +1,7 @@
 import { Check, X } from 'lucide-react'
 import { Button } from '../../ui/button'
 import { cn } from '../../ui/cn'
+import { useFeedback } from '../feedback/feedback'
 
 export interface MultipleChoiceProps {
   /** What the prompt is, e.g. "Question" or "Mathematics". */
@@ -49,6 +50,7 @@ function look(index: number, answer: number, picked: number | null) {
  */
 export function MultipleChoice({ label = 'Question', question, subtitle, options, answer, picked, onPick }: MultipleChoiceProps) {
   const answered = picked !== null
+  const { play } = useFeedback()
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       {/* 13 : 7 is about 65 : 35. Basis 0 shares the height by those numbers; the options' min-height (their content)
@@ -74,8 +76,18 @@ export function MultipleChoice({ label = 'Question', question, subtitle, options
                 variant={variant}
                 // Not `disabled`: that would fade the result too. A tap after the result does nothing.
                 aria-disabled={answered}
-                className={cn('h-full min-h-11 w-full gap-2 px-3 py-2 text-center leading-tight', faded && 'opacity-50')}
-                onClick={() => !answered && onPick(index)}
+                className={cn(
+                  'h-full min-h-11 w-full gap-2 px-3 py-2 text-center leading-tight',
+                  faded && 'opacity-50',
+                  // The pick answers back (ADR 0022): a bounce if it's right, a shake if it isn't.
+                  index === picked && (index === answer ? 'motion-safe:animate-pop' : 'motion-safe:animate-shake'),
+                )}
+                onClick={() => {
+                  if (answered) return
+                  // On the tap, not when the result shows: a game reopened on its result stays quiet.
+                  play(index === answer ? 'correct' : 'wrong')
+                  onPick(index)
+                }}
               >
                 <span className="min-w-0 break-words">{option}</span>
                 {Icon && <Icon aria-label={index === answer ? 'The answer' : 'Your pick'} className="size-5 shrink-0" />}

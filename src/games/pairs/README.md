@@ -29,8 +29,9 @@ A pack is one of two kinds, and its variants say which (`twoWay`):
 **Formatting:**
 
 - Each side is at most 60 characters. Two pairs with the same front are the same pair.
-- In French, give nouns their article ("le chat", "la chaise"), so the gender is learnt with the word. Before a vowel or a silent h it's "l'", which doesn't show the gender: Masculin ou féminin ? covers those.
-- Tag each pair with its topic (`animals`, `food`…), so players can filter.
+- In French, give nouns their article ("le chat", "la chaise"), so the gender is learnt with the word. Before a vowel or a silent h it's "l'", which hides the gender, so write it after the word: "l'école (f)", "l'oncle (m)", "l'enfant (m/f)". A test checks Français–anglais.
+- Verbs go in the infinitive ("aller"); linking and time words as they're used ("parce que", "d'abord"). When two share a meaning, say how they differ, as the lexicon does: "to know (a fact, how)" and "to know (a person, place)".
+- In Français–anglais, tag each pair with one part of speech (`nouns`, `verbs` or `linking-words`) and its topic (`family`, `food`, `etre-verbs`…), so players can play one kind of word, or one topic.
 
 ## Files
 

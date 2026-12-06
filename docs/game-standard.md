@@ -14,7 +14,7 @@ Changes to this standard, the SDK (`src/sdk/`) or the content pack format need a
 |---|---|---|---|
 | **Format** | The outer loop: how turns, rounds and scoring flow ([§7](#7-formats)) | `team-turns`, `host-led` | Core maintainers, rarely |
 | **Game** | What happens inside a turn: interaction, events, scoring rules, content shape | Charades, Name Ten, Trivia Night, Pairs | Developers |
-| **Variant** | Settings + content only. Same rules. A JSON file; what Browse lists ([ADR 0018](decisions/0018-variants.md)) | "Naija Charades (Back to School Edition)", "Masculin ou féminin ?" | Anyone, no code |
+| **Variant** | Settings + content only. Same rules. A JSON file; what Browse lists ([ADR 0018](decisions/0018-variants.md)) | "Charades: Back to School", "Masculin ou féminin ?" | Anyone, no code |
 
 A format is the outer loop, a game fills in the turn, and a variant fills in the settings and content. Name Ten is not a Charades variant: its turn is different, so it's a separate game in the same format. Masculin ou féminin ? is a Trivia Night variant: the same turn, with its own pack and defaults. In code and docs, say **Game** (`defineGame`).
 
@@ -206,6 +206,8 @@ A primitive takes plain props (text, callbacks) and knows nothing about machines
 | `SecretReveal` | One-player-at-a-time private reveal (future: Mafia roles) | Planned |
 | `Vote` | Pick a player or option (future: Mafia) | Planned |
 
+**Feedback** ([ADR 0022](decisions/0022-feedback.md)): primitives answer taps with a sound, a short buzz and a small movement, by asking `useFeedback()` from `src/sdk/feedback/` for `play(name)` (one of `soundNames`) or `celebrate()`. They ask **in the tap's handler**, never because a result is showing, so a game reopened on a result stays quiet. Movements are `motion-safe:animate-…` classes (shake, pop, flip-in, pop-in), so they follow the Animations switch. With no provider (tests, a game's own tests) feedback does nothing; the app plays `public/sounds/<name>.mp3` (or `.wav` if there's no MP3) and shoots confetti, each only with its switch on. A game's own view may ask too.
+
 ## 7. Formats
 
 A format is the outer loop shared by several games: setup, turn order, rounds, scoring, ending. A game picks one format and fills in what happens inside a turn. Formats live in `src/sdk/formats/` and provide shared phases, context, guards, actions and views. A game may **add** phases (e.g. Trivia Night's `reveal`) but must not change the format's loop. If it needs to, it belongs in a different format.
@@ -291,6 +293,7 @@ src/
     registry/          the list of games and their pictures; the only part of app/ that reads games/
   sdk/                 defineGame and useGameSession (game/), machine runner (machine/), Rng, content packs and the categories list (content/), formats with their default views (formats/<format>/)
     interactions/      shared phase primitives (§6)
+    feedback/          sound names and useFeedback (§6, ADR 0022)
   ui/                  low-level components (button, dialog, …). Only what's used.
   games/
     <id>/
@@ -306,6 +309,7 @@ src/
       rules.md         player-facing rules
       README.md        for contributors: what the game is, content guidelines
   themes/*.json        visual themes (§11)
+public/sounds/         the sound effects, one MP3 (or WAV) per name in soundNames, and their credits (ADR 0022)
 schemas/               JSON Schemas generated from the zod schemas (§10)
 scripts/               validate-content, generate JSON Schemas
 docs/decisions/        decision records
@@ -416,7 +420,7 @@ One file per pack: `src/games/<id>/content/<pack-id>.json`.
 | `decoration` | `none`, `tape`, `pushpin`, `planets`, `chalk-smudge` | Elements marked `data-feature`: the flash card and dialogs |
 | `icons` | `thin`, `regular`, `bold` | Every icon's line weight |
 
-Parts only paint: a test fails on any parts CSS that changes size, spacing or position, on decorations that could take space or taps, and on animation outside `prefers-reduced-motion: no-preference`. **For components:** a card uses `bg-card` so it gets the theme's surface; a card that's the focus of a screen gets `data-feature` for decorations; buttons use `Button`.
+Parts only paint: a test fails on any parts CSS that changes size, spacing or position, on decorations that could take space or taps, and on animation in a rule that doesn't start with `[data-motion='on']`, the app's Animations switch ([ADR 0022](decisions/0022-feedback.md)). **For components:** a card uses `bg-card` so it gets the theme's surface; a card that's the focus of a screen gets `data-feature` for decorations; buttons use `Button`.
 
 Tailwind's built-in palette is switched off, so classes like `bg-red-500` produce nothing; a test fails if any file uses one. A theme pull request is one JSON file. **Fonts** come from a list of system fonts and open-licensed (OFL) fonts bundled from npm; a font downloads only when text on the page uses it. Adding a font to the list is a code change. Game-specific skins (e.g. Mafia's werewolf names) are **content**, not themes.
 
@@ -430,7 +434,7 @@ Tailwind's built-in palette is switched off, so classes like `bg-red-500` produc
 - Every machine has a test that plays a full game from the initial phase to a final phase with a fixed seed, a test that `validateMachine(machine)` returns no problems, and tests for each guard and action.
 - A new runtime dependency must be justified in the pull request description. Prefer none.
 - Changes to `sdk/` or the content pack format need a decision record in `docs/decisions/`.
-- Mobile-first: works one-handed on a 360px-wide phone, tap targets ≥ 44px, respects `prefers-reduced-motion`, readable at arm's length.
+- Mobile-first: works one-handed on a 360px-wide phone, tap targets ≥ 44px, animates only with the Animations switch on (`motion-safe:`; on a first visit it follows the phone's reduced-motion setting, ADR 0022), readable at arm's length.
 - No `TODO` without a linked issue.
 - No secrets. The site is fully static and needs no environment variables to build or run. Never commit `.env*` files.
 

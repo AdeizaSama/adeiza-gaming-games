@@ -3,6 +3,14 @@
 @import "./theme/parts.css";
 
 /*
+ * The Animations switch (ADR 0022). Tailwind's motion-safe: and motion-reduce: normally read the phone's
+ * reduced-motion setting, which a page can't change. Here they read data-motion on <html> instead, which the app
+ * sets from the player's choice (and, on a first visit, from that same phone setting).
+ */
+@custom-variant motion-safe (&:where([data-motion='on'], [data-motion='on'] *));
+@custom-variant motion-reduce (&:where([data-motion='off'], [data-motion='off'] *));
+
+/*
  * Theme tokens (standard §11). Every color, the corner radius, the fonts and the animation speed are CSS variables.
  * Their values come from the theme files in src/themes/: the app writes the chosen theme's values on <html>
  * (ADR 0010), so this file declares none of its own.
@@ -21,8 +29,56 @@
   }
 }
 
+/*
+ * Feedback (ADR 0022). Used as motion-safe:animate-…, so each runs only with the Animations switch on. Each moves only
+ * transform or opacity (the test in feedback/animations.test.ts checks), so the page never lays itself out again.
+ */
+/* A wrong pick: a quick no-no from side to side. */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+/* A right pick: a little bounce. */
+@keyframes pop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.06);
+  }
+}
+/* A card turning over to show its back: it swings in from edge-on. */
+@keyframes flip-in {
+  from {
+    transform: perspective(800px) rotateY(80deg);
+    opacity: 0.4;
+  }
+}
+/* A name arriving: grows in from a little smaller. */
+@keyframes pop-in {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+}
+
 @theme inline {
   --animate-fade-in: fade-in 250ms ease-out;
+  --animate-shake: shake 400ms ease-in-out;
+  --animate-pop: pop 300ms ease-out;
+  --animate-flip-in: flip-in 350ms ease-out;
+  --animate-pop-in: pop-in 300ms ease-out;
   --color-*: initial;
   --color-background: var(--background);
   --color-foreground: var(--foreground);

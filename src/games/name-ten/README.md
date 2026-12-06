@@ -12,7 +12,7 @@ The full rules players see are in [rules.md](rules.md), on the game's How to pla
 - A turn deals 10 of the category's answers onto the board (a setting, 10 to 15). The judge taps each one the team says, and can end the turn early.
 - **1 point** per answer on the board the team said. A right answer that isn't on the board doesn't count.
 - After each turn, the board is checked in review, where a missed or mistaken answer can be fixed before the points count.
-- **Variant:** Name Ten (Back to School Edition): the Back to School pack, with rounds and turn length open. Settings players can open in a variant: `rounds`, `seconds`, `shown` (answers on the board).
+- **Variant:** Name Ten: Back to School: the Back to School pack, with rounds and turn length open. Settings players can open in a variant: `rounds`, `seconds`, `shown` (answers on the board).
 
 ## Content guidelines
 

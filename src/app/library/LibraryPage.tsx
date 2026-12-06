@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router'
 import { describeSave, saveName, summarizeSave } from '../play/savedGame'
 import { images } from '../registry'
 import { cardImage } from '../registry/images'
+import { SoundToggle } from '../feedback/SoundToggle'
 import { ThemePicker } from '../theme/ThemePicker'
 import { featured } from './featured'
 import { GameCard } from './GameCard'
@@ -42,7 +43,10 @@ export function LibraryPage() {
           <h1 className="text-4xl font-bold">Ku Zo Wasa</h1>
           <p className="text-lg text-muted-foreground">Party games for one phone.</p>
         </div>
-        <ThemePicker />
+        <div className="flex shrink-0">
+          <SoundToggle />
+          <ThemePicker />
+        </div>
       </header>
 
       {discarded && (

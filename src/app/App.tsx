@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
 import { Route, Routes, useLocation, useNavigationType } from 'react-router'
+import { FeedbackProvider } from '../sdk/feedback/feedback'
+import { feedback } from './feedback/feedback'
 import { BrowsePage } from './library/BrowsePage'
 import { CustomPage } from './library/CustomPage'
 import { LibraryPage } from './library/LibraryPage'
@@ -28,7 +30,8 @@ export function ScrollToTop() {
  */
 export default function App() {
   return (
-    <>
+    // Every page gets the app's sounds, buzzes and confetti (ADR 0022); primitives ask with useFeedback().
+    <FeedbackProvider value={feedback}>
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<LibraryPage />} />
@@ -42,6 +45,6 @@ export default function App() {
         <Route path="/:gameId/:variantId" element={<SetupPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
-    </>
+    </FeedbackProvider>
   )
 }

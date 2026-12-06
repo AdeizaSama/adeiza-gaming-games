@@ -58,12 +58,13 @@ const layout =
 const animatable = /^(transform|opacity|background-position)$/
 
 const isDecoration = (selector: string) => /::?(before|after)\b/.test(selector)
-const calm = (media: string[]) => media.some((condition) => /prefers-reduced-motion:\s*no-preference/.test(condition))
+/** True when every selector in the list starts with the Animations switch (ADR 0022): it only moves when players allow it. */
+const calm = (selector: string) => selector.split(',').every((part) => part.trim().startsWith("[data-motion='on']"))
 
 /** Every rule break in some theme parts CSS, as readable messages. Empty means it only paints. */
 export function paintOnlyProblems(css: string): string[] {
   const problems: string[] = []
-  for (const { selector, declarations, media, keyframes } of readRules(css)) {
+  for (const { selector, declarations, keyframes } of readRules(css)) {
     const where = keyframes ? `@keyframes ${keyframes} ${selector}` : selector
     const props = new Map(declarations)
 
@@ -72,8 +73,8 @@ export function paintOnlyProblems(css: string): string[] {
         if (!animatable.test(property)) problems.push(`${where}: keyframes may only animate transform, opacity or background-position, not ${property}`)
         continue
       }
-      if ((property === 'animation' || property.startsWith('animation-') || property === 'transition') && value !== 'none' && !calm(media)) {
-        problems.push(`${where}: ${property} must be inside @media (prefers-reduced-motion: no-preference)`)
+      if ((property === 'animation' || property.startsWith('animation-') || property === 'transition') && value !== 'none' && !calm(selector)) {
+        problems.push(`${where}: ${property} must be in a rule that starts with [data-motion='on']`)
       }
       if (isDecoration(selector)) continue // a decoration layer takes no space, so it may size and place itself
       if (property === 'position' && value === 'relative') continue // lets a card hold its decorations; moves nothing
