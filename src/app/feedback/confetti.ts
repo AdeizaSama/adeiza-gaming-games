@@ -1,8 +1,23 @@
+/** Whether this browser can draw on a canvas. */
+function canvasWorks(): boolean {
+  try {
+    return globalThis.document?.createElement('canvas').getContext('2d') != null
+  } catch {
+    return false
+  }
+}
+
 /**
  * Confetti for the results (ADR 0022), from `canvas-confetti` (ISC license). Loaded the first time it's needed, so it
  * isn't part of the app's first download: most screens never celebrate.
  */
-export async function shootConfetti(load: () => Promise<{ default: (options: object) => unknown }> = () => import('canvas-confetti')): Promise<void> {
+export async function shootConfetti(
+  load: () => Promise<{ default: (options: object) => unknown }> = () => import('canvas-confetti'),
+  canDraw: () => boolean = canvasWorks,
+): Promise<void> {
+  // The library draws on a canvas in later animation frames, where a failure can't be caught here: so it isn't
+  // started at all where a canvas can't be drawn on (tests, some locked-down browsers).
+  if (!canDraw()) return
   try {
     const { default: confetti } = await load()
     // Two bursts, from the bottom corners towards the middle. The app's own switch decides whether this runs, so the

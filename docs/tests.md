@@ -999,7 +999,7 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 | # | Test | Feature | Input | Expected output | Why |
 |---|---|---|---|---|---|
 | 545 | only move transform or opacity, and each has a Tailwind name | Keyframes | Every `@keyframes` in `index.css` | fade-in, shake, pop, flip-in, pop-in; only `transform` and `opacity`; an `--animate-…` for each | Phones animate those two without laying out the page again; a name is how components use them. |
-| 546 | shoots confetti in two bursts from the bottom corners, and gives up quietly if it can't | `shootConfetti` | A stand-in library; then one that fails to load | Two bursts, from bottom left and bottom right; then nothing thrown | Confetti is a bonus: a failure mustn't reach the results screen. |
+| 546 | shoots confetti in two bursts from the bottom corners, and gives up quietly if it can't | `shootConfetti` | A stand-in library; one that fails to load; a browser with no canvas | Two bursts, from bottom left and bottom right; nothing thrown; with no canvas, the library not even loaded | Confetti is a bonus: a failure mustn't reach the results screen, and the library fails later, out of reach of a `try`. |
 
 ## Theme tokens
 

@@ -17,15 +17,21 @@ describe('feedback animations', () => {
 
   it('shoots confetti in two bursts from the bottom corners, and gives up quietly if it can’t', async () => {
     const confetti = vi.fn()
-    await shootConfetti(async () => ({ default: confetti }))
+    const canvas = () => true
+    await shootConfetti(async () => ({ default: confetti }), canvas)
     expect(confetti.mock.calls.map(([options]) => options.origin)).toEqual([
       { x: 0, y: 0.9 },
       { x: 1, y: 0.9 },
     ])
     await expect(
       shootConfetti(async () => {
-        throw new Error('no canvas')
-      }),
+        throw new Error('failed to load')
+      }, canvas),
     ).resolves.toBeUndefined()
+
+    // No canvas to draw on: the library isn't even loaded, since it would fail later, out of reach.
+    const load = vi.fn(async () => ({ default: confetti }))
+    await shootConfetti(load, () => false)
+    expect(load).not.toHaveBeenCalled()
   })
 })
