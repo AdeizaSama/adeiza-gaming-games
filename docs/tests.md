@@ -4,7 +4,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 
 **Keep it in sync.** A pull request that adds, removes or changes a test updates this file in the same commit. The "Test" column is the test's name in the code, so you can search for it.
 
-**Counts:** 546 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
+**Counts:** 547 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
 
 | Area | File | Runtime tests | Compile-time checks |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [Choice turn views](#choice-turn-views) | `src/sdk/formats/team-turns/choice/views.test.tsx` | 11 | |
 | [Trivia Night machine](#trivia-night-machine) | `src/games/trivia-night/machine.test.ts` | 2 | |
 | [Trivia Night game](#trivia-night-game) | `src/games/trivia-night/game.test.ts` | 2 | |
-| [Pairs content](#pairs-content) | `src/games/pairs/schema.test.ts` | 3 | |
+| [Pairs content](#pairs-content) | `src/games/pairs/schema.test.ts` | 4 | |
 | [Pairs settings](#pairs-settings) | `src/games/pairs/config.test.ts` | 1 | |
 | [Pairs machine](#pairs-machine) | `src/games/pairs/machine.test.ts` | 10 | |
 | [Pairs views](#pairs-views) | `src/games/pairs/views/views.test.tsx` | 5 | |
@@ -808,7 +808,8 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 | # | Test | Feature | Input | Expected output | Why |
 |---|---|---|---|---|---|
 | 482 | needs a front and a back of at most 60 characters, filling in no tags, and rejects an unknown field | Item schema | le chat / cat; a blank front and a 61-character back; an extra field; the key | Tags filled in; problems at `front` and `back`; one problem; `le chat` | A pair is two short sides. |
-| 483 | ships Français–anglais: two-way, every English meaning one word's, every noun with its article | The two-way pack | `francais-anglais` | At least 150 pairs; no English meaning twice; every front starts with le, la or l' | Match-up marks a tile right only if it's one word's partner; the article teaches the gender. |
+| 483 | ships Français–anglais: two-way, every English meaning one word's, each a noun, verb or linking word, every noun with its article | The two-way pack | `francais-anglais` | At least 450 pairs; no English meaning twice; each tagged with exactly one of nouns, verbs, linking-words; every noun's front starts with le, la, les or l' | Match-up marks a tile right only if it's one word's partner; one part of speech each lets players drill one kind; the article teaches the gender. |
+| 565 | shows the gender of every l' noun in Français–anglais, which the article hides | Genders | Every l' word in a noun's front, including both halves of "l'an (m) / l'année (f)" | Each followed by (m), (f) or (m/f) | "l'école" alone doesn't say it's feminine. |
 | 484 | ships Les thèmes: one-way, every theme with at least 7 words, so odd-one-out always has a full group | The one-way pack | `les-themes` | At least 5 themes, each with 7 or more words | An odd-one-out round is 7 words of a group and 3 from others. |
 
 ## Pairs settings

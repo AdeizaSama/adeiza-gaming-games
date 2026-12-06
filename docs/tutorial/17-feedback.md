@@ -181,6 +181,19 @@ Files in `public/` are served as they are, at the same path: `public/sounds/corr
 
 ---
 
+## Content: the A1 lexicon in Français–anglais
+
+**What:** `src/games/pairs/content/francais-anglais.json` grows from 190 nouns to 495 pairs: 305 from an A1 word list (nouns, verbs, linking and time words), and five meanings made fuller from it ("le bureau": office; desk). A small script merged them; the content test then checked the result.
+
+- **Tags:** each pair has one part of speech (`nouns` 312, `verbs` 112, `linking-words` 71) and a topic: the old ones (family, food, town…) plus jobs, appearance, leisure, admin, everyday, and for verbs everyday, etre-verbs, shopping, feelings, activities, reflexive; for linking words joining, storytelling, opinions, time, small-words. On a variant's setup these are the tags players can pick.
+- **Genders:** every `l'` noun now says its gender: "l'école (f)", "l'an (m) / l'année (f)". A new test checks.
+- **The rule kept:** no English meaning twice. The list had one clash, "only" for both *seulement* and *ne… que*; the second is now "only (around a verb)".
+- The être verbs lost their `*` (odd on a tile) and gained the `etre-verbs` tag instead.
+
+French Flash Cards and French Match-Up play every pack item, so they now include verbs and linking words.
+
+---
+
 ## Chapter summary
 
 | Step | What | SDK change? |
@@ -204,4 +217,4 @@ Also: one commit fixing four tests that still used the Back to School variants' 
 - When a setting must reach CSS and the platform's own setting can't be changed, an attribute on `<html>` is the meeting point; redefining Tailwind's variants kept every existing class working.
 - A host that answers missing files with the app's page means "the file exists" can't be checked by status; decoding is the real test.
 
-**Tests:** 546 runtime tests and 31 compile-time checks.
+**Tests:** 547 runtime tests and 31 compile-time checks.
