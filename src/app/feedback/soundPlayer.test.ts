@@ -3,9 +3,13 @@ import { soundNames } from '../../sdk/feedback/feedback'
 import readme from '../../../public/sounds/README.md?raw'
 import { soundPlayer, soundUrl } from './soundPlayer'
 
-/** A stand-in for Web Audio: decodes "audio" text, refuses anything else, and records what it played. */
+/**
+ * A stand-in for Web Audio: decodes "audio" text, refuses anything else, and records what it played (`started`) and
+ * how loud (`volumes`, each sound's gain).
+ */
 function fakeAudio(state: AudioContextState = 'running') {
   const started: unknown[] = []
+  const volumes: number[] = []
   const context = {
     state,
     destination: {},
@@ -15,20 +19,36 @@ function fakeAudio(state: AudioContextState = 'running') {
       if (!text.startsWith('audio:')) throw new Error('not audio')
       return { text } as unknown as AudioBuffer
     }),
+    createGain: () => ({ gain: { value: 1 }, connect: (next: unknown) => next }),
     createBufferSource: () => {
-      const source = { buffer: null as unknown, connect: vi.fn(), start: () => started.push(source.buffer) }
+      let gain: { gain: { value: number } } | undefined
+      const source = {
+        buffer: null as unknown,
+        connect: (next: { gain: { value: number } }) => (gain = next),
+        start: () => {
+          started.push(source.buffer)
+          volumes.push(gain?.gain.value ?? 1)
+        },
+      }
       return source
     },
   }
-  return { context: context as unknown as AudioContext, started, resume: context.resume }
+  return { context: context as unknown as AudioContext, started, volumes, resume: context.resume }
 }
 
-/** The files the "server" has: `correct` and `flip` are audio, `tap` is the app's page (a missing file on the host). */
+/**
+ * The files the "server" has: `correct` as MP3 and as WAV, `flip` as MP3, `skip` as WAV only. `tap.mp3` answers with
+ * the app's page, as the host answers any missing file. Everything else is a 404.
+ */
 function fakeFetch() {
-  return vi.fn(async (url: string) => {
-    const body = url === soundUrl('correct') ? 'audio:correct' : url === soundUrl('flip') ? 'audio:flip' : url === soundUrl('tap') ? '<!doctype html>' : null
-    return body === null ? new Response('', { status: 404 }) : new Response(body)
-  })
+  const files: Record<string, string> = {
+    [soundUrl('correct')]: 'audio:correct.mp3',
+    [soundUrl('correct', 'wav')]: 'audio:correct.wav',
+    [soundUrl('flip')]: 'audio:flip.mp3',
+    [soundUrl('skip', 'wav')]: 'audio:skip.wav',
+    [soundUrl('tap')]: '<!doctype html>',
+  }
+  return vi.fn(async (url: string) => (url in files ? new Response(files[url]) : new Response('', { status: 404 })))
 }
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0))
@@ -49,21 +69,44 @@ describe('soundPlayer', () => {
 
     player.play('correct')
     await settle()
-    expect(fetch.mock.calls.map(([url]) => url).sort()).toEqual(soundNames.map(soundUrl).sort())
-    expect(audio.started).toEqual([{ text: 'audio:correct' }])
+    // Every sound's MP3; a WAV only for a sound whose MP3 didn't decode.
+    const fetched = fetch.mock.calls.map(([url]) => url)
+    expect(fetched.filter((url) => url.endsWith('.mp3')).sort()).toEqual(soundNames.map((name) => soundUrl(name)).sort())
+    expect(fetched).not.toContain(soundUrl('correct', 'wav'))
+    expect(fetched).not.toContain(soundUrl('flip', 'wav'))
+    expect(fetched).toContain(soundUrl('skip', 'wav'))
+    expect(audio.started).toEqual([{ text: 'audio:correct.mp3' }]) // the MP3 wins when both are there
 
+    const calls = fetch.mock.calls.length
     player.play('flip')
     player.play('correct')
     await settle()
     expect(audio.started).toHaveLength(3)
-    expect(fetch).toHaveBeenCalledTimes(soundNames.length) // decoded once, played from memory after
+    expect(fetch).toHaveBeenCalledTimes(calls) // decoded once, played from memory after
+  })
+
+  it('plays each sound at the volume asked for, or full when none is', async () => {
+    const audio = fakeAudio()
+    const player = soundPlayer({ createContext: () => audio.context, fetch: fakeFetch() })
+    player.play('correct', 0.4)
+    player.play('flip')
+    await settle()
+    expect(audio.volumes).toEqual([0.4, 1])
+  })
+
+  it('uses the WAV when there’s no MP3', async () => {
+    const audio = fakeAudio()
+    const player = soundPlayer({ createContext: () => audio.context, fetch: fakeFetch() })
+    player.play('skip')
+    await settle()
+    expect(audio.started).toEqual([{ text: 'audio:skip.wav' }])
   })
 
   it('stays silent, without an error, for a missing file or one that isn’t audio', async () => {
     const audio = fakeAudio()
     const player = soundPlayer({ createContext: () => audio.context, fetch: fakeFetch() })
-    player.play('wrong') // 404
-    player.play('tap') // the app's page, as the host answers a missing file
+    player.play('wrong') // no MP3 and no WAV
+    player.play('tap') // the app's page, as the host answers a missing file, and no WAV
     await settle()
     expect(audio.started).toEqual([])
   })

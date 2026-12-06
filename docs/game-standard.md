@@ -206,7 +206,7 @@ A primitive takes plain props (text, callbacks) and knows nothing about machines
 | `SecretReveal` | One-player-at-a-time private reveal (future: Mafia roles) | Planned |
 | `Vote` | Pick a player or option (future: Mafia) | Planned |
 
-**Feedback** ([ADR 0022](decisions/0022-feedback.md)): primitives answer taps with a sound, a short buzz and a small movement, by asking `useFeedback()` from `src/sdk/feedback/` for `play(name)` (one of `soundNames`) or `celebrate()`. They ask **in the tap's handler**, never because a result is showing, so a game reopened on a result stays quiet. Movements are `motion-safe:animate-…` classes (shake, pop, flip-in, pop-in), so they follow the Animations switch. With no provider (tests, a game's own tests) feedback does nothing; the app plays `public/sounds/<name>.mp3` and shoots confetti, each only with its switch on. A game's own view may ask too.
+**Feedback** ([ADR 0022](decisions/0022-feedback.md)): primitives answer taps with a sound, a short buzz and a small movement, by asking `useFeedback()` from `src/sdk/feedback/` for `play(name)` (one of `soundNames`) or `celebrate()`. They ask **in the tap's handler**, never because a result is showing, so a game reopened on a result stays quiet. Movements are `motion-safe:animate-…` classes (shake, pop, flip-in, pop-in), so they follow the Animations switch. With no provider (tests, a game's own tests) feedback does nothing; the app plays `public/sounds/<name>.mp3` (or `.wav` if there's no MP3) and shoots confetti, each only with its switch on. A game's own view may ask too.
 
 ## 7. Formats
 
@@ -309,7 +309,7 @@ src/
       rules.md         player-facing rules
       README.md        for contributors: what the game is, content guidelines
   themes/*.json        visual themes (§11)
-public/sounds/         the sound effects, one mp3 per name in soundNames, and their credits (ADR 0022)
+public/sounds/         the sound effects, one MP3 (or WAV) per name in soundNames, and their credits (ADR 0022)
 schemas/               JSON Schemas generated from the zod schemas (§10)
 scripts/               validate-content, generate JSON Schemas
 docs/decisions/        decision records

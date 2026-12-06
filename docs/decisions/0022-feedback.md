@@ -41,13 +41,13 @@ const { play, celebrate } = useFeedback()
 play('correct')
 ```
 
-With no provider, both do nothing: tests and games are silent unless they ask otherwise. The app provides the real ones: a Web Audio player for `public/sounds/<name>.mp3`, haptics, confetti (`canvas-confetti`, loaded only when the results first celebrate), and the player's settings. The SDK never reads storage.
+With no provider, both do nothing: tests and games are silent unless they ask otherwise. The app provides the real ones: a Web Audio player for `public/sounds/<name>.mp3` (or, with no MP3, `<name>.wav`, so a sound can be tried before it's compressed), haptics, confetti (`canvas-confetti`, loaded only when the results first celebrate), and the player's settings. The SDK never reads storage.
 
 **Web Audio, not `<audio>`:** an `<audio>` element on a phone starts late enough that a tap and its sound feel apart. Web Audio plays a decoded sound at once. Each file is fetched and decoded the first time it's needed; a file that's missing or isn't audio (the host answers a missing file with the app's page) is silent, not an error.
 
-### Two switches
+### Two switches, and a volume
 
-- **Sound**, a button on every page, play included. On by default: a party game in silence feels broken, and the switch is never more than a tap away.
+- **Sound**, a button on every page, play included. It opens a picker: Off, Low, Medium or High (20%, 40% and 60% of each file's own loudness; buzzes don't change). On, at Medium, by default: a party game in silence feels broken, and the choice is never more than two taps away. Its icon shows the level; picking one plays a chime at it.
 - **Animations**, in the Theme dialog. On a first visit it follows the phone's reduced-motion setting; after that, the player's choice.
 
 The app writes the choice on `<html>` as `data-motion="on"` or `"off"` (and `index.html` puts it back before the first paint, like the theme). Tailwind's `motion-safe:` and `motion-reduce:` variants read that attribute instead of the phone's setting, and theme parts' animations (the starfield) sit under `[data-motion='on']` instead of `@media (prefers-reduced-motion: no-preference)`. The theme parts check (ADR 0011) moves to the new rule.

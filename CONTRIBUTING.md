@@ -82,7 +82,7 @@ Use a picture you made, or one whose license lets anyone reuse it (CC0 or CC BY)
 
 ### Add a sound (no code)
 
-The sound effects are files in `public/sounds/`, one per name: `correct.mp3`, `wrong.mp3`, `fanfare.mp3` and the rest. [The list](public/sounds/README.md) says when each plays, how long it should be and what to look for. Drop a file in with exactly that name, credit it in `public/sounds/CREDITS.md` (CC0, or CC BY with credit), and it plays: a missing file is silent, so nothing breaks before it's there. See [ADR 0022](docs/decisions/0022-feedback.md).
+The sound effects are files in `public/sounds/`, one per name: `correct.mp3`, `wrong.mp3`, `fanfare.mp3` and the rest. [The list](public/sounds/README.md) says when each plays, how long it should be and what to look for. Drop a file in with exactly that name (an MP3; a WAV works too, but is about ten times bigger, so compress it before it ships), credit it in `public/sounds/CREDITS.md` (CC0, or CC BY with credit), and it plays: a missing file is silent, so nothing breaks before it's there. See [ADR 0022](docs/decisions/0022-feedback.md).
 
 ### Fix a game's rules (no code)
 

@@ -164,6 +164,23 @@ Files in `public/` are served as they are, at the same path: `public/sounds/corr
 
 ---
 
+## Step 10: Sound files, and how loud
+
+**What:**
+
+- **The sound files**, all ten, in `public/sounds/` as WAV. `soundPlayer` tries `<name>.mp3` first, then `<name>.wav`: a sound can be tried out before it's compressed, and the smaller MP3 wins once it's there.
+- **A volume.** The Sound button opens a picker: Off, Low, Medium or High. Each level is a share of the file's own loudness (20%, 40%, 60%) through a Web Audio gain node; new players start on Medium. Picking a level plays a chime at it. `storedSetting` in `src/app/settings/deviceSetting.ts` stores a choice of several values the way `deviceSetting` stores a switch (which is now built on it); `volume` is the first.
+
+**Why the files are big for now:** WAV isn't compressed. The ten files are 2.6 MB, and every player downloads all of them on their first tap. As MP3s (mono, 112 kbps) they're about a tenth of that; converting is one ffmpeg line per file (see `public/sounds/README.md`).
+
+**A bug caught by the tests:** the picker first read the volume only when sound was on (`sound.use() ? volume.use() : 'off'`). React needs a component to call the same hooks in the same order every time it draws, so picking Off crashed the page. Both are read every time now, then combined.
+
+### How to verify
+
+`pnpm test src/app/feedback src/app/settings`. Run `pnpm dev`, tap the speaker, try Low and High: the chime changes loudness.
+
+---
+
 ## Chapter summary
 
 | Step | What | SDK change? |
@@ -177,6 +194,7 @@ Files in `public/` are served as they are, at the same path: `public/sounds/corr
 | 7 | The primitives answer taps | Yes: primitives' taps, `useOnce` |
 | 8 | Name Ten's board, reviews, and the results celebrate | Yes: `PromptCard`, `Review`, `ResultsView` |
 | 9 | The sound list, credits and docs | |
+| 10 | Sound files (WAV, with an MP3-first fallback) and a volume picker | |
 
 Also: one commit fixing four tests that still used the Back to School variants' old names.
 
@@ -186,4 +204,4 @@ Also: one commit fixing four tests that still used the Back to School variants' 
 - When a setting must reach CSS and the platform's own setting can't be changed, an attribute on `<html>` is the meeting point; redefining Tailwind's variants kept every existing class working.
 - A host that answers missing files with the app's page means "the file exists" can't be checked by status; decoding is the real test.
 
-**Tests:** 540 runtime tests and 31 compile-time checks.
+**Tests:** 546 runtime tests and 31 compile-time checks.

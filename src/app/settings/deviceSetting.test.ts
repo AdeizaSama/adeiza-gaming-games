@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import html from '../../../index.html?raw'
-import { applyMotion, deviceSetting } from './deviceSetting'
+import { applyMotion, deviceSetting, storedSetting, volumeLevels } from './deviceSetting'
 
 const root = () => document.documentElement
 
@@ -64,5 +64,24 @@ describe('the Animations switch on the page', () => {
     new Function(script)()
     expect(root().dataset.motion).toBe('on')
     vi.restoreAllMocks()
+  })
+})
+
+describe('storedSetting', () => {
+  beforeEach(() => localStorage.clear())
+
+  it('keeps one of its values, starts from the starting one, and ignores anything else found in storage', () => {
+    const level = storedSetting('test:level', { low: 'low', medium: 'medium', high: 'high' }, () => 'medium')
+    expect(level.get()).toBe('medium')
+    level.set('high')
+    expect(localStorage.getItem('test:level')).toBe('high')
+    expect(storedSetting('test:level', { low: 'low', high: 'high' }, () => 'low').get()).toBe('high')
+    localStorage.setItem('test:level', 'loud')
+    expect(storedSetting('test:level', { low: 'low', high: 'high' }, () => 'low').get()).toBe('low')
+  })
+
+  it('starts the volume on medium: 40% of each sound’s loudness', () => {
+    expect(volumeLevels).toEqual({ low: 0.2, medium: 0.4, high: 0.6 })
+    expect(storedSetting('ku-zo-wasa:volume', { low: 'low', medium: 'medium', high: 'high' }, () => 'medium').get()).toBe('medium')
   })
 })

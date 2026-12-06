@@ -1,5 +1,5 @@
 import type { Feedback, SoundName } from '../../sdk/feedback/feedback'
-import type { DeviceSetting } from '../settings/deviceSetting'
+import { volumeLevels, type DeviceSetting, type StoredSetting, type VolumeLevel } from '../settings/deviceSetting'
 import type { SoundPlayer } from './soundPlayer'
 
 /** Short buzzes, in milliseconds (ADR 0022): one for right, two for wrong, a long one when time runs out. */
@@ -13,6 +13,8 @@ export interface AppFeedbackParts {
   player: SoundPlayer
   /** The Sound switch: sounds and buzzes. */
   sound: DeviceSetting
+  /** How loud: low, medium or high. */
+  volume: StoredSetting<VolumeLevel>
   /** The Animations switch: confetti. */
   motion: DeviceSetting
   /** Shoots confetti. Loaded only when first needed. */
@@ -22,11 +24,11 @@ export interface AppFeedbackParts {
 }
 
 /** What the app does when a primitive asks for feedback (ADR 0022): each kind only when its switch is on. */
-export function appFeedback({ player, sound, motion, confetti, vibrate = (pattern) => globalThis.navigator?.vibrate?.(pattern) }: AppFeedbackParts): Feedback {
+export function appFeedback({ player, sound, volume, motion, confetti, vibrate = (pattern) => globalThis.navigator?.vibrate?.(pattern) }: AppFeedbackParts): Feedback {
   return {
     play(name) {
       if (!sound.get()) return
-      player.play(name)
+      player.play(name, volumeLevels[volume.get()])
       const buzz = buzzes[name]
       if (buzz !== undefined) {
         try {

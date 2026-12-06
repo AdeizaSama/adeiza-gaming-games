@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { deviceSetting } from '../settings/deviceSetting'
+import { deviceSetting, storedSetting, type VolumeLevel } from '../settings/deviceSetting'
 import { appFeedback } from './appFeedback'
 
 const memory = () => {
@@ -10,8 +10,9 @@ const memory = () => {
 function setup(soundOn: boolean, motionOn: boolean) {
   const storage = memory()
   const sound = deviceSetting('sound', () => soundOn, () => storage)
+  const volume = storedSetting<VolumeLevel>('volume', { low: 'low', medium: 'medium', high: 'high' }, () => 'medium', () => storage)
   const motion = deviceSetting('motion', () => motionOn, () => storage)
-  const parts = { player: { play: vi.fn() }, sound, motion, confetti: vi.fn(), vibrate: vi.fn() }
+  const parts = { player: { play: vi.fn() }, sound, volume, motion, confetti: vi.fn(), vibrate: vi.fn() }
   return { ...parts, feedback: appFeedback(parts) }
 }
 
@@ -24,6 +25,16 @@ describe('appFeedback', () => {
     feedback.play('time-up')
     expect(player.play.mock.calls.map(([name]) => name)).toEqual(['correct', 'wrong', 'tap', 'time-up'])
     expect(vibrate.mock.calls).toEqual([[30], [[40, 60, 40]], [300]])
+  })
+
+  it('plays at the chosen volume: low 20%, medium 40% (the start), high 60%', () => {
+    const { feedback, player, volume } = setup(true, true)
+    feedback.play('tap')
+    volume.set('high')
+    feedback.play('tap')
+    volume.set('low')
+    feedback.play('tap')
+    expect(player.play.mock.calls.map(([, level]) => level)).toEqual([0.4, 0.6, 0.2])
   })
 
   it('is silent and still with Sound off, and follows the switch as it changes', () => {
