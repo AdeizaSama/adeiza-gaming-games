@@ -35,7 +35,7 @@ describe('setup screen', () => {
     expect(within(screen.getByRole('group', { name: 'Rounds' })).getByText('3')).toBeDefined()
     expect(within(screen.getByRole('group', { name: 'Turn length' })).getByText('60 seconds')).toBeDefined()
     expect(screen.getByRole<HTMLInputElement>('checkbox', { name: /Back to School/ }).checked).toBe(true)
-    expect(screen.getByText('34 items to play')).toBeDefined()
+    expect(screen.getByText('615 items to play')).toBeDefined() // every pack, the animation one included
 
     await user.clear(team(1))
     await user.type(team(1), 'Lions')
@@ -109,7 +109,7 @@ describe('setup screen', () => {
     renderAt('/charades')
     const bar = start().closest('[data-bar]')!
     expect(bar.className).not.toMatch(/\b(bg|backdrop)-/)
-    expect(screen.getByText('34 items to play').className).toContain('bg-background/75')
+    expect(screen.getByText('615 items to play').className).toContain('bg-background/75')
   })
 
   it('counts the items a tag leaves, and needs at least one pack', async () => {
@@ -119,9 +119,10 @@ describe('setup screen', () => {
     await user.click(screen.getByRole('button', { name: 'snack' }))
     expect(screen.getByText('5 items to play')).toBeDefined()
     await user.click(screen.getByRole('button', { name: 'song' }))
-    expect(screen.getByText('7 items to play')).toBeDefined()
+    expect(screen.getByText('16 items to play')).toBeDefined() // 7 from Back to School, 9 theme songs from Animation
 
     await user.click(screen.getByRole('checkbox', { name: /Back to School/ }))
+    await user.click(screen.getByRole('checkbox', { name: /^Animation/ }))
     expect(screen.getByText('Pick at least one pack')).toBeDefined()
     expect(screen.queryByRole('button', { name: 'snack' })).toBeNull()
     expect(start().disabled).toBe(true)

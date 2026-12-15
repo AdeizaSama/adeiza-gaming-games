@@ -1,0 +1,4908 @@
+{
+  "$schema": "../../../../schemas/charades.pack.schema.json",
+  "id": "animation",
+  "name": "Animation",
+  "description": "Anime and Western comics & cartoons: characters, places, abilities and the shows and movies they come from.",
+  "language": "en",
+  "maturity": "everyone",
+  "contributors": [
+    "AdeizaSama"
+  ],
+  "items": [
+    {
+      "text": "Goku",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Vegeta",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Gohan",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Piccolo",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Frieza",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Cell",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Majin Buu",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Trunks",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Broly",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Beerus",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Bulma",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Krillin",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Naruto Uzumaki",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Sasuke Uchiha",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Sakura",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Kakashi",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Itachi Uchiha",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Madara Uchiha",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Jiraiya",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Tsunade",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Rock Lee",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Gaara",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Hinata Hyuga",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Pain",
+      "tags": [
+        "anime",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Monkey D. Luffy",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Roronoa Zoro",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Sanji",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Nami",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Tony Tony Chopper",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Nico Robin",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Brook",
+      "tags": [
+        "anime",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Franky",
+      "tags": [
+        "anime",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Portgas D. Ace",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Shanks",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Whitebeard",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Boa Hancock",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Doflamingo",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Kaido",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Big Mom",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Blackbeard",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Eren Yeager",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Mikasa Ackerman",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Armin",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Levi Ackerman",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Erwin",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Reiner",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Light Yagami",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "L",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Misa Amane",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Ryuk",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Edward Elric",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Alphonse Elric",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Roy Mustang",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Spike Spiegel",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Saitama",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Genos",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Tanjiro",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Nezuko",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Zenitsu",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Inosuke",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Giyu Tomioka",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Muzan Kibutsuji",
+      "tags": [
+        "anime",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Gojo Satoru",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Yuji Itadori",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Megumi Fushiguro",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Nobara",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Sukuna",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Toji Fushiguro",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Ichigo Kurosaki",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Rukia",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Aizen Sosuke",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "All Might",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Izuku Midoriya",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Bakugo",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Todoroki",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Killua",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Gon Freecss",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Hisoka",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Kurapika",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Lelouch Lamperouge",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Shinji Ikari",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Rei Ayanami",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Asuka Langley",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Asta",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Guts",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Griffith",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Thorfinn",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Senku Ishigami",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Denji",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Power",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Makima",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Anya Forger",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Loid Forger",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Frieren",
+      "tags": [
+        "anime",
+        "character",
+        "show"
+      ]
+    },
+    {
+      "text": "Sung Jinwoo",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Jotaro Kujo",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Dio Brando",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Joseph Joestar",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Pikachu",
+      "tags": [
+        "anime",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Ash Ketchum",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Sailor Moon",
+      "tags": [
+        "anime",
+        "character",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Inuyasha",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Erza Scarlet",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Natsu Dragneel",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Meliodas",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Escanor",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Kamehameha",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Spirit Bomb",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Final Flash",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Galick Gun",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Special Beam Cannon",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Solar Flare",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Instant Transmission",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Fusion Dance",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Super Saiyan",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Ultra Instinct",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Rasengan",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Chidori",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Sharingan",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Byakugan",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Rinnegan",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Amaterasu",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Susanoo",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Shadow Clone Jutsu",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Substitution Jutsu",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Eight Gates",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Bankai",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Getsuga Tensho",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Domain Expansion",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Hollow Purple",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Black Flash",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Six Eyes",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Gear Fifth",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Conqueror's Haki",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Gomu Gomu no Pistol",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "ODM Gear",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Titan Shifting",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Founding Titan",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Equivalent Exchange",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Philosopher's Stone",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "One For All",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Detroit Smash",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Explosion Quirk",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Stand",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Star Platinum",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Hamon",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Nen",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Water Breathing",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Thunder Breathing",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Sun Breathing",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Studio Ghibli",
+      "tags": [
+        "anime",
+        "studio"
+      ]
+    },
+    {
+      "text": "MAPPA",
+      "tags": [
+        "anime",
+        "studio"
+      ]
+    },
+    {
+      "text": "Ufotable",
+      "tags": [
+        "anime",
+        "studio"
+      ]
+    },
+    {
+      "text": "Madhouse",
+      "tags": [
+        "anime",
+        "studio"
+      ]
+    },
+    {
+      "text": "Kyoto Animation",
+      "tags": [
+        "anime",
+        "studio"
+      ]
+    },
+    {
+      "text": "Toei Animation",
+      "tags": [
+        "anime",
+        "studio"
+      ]
+    },
+    {
+      "text": "Bones",
+      "tags": [
+        "anime",
+        "studio"
+      ]
+    },
+    {
+      "text": "Trigger",
+      "tags": [
+        "anime",
+        "studio"
+      ]
+    },
+    {
+      "text": "Wit Studio",
+      "tags": [
+        "anime",
+        "studio"
+      ]
+    },
+    {
+      "text": "Sunrise",
+      "tags": [
+        "anime",
+        "studio"
+      ]
+    },
+    {
+      "text": "Pierrot",
+      "tags": [
+        "anime",
+        "studio"
+      ]
+    },
+    {
+      "text": "A-1 Pictures",
+      "tags": [
+        "anime",
+        "studio"
+      ]
+    },
+    {
+      "text": "CloverWorks",
+      "tags": [
+        "anime",
+        "studio"
+      ]
+    },
+    {
+      "text": "Spirited Away",
+      "tags": [
+        "anime",
+        "movie"
+      ]
+    },
+    {
+      "text": "My Neighbor Totoro",
+      "tags": [
+        "anime",
+        "movie"
+      ]
+    },
+    {
+      "text": "Princess Mononoke",
+      "tags": [
+        "anime",
+        "movie"
+      ]
+    },
+    {
+      "text": "Howl's Moving Castle",
+      "tags": [
+        "anime",
+        "movie"
+      ]
+    },
+    {
+      "text": "Castle in the Sky",
+      "tags": [
+        "anime",
+        "movie"
+      ]
+    },
+    {
+      "text": "Kiki's Delivery Service",
+      "tags": [
+        "anime",
+        "movie"
+      ]
+    },
+    {
+      "text": "Ponyo",
+      "tags": [
+        "anime",
+        "movie"
+      ]
+    },
+    {
+      "text": "Grave of the Fireflies",
+      "tags": [
+        "anime",
+        "movie"
+      ]
+    },
+    {
+      "text": "The Wind Rises",
+      "tags": [
+        "anime",
+        "movie"
+      ]
+    },
+    {
+      "text": "Akira",
+      "tags": [
+        "anime",
+        "movie"
+      ]
+    },
+    {
+      "text": "Your Name",
+      "tags": [
+        "anime",
+        "movie"
+      ]
+    },
+    {
+      "text": "Weathering With You",
+      "tags": [
+        "anime",
+        "movie"
+      ]
+    },
+    {
+      "text": "Suzume",
+      "tags": [
+        "anime",
+        "movie"
+      ]
+    },
+    {
+      "text": "A Silent Voice",
+      "tags": [
+        "anime",
+        "movie"
+      ]
+    },
+    {
+      "text": "Perfect Blue",
+      "tags": [
+        "anime",
+        "movie"
+      ]
+    },
+    {
+      "text": "Paprika",
+      "tags": [
+        "anime",
+        "movie"
+      ]
+    },
+    {
+      "text": "Ghost in the Shell",
+      "tags": [
+        "anime",
+        "movie"
+      ]
+    },
+    {
+      "text": "Summer Wars",
+      "tags": [
+        "anime",
+        "movie"
+      ]
+    },
+    {
+      "text": "Wolf Children",
+      "tags": [
+        "anime",
+        "movie"
+      ]
+    },
+    {
+      "text": "Mugen Train",
+      "tags": [
+        "anime",
+        "movie"
+      ]
+    },
+    {
+      "text": "Jujutsu Kaisen 0",
+      "tags": [
+        "anime",
+        "movie"
+      ]
+    },
+    {
+      "text": "Naruto",
+      "tags": [
+        "anime",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Naruto Shippuden",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "One Piece",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Bleach",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Dragon Ball Z",
+      "tags": [
+        "anime",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Dragon Ball Super",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Demon Slayer",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Jujutsu Kaisen",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "My Hero Academia",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Attack on Titan",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Death Note",
+      "tags": [
+        "anime",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Tokyo Ghoul",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Black Clover",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Fairy Tail",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Sword Art Online",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Mob Psycho 100",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "One Punch Man",
+      "tags": [
+        "anime",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Code Geass",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Steins;Gate",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Vinland Saga",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Berserk",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "JoJo's Bizarre Adventure",
+      "tags": [
+        "anime",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Chainsaw Man",
+      "tags": [
+        "anime",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Spy x Family",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Solo Leveling",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Re:Zero",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Konosuba",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Pokemon",
+      "tags": [
+        "anime",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Yu-Gi-Oh",
+      "tags": [
+        "anime",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Cowboy Bebop",
+      "tags": [
+        "anime",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Neon Genesis Evangelion",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Fullmetal Alchemist",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Hunter x Hunter",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Dr. Stone",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "The Seven Deadly Sins",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Tokyo Revengers",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Akira Toriyama",
+      "tags": [
+        "anime",
+        "creator"
+      ]
+    },
+    {
+      "text": "Eiichiro Oda",
+      "tags": [
+        "anime",
+        "creator"
+      ]
+    },
+    {
+      "text": "Masashi Kishimoto",
+      "tags": [
+        "anime",
+        "creator"
+      ]
+    },
+    {
+      "text": "Tite Kubo",
+      "tags": [
+        "anime",
+        "creator"
+      ]
+    },
+    {
+      "text": "Hajime Isayama",
+      "tags": [
+        "anime",
+        "creator"
+      ]
+    },
+    {
+      "text": "Gege Akutami",
+      "tags": [
+        "anime",
+        "creator"
+      ]
+    },
+    {
+      "text": "Yamcha",
+      "tags": [
+        "anime",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Master Roshi",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Android 18",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Mr. Satan",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Shenron",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Gogeta",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Jiren",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Bardock",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Orochimaru",
+      "tags": [
+        "anime",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Might Guy",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Minato Namikaze",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Shikamaru Nara",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Obito Uchiha",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Zabuza Momochi",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Deidara",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Kisame Hoshigaki",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Kaguya Otsutsuki",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Hashirama Senju",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Usopp",
+      "tags": [
+        "anime",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Buggy",
+      "tags": [
+        "anime",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Crocodile",
+      "tags": [
+        "anime",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Trafalgar Law",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Sabo",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Dracule Mihawk",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Monkey D. Garp",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Gol D. Roger",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Marco the Phoenix",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Sasha Braus",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Jean Kirstein",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Hange Zoe",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Zeke Yeager",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Annie Leonhart",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Kyojuro Rengoku",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Tengen Uzui",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Shinobu Kocho",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Mitsuri Kanroji",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Muichiro Tokito",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Akaza",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Panda",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Kento Nanami",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Maki Zenin",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Yuta Okkotsu",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Mahito",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Suguru Geto",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Tsuyu Asui",
+      "tags": [
+        "anime",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Tomura Shigaraki",
+      "tags": [
+        "anime",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Ochaco Uraraka",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Tenya Iida",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Eijiro Kirishima",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Shota Aizawa",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Dabi",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Renji Abarai",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Byakuya Kuchiki",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Kenpachi Zaraki",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Toshiro Hitsugaya",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Orihime Inoue",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Kisuke Urahara",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Chrollo Lucilfer",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Meruem",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Leorio",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Winry Rockbell",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Scar",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Greed",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "King Bradley",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Totoro",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "No-Face",
+      "tags": [
+        "anime",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Calcifer",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Chihiro",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Ken Kaneki",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Megumin",
+      "tags": [
+        "anime",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Subaru Natsuki",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Kirito",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Mob",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Yor Forger",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Aki Hayakawa",
+      "tags": [
+        "anime",
+        "character"
+      ]
+    },
+    {
+      "text": "Summoning Jutsu",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Hand Seals",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Tailed Beast Bomb",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Sage Mode",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Flying Raijin",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Destructo Disk",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Wolf Fang Fist",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Big Bang Attack",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Kaioken",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Super Saiyan Blue",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Devil Fruit",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Three Sword Style",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Armament Haki",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Observation Haki",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Diable Jambe",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Shikai",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Hollow Mask",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Flash Step",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Cero",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Malevolent Shrine",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Cursed Energy",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Ten Shadows",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Half-Cold Half-Hot",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Zero Gravity",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Total Concentration Breathing",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Flame Breathing",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Blood Demon Art",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Alchemy",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Geass",
+      "tags": [
+        "anime",
+        "ability"
+      ]
+    },
+    {
+      "text": "Spirit Gun",
+      "tags": [
+        "anime",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Poke Ball",
+      "tags": [
+        "anime",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Shuriken",
+      "tags": [
+        "anime",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Kunai",
+      "tags": [
+        "anime",
+        "item"
+      ]
+    },
+    {
+      "text": "Leaf Village Headband",
+      "tags": [
+        "anime",
+        "item"
+      ]
+    },
+    {
+      "text": "Akatsuki Cloak",
+      "tags": [
+        "anime",
+        "item"
+      ]
+    },
+    {
+      "text": "Straw Hat",
+      "tags": [
+        "anime",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Jolly Roger",
+      "tags": [
+        "anime",
+        "item"
+      ]
+    },
+    {
+      "text": "Den Den Mushi",
+      "tags": [
+        "anime",
+        "item"
+      ]
+    },
+    {
+      "text": "Log Pose",
+      "tags": [
+        "anime",
+        "item"
+      ]
+    },
+    {
+      "text": "Wanted Poster",
+      "tags": [
+        "anime",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Dragon Balls",
+      "tags": [
+        "anime",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Scouter",
+      "tags": [
+        "anime",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Senzu Bean",
+      "tags": [
+        "anime",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Flying Nimbus",
+      "tags": [
+        "anime",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Nezuko's Box",
+      "tags": [
+        "anime",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Nichirin Blade",
+      "tags": [
+        "anime",
+        "item"
+      ]
+    },
+    {
+      "text": "Zanpakuto",
+      "tags": [
+        "anime",
+        "item"
+      ]
+    },
+    {
+      "text": "Sukuna's Finger",
+      "tags": [
+        "anime",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Automail",
+      "tags": [
+        "anime",
+        "item"
+      ]
+    },
+    {
+      "text": "Titan Serum",
+      "tags": [
+        "anime",
+        "item"
+      ]
+    },
+    {
+      "text": "Kiki's Broom",
+      "tags": [
+        "anime",
+        "item"
+      ]
+    },
+    {
+      "text": "Manga",
+      "tags": [
+        "anime",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Ramen Bowl",
+      "tags": [
+        "anime",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Rice Ball",
+      "tags": [
+        "anime",
+        "item"
+      ]
+    },
+    {
+      "text": "Truck-kun",
+      "tags": [
+        "anime",
+        "item"
+      ]
+    },
+    {
+      "text": "Millennium Puzzle",
+      "tags": [
+        "anime",
+        "item"
+      ]
+    },
+    {
+      "text": "Dragon Ball",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Yu Yu Hakusho",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Rurouni Kenshin",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Fruits Basket",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Gintama",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Haikyuu",
+      "tags": [
+        "anime",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Blue Lock",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Slam Dunk",
+      "tags": [
+        "anime",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Captain Tsubasa",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Initial D",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Soul Eater",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Gurren Lagann",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Kill la Kill",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Assassination Classroom",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "The Promised Neverland",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Parasyte",
+      "tags": [
+        "anime",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Doraemon",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Fist of the North Star",
+      "tags": [
+        "anime",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Bungo Stray Dogs",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Overlord",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Mushoku Tensei",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Oshi no Ko",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Samurai Champloo",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Blue Exorcist",
+      "tags": [
+        "anime",
+        "show"
+      ]
+    },
+    {
+      "text": "Spider-Man",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Iron Man (Tony Stark)",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Captain America",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Thor",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Hulk",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Black Panther",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Wolverine",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Deadpool",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Doctor Strange",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Scarlet Witch",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ]
+    },
+    {
+      "text": "Thanos",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Loki (Marvel)",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Venom",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Doctor Doom",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ]
+    },
+    {
+      "text": "Magneto",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Professor X",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Ghost Rider",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Superman",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Batman",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Wonder Woman",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "The Flash",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Aquaman",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Joker",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Harley Quinn",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Robin",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Nightwing",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Beast Boy",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Cyborg",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ]
+    },
+    {
+      "text": "Shazam",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Martian Manhunter",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ]
+    },
+    {
+      "text": "Lex Luthor",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ]
+    },
+    {
+      "text": "Darkseid",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Bane",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Catwoman",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Starfire",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ]
+    },
+    {
+      "text": "Homer Simpson",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Bart Simpson",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Stewie Griffin",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Rick Sanchez",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Morty Smith",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ]
+    },
+    {
+      "text": "BoJack Horseman",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ]
+    },
+    {
+      "text": "Bugs Bunny",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Daffy Duck",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Patrick Star",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Mickey Mouse",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Donald Duck",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Goofy",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Garfield",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Snoopy",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ]
+    },
+    {
+      "text": "Skeletor",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Mojo Jojo",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Perry the Platypus",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Doofenshmirtz",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Jimmy Neutron",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Danny Phantom",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Invader Zim",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Aang",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Omni-Man",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Atom Eve",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ]
+    },
+    {
+      "text": "Allen the Alien",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ]
+    },
+    {
+      "text": "Battle Beast",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ]
+    },
+    {
+      "text": "Spawn",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Hellboy",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Negan",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Scott Pilgrim",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Usagi Yojimbo",
+      "tags": [
+        "comics-cartoons",
+        "character"
+      ]
+    },
+    {
+      "text": "Adventure Time",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act",
+        "sing"
+      ]
+    },
+    {
+      "text": "Regular Show",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Steven Universe",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "The Amazing World of Gumball",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Foster's Home for Imaginary Friends",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "The Grim Adventures of Billy & Mandy",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Codename: Kids Next Door",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Over the Garden Wall",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Avatar: The Last Airbender",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "The Legend of Korra",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "The Fairly OddParents",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "The Ren & Stimpy Show",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "The Adventures of Jimmy Neutron",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Rocko's Modern Life",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Gravity Falls",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act",
+        "sing"
+      ]
+    },
+    {
+      "text": "Phineas and Ferb",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act",
+        "sing"
+      ]
+    },
+    {
+      "text": "DuckTales",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act",
+        "sing"
+      ]
+    },
+    {
+      "text": "Gargoyles",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Darkwing Duck",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Batman: The Animated Series",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act",
+        "sing"
+      ]
+    },
+    {
+      "text": "Spider-Man: The Animated Series",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act",
+        "sing"
+      ]
+    },
+    {
+      "text": "Batman Beyond",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Static Shock",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Teen Titans Go!",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "South Park",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Family Guy",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Futurama",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "King of the Hill",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Bob's Burgers",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Arcane",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Invincible",
+      "tags": [
+        "comics-cartoons",
+        "show"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Spider-Man: Into the Spider-Verse",
+      "tags": [
+        "comics-cartoons",
+        "movie"
+      ]
+    },
+    {
+      "text": "Spider-Man: Across the Spider-Verse",
+      "tags": [
+        "comics-cartoons",
+        "movie"
+      ]
+    },
+    {
+      "text": "The Incredibles",
+      "tags": [
+        "comics-cartoons",
+        "movie"
+      ]
+    },
+    {
+      "text": "The Lion King",
+      "tags": [
+        "comics-cartoons",
+        "movie"
+      ]
+    },
+    {
+      "text": "Beauty and the Beast (1991)",
+      "tags": [
+        "comics-cartoons",
+        "movie"
+      ]
+    },
+    {
+      "text": "Aladdin (1992)",
+      "tags": [
+        "comics-cartoons",
+        "movie"
+      ]
+    },
+    {
+      "text": "The Little Mermaid (1989)",
+      "tags": [
+        "comics-cartoons",
+        "movie"
+      ]
+    },
+    {
+      "text": "Frozen",
+      "tags": [
+        "comics-cartoons",
+        "movie"
+      ]
+    },
+    {
+      "text": "Moana",
+      "tags": [
+        "comics-cartoons",
+        "movie"
+      ]
+    },
+    {
+      "text": "Shrek",
+      "tags": [
+        "comics-cartoons",
+        "movie"
+      ]
+    },
+    {
+      "text": "Kung Fu Panda",
+      "tags": [
+        "comics-cartoons",
+        "movie"
+      ]
+    },
+    {
+      "text": "The Iron Giant",
+      "tags": [
+        "comics-cartoons",
+        "movie"
+      ]
+    },
+    {
+      "text": "The Dark Knight",
+      "tags": [
+        "comics-cartoons",
+        "movie"
+      ]
+    },
+    {
+      "text": "Avengers: Infinity War",
+      "tags": [
+        "comics-cartoons",
+        "movie"
+      ]
+    },
+    {
+      "text": "Mjolnir",
+      "tags": [
+        "comics-cartoons",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Captain America's shield",
+      "tags": [
+        "comics-cartoons",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Web-shooters",
+      "tags": [
+        "comics-cartoons",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "The Batmobile",
+      "tags": [
+        "comics-cartoons",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Batarang",
+      "tags": [
+        "comics-cartoons",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Kryptonite",
+      "tags": [
+        "comics-cartoons",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Green Lantern ring",
+      "tags": [
+        "comics-cartoons",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "The Infinity Gauntlet",
+      "tags": [
+        "comics-cartoons",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "The Omnitrix",
+      "tags": [
+        "comics-cartoons",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "He-Man's Power Sword",
+      "tags": [
+        "comics-cartoons",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Scooby Snacks",
+      "tags": [
+        "comics-cartoons",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "The Mystery Machine",
+      "tags": [
+        "comics-cartoons",
+        "item"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Web-slinging",
+      "tags": [
+        "comics-cartoons",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Wall-crawling",
+      "tags": [
+        "comics-cartoons",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Spidey-sense",
+      "tags": [
+        "comics-cartoons",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Elasticity",
+      "tags": [
+        "comics-cartoons",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Invisibility",
+      "tags": [
+        "comics-cartoons",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Telepathy",
+      "tags": [
+        "comics-cartoons",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Super speed",
+      "tags": [
+        "comics-cartoons",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Heat vision",
+      "tags": [
+        "comics-cartoons",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Going ghost (Danny Phantom)",
+      "tags": [
+        "comics-cartoons",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Airbending",
+      "tags": [
+        "comics-cartoons",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Waterbending",
+      "tags": [
+        "comics-cartoons",
+        "ability"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "With great power comes great responsibility",
+      "tags": [
+        "comics-cartoons",
+        "catchphrase"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Avengers assemble",
+      "tags": [
+        "comics-cartoons",
+        "catchphrase"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "I am vengeance, I am the night, I am Batman",
+      "tags": [
+        "comics-cartoons",
+        "catchphrase"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Up, up and away",
+      "tags": [
+        "comics-cartoons",
+        "catchphrase"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "It's clobberin' time",
+      "tags": [
+        "comics-cartoons",
+        "catchphrase"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Flame on!",
+      "tags": [
+        "comics-cartoons",
+        "catchphrase"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Hulk smash",
+      "tags": [
+        "comics-cartoons",
+        "catchphrase"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Wakanda forever",
+      "tags": [
+        "comics-cartoons",
+        "catchphrase"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Scooby-Dooby-Doo!",
+      "tags": [
+        "comics-cartoons",
+        "catchphrase"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "To infinity and beyond",
+      "tags": [
+        "comics-cartoons",
+        "catchphrase"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "By the power of Grayskull",
+      "tags": [
+        "comics-cartoons",
+        "catchphrase"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "1960s Spider-Man theme song",
+      "tags": [
+        "comics-cartoons",
+        "song"
+      ],
+      "modes": [
+        "describe",
+        "sing"
+      ]
+    },
+    {
+      "text": "1966 Batman theme song",
+      "tags": [
+        "comics-cartoons",
+        "song"
+      ],
+      "modes": [
+        "describe",
+        "sing"
+      ]
+    },
+    {
+      "text": "DuckTales theme song",
+      "tags": [
+        "comics-cartoons",
+        "song"
+      ],
+      "modes": [
+        "describe",
+        "sing"
+      ]
+    },
+    {
+      "text": "Scooby-Doo theme song",
+      "tags": [
+        "comics-cartoons",
+        "song"
+      ],
+      "modes": [
+        "describe",
+        "sing"
+      ]
+    },
+    {
+      "text": "SpongeBob SquarePants theme song",
+      "tags": [
+        "comics-cartoons",
+        "song"
+      ],
+      "modes": [
+        "describe",
+        "sing"
+      ]
+    },
+    {
+      "text": "Ninja Turtles theme song (1987)",
+      "tags": [
+        "comics-cartoons",
+        "song"
+      ],
+      "modes": [
+        "describe",
+        "sing"
+      ]
+    },
+    {
+      "text": "Meet the Flintstones",
+      "tags": [
+        "comics-cartoons",
+        "song"
+      ],
+      "modes": [
+        "describe",
+        "sing"
+      ]
+    },
+    {
+      "text": "Animaniacs theme song",
+      "tags": [
+        "comics-cartoons",
+        "song"
+      ],
+      "modes": [
+        "describe",
+        "sing"
+      ]
+    },
+    {
+      "text": "Call Me, Beep Me (Kim Possible)",
+      "tags": [
+        "comics-cartoons",
+        "song"
+      ],
+      "modes": [
+        "describe",
+        "sing"
+      ]
+    },
+    {
+      "text": "Stan Lee",
+      "tags": [
+        "comics-cartoons",
+        "creator"
+      ]
+    },
+    {
+      "text": "Jack Kirby",
+      "tags": [
+        "comics-cartoons",
+        "creator"
+      ]
+    },
+    {
+      "text": "Steve Ditko",
+      "tags": [
+        "comics-cartoons",
+        "creator"
+      ]
+    },
+    {
+      "text": "Walt Disney",
+      "tags": [
+        "comics-cartoons",
+        "creator"
+      ]
+    },
+    {
+      "text": "Bruce Timm",
+      "tags": [
+        "comics-cartoons",
+        "creator"
+      ]
+    },
+    {
+      "text": "Genndy Tartakovsky",
+      "tags": [
+        "comics-cartoons",
+        "creator"
+      ]
+    },
+    {
+      "text": "Craig McCracken",
+      "tags": [
+        "comics-cartoons",
+        "creator"
+      ]
+    },
+    {
+      "text": "Rebecca Sugar",
+      "tags": [
+        "comics-cartoons",
+        "creator"
+      ]
+    },
+    {
+      "text": "Mel Blanc",
+      "tags": [
+        "comics-cartoons",
+        "voice-actor"
+      ]
+    },
+    {
+      "text": "Kevin Conroy",
+      "tags": [
+        "comics-cartoons",
+        "voice-actor"
+      ]
+    },
+    {
+      "text": "Mark Hamill (voice of the Joker)",
+      "tags": [
+        "comics-cartoons",
+        "voice-actor"
+      ]
+    },
+    {
+      "text": "Tom Kenny",
+      "tags": [
+        "comics-cartoons",
+        "voice-actor"
+      ]
+    },
+    {
+      "text": "Tara Strong",
+      "tags": [
+        "comics-cartoons",
+        "voice-actor"
+      ]
+    },
+    {
+      "text": "Marvel",
+      "tags": [
+        "comics-cartoons",
+        "publisher"
+      ]
+    },
+    {
+      "text": "DC",
+      "tags": [
+        "comics-cartoons",
+        "publisher"
+      ]
+    },
+    {
+      "text": "Image Comics",
+      "tags": [
+        "comics-cartoons",
+        "publisher"
+      ]
+    },
+    {
+      "text": "Dark Horse Comics",
+      "tags": [
+        "comics-cartoons",
+        "publisher"
+      ]
+    },
+    {
+      "text": "Cartoon Network",
+      "tags": [
+        "comics-cartoons",
+        "publisher"
+      ]
+    },
+    {
+      "text": "Nickelodeon",
+      "tags": [
+        "comics-cartoons",
+        "publisher"
+      ]
+    },
+    {
+      "text": "Toonami",
+      "tags": [
+        "comics-cartoons",
+        "publisher"
+      ]
+    },
+    {
+      "text": "Boomerang",
+      "tags": [
+        "comics-cartoons",
+        "publisher"
+      ]
+    },
+    {
+      "text": "The Avengers",
+      "tags": [
+        "comics-cartoons",
+        "team"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Fantastic Four",
+      "tags": [
+        "comics-cartoons",
+        "team"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Guardians of the Galaxy",
+      "tags": [
+        "comics-cartoons",
+        "team"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Suicide Squad",
+      "tags": [
+        "comics-cartoons",
+        "team"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "The Defenders",
+      "tags": [
+        "comics-cartoons",
+        "team"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Mystery Inc.",
+      "tags": [
+        "comics-cartoons",
+        "team"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Sinister Six",
+      "tags": [
+        "comics-cartoons",
+        "team"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Gotham City",
+      "tags": [
+        "comics-cartoons",
+        "place"
+      ]
+    },
+    {
+      "text": "Metropolis",
+      "tags": [
+        "comics-cartoons",
+        "place"
+      ]
+    },
+    {
+      "text": "Wakanda",
+      "tags": [
+        "comics-cartoons",
+        "place"
+      ]
+    },
+    {
+      "text": "Bikini Bottom",
+      "tags": [
+        "comics-cartoons",
+        "place"
+      ]
+    },
+    {
+      "text": "Springfield (The Simpsons)",
+      "tags": [
+        "comics-cartoons",
+        "place"
+      ]
+    },
+    {
+      "text": "The Infinity Gauntlet (storyline)",
+      "tags": [
+        "comics-cartoons",
+        "storyline"
+      ]
+    },
+    {
+      "text": "The Death of Superman",
+      "tags": [
+        "comics-cartoons",
+        "storyline"
+      ]
+    },
+    {
+      "text": "Crisis on Infinite Earths",
+      "tags": [
+        "comics-cartoons",
+        "storyline"
+      ]
+    },
+    {
+      "text": "Days of Future Past",
+      "tags": [
+        "comics-cartoons",
+        "storyline"
+      ]
+    },
+    {
+      "text": "The Dark Phoenix Saga",
+      "tags": [
+        "comics-cartoons",
+        "storyline"
+      ]
+    },
+    {
+      "text": "Superhero landing",
+      "tags": [
+        "comics-cartoons",
+        "concept"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Villain monologue",
+      "tags": [
+        "comics-cartoons",
+        "concept"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Secret identity reveal",
+      "tags": [
+        "comics-cartoons",
+        "concept"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Radioactive spider bite",
+      "tags": [
+        "comics-cartoons",
+        "concept"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "The multiverse",
+      "tags": [
+        "comics-cartoons",
+        "concept"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Origin story",
+      "tags": [
+        "comics-cartoons",
+        "concept"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Comic book death",
+      "tags": [
+        "comics-cartoons",
+        "concept"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    },
+    {
+      "text": "Sidekick",
+      "tags": [
+        "comics-cartoons",
+        "concept"
+      ],
+      "modes": [
+        "describe",
+        "act"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1890 @@
+{
+  "$schema": "../../../../schemas/name-ten.pack.schema.json",
+  "id": "animation",
+  "name": "Animation",
+  "description": "Anime and Western comics & cartoons: name ten characters, villains, shows and more.",
+  "language": "en",
+  "maturity": "everyone",
+  "contributors": [
+    "AdeizaSama"
+  ],
+  "items": [
+    {
+      "category": "Pixar movies",
+      "answers": [
+        "Toy Story",
+        "Finding Nemo",
+        "Up",
+        "Wall-E",
+        "Coco",
+        "Inside Out",
+        "Cars",
+        "The Incredibles",
+        "Ratatouille",
+        "Monsters, Inc.",
+        "Brave",
+        "Soul",
+        "Onward",
+        "Luca"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Disney villains",
+      "answers": [
+        "Scar",
+        "Maleficent",
+        "Ursula",
+        "Jafar",
+        "Cruella de Vil",
+        "Captain Hook",
+        "Hades",
+        "Gaston",
+        "Mother Gothel",
+        "Yzma",
+        "Lady Tremaine",
+        "Dr. Facilier",
+        "Shere Khan",
+        "Frollo"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Disney princesses",
+      "answers": [
+        "Snow White",
+        "Cinderella",
+        "Aurora",
+        "Ariel",
+        "Belle",
+        "Jasmine",
+        "Pocahontas",
+        "Mulan",
+        "Tiana",
+        "Rapunzel",
+        "Merida",
+        "Moana",
+        "Anna",
+        "Elsa"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Marvel superheroes",
+      "answers": [
+        "Iron Man",
+        "Captain America",
+        "Thor",
+        "Hulk",
+        "Black Widow",
+        "Hawkeye",
+        "Spider-Man",
+        "Doctor Strange",
+        "Black Panther",
+        "Scarlet Witch",
+        "Vision",
+        "Ant-Man",
+        "Falcon",
+        "Winter Soldier",
+        "Wolverine"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "DC superheroes",
+      "answers": [
+        "Superman",
+        "Batman",
+        "Wonder Woman",
+        "Flash",
+        "Aquaman",
+        "Green Lantern",
+        "Cyborg",
+        "Robin",
+        "Nightwing",
+        "Batgirl",
+        "Supergirl",
+        "Shazam",
+        "Green Arrow",
+        "Martian Manhunter"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Spider-Man villains",
+      "answers": [
+        "Green Goblin",
+        "Doc Ock",
+        "Venom",
+        "Sandman",
+        "Lizard",
+        "Mysterio",
+        "Vulture",
+        "Electro",
+        "Kraven",
+        "Carnage",
+        "Scorpion",
+        "Rhino",
+        "Black Cat",
+        "Hobgoblin"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Shonen Jump main characters",
+      "answers": [
+        "Naruto Uzumaki",
+        "Goku",
+        "Monkey D. Luffy",
+        "Ichigo Kurosaki",
+        "Tanjiro Kamado",
+        "Yuji Itadori",
+        "Izuku Midoriya",
+        "Asta",
+        "Yugi Muto",
+        "Gon Freecss",
+        "Denji",
+        "Kenshin Himura",
+        "Yusuke Urameshi",
+        "Jotaro Kujo",
+        "Hanamichi Sakuragi"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Studio Ghibli films",
+      "answers": [
+        "Spirited Away",
+        "My Neighbor Totoro",
+        "Princess Mononoke",
+        "Howl's Moving Castle",
+        "Castle in the Sky",
+        "Kiki's Delivery Service",
+        "Ponyo",
+        "Grave of the Fireflies",
+        "The Wind Rises",
+        "Nausicaä of the Valley of the Wind",
+        "Porco Rosso",
+        "Whisper of the Heart",
+        "Tales from Earthsea",
+        "The Secret World of Arrietty"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Uchiha clan members",
+      "answers": [
+        "Sasuke Uchiha",
+        "Itachi Uchiha",
+        "Madara Uchiha",
+        "Obito Uchiha",
+        "Shisui Uchiha",
+        "Fugaku Uchiha",
+        "Mikoto Uchiha",
+        "Izuna Uchiha",
+        "Sarada Uchiha",
+        "Indra Otsutsuki"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Straw Hat Pirates",
+      "answers": [
+        "Luffy",
+        "Zoro",
+        "Nami",
+        "Usopp",
+        "Sanji",
+        "Chopper",
+        "Robin",
+        "Franky",
+        "Brook",
+        "Jinbe"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Akatsuki members",
+      "answers": [
+        "Pain (Nagato)",
+        "Konan",
+        "Itachi Uchiha",
+        "Kisame Hoshigaki",
+        "Deidara",
+        "Sasori",
+        "Hidan",
+        "Kakuzu",
+        "Tobi (Obito)",
+        "Zetsu",
+        "Orochimaru"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Demon Slayer Hashira (current & former)",
+      "answers": [
+        "Giyu Tomioka",
+        "Shinobu Kocho",
+        "Kyojuro Rengoku",
+        "Tengen Uzui",
+        "Mitsuri Kanroji",
+        "Muichiro Tokito",
+        "Obanai Iguro",
+        "Sanemi Shinazugawa",
+        "Gyomei Himejima",
+        "Kanae Kocho",
+        "Sakonji Urokodaki",
+        "Jigoro Kuwajima",
+        "Shinjuro Rengoku",
+        "Kokushibo"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Attack on Titan Titan shifters",
+      "answers": [
+        "Eren Yeager",
+        "Zeke Yeager",
+        "Reiner Braun",
+        "Bertholdt Hoover",
+        "Annie Leonhart",
+        "Pieck Finger",
+        "Porco Galliard",
+        "Marcel Galliard",
+        "Ymir",
+        "Ymir Fritz",
+        "Grisha Yeager",
+        "Eren Kruger",
+        "Falco Grice",
+        "Lara Tybur",
+        "Frieda Reiss"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Jujutsu Kaisen cursed techniques",
+      "answers": [
+        "Limitless",
+        "Ten Shadows Technique",
+        "Straw Doll Technique",
+        "Boogie Woogie",
+        "Idle Transfiguration",
+        "Disaster Flames",
+        "Blood Manipulation",
+        "Cursed Speech",
+        "Ratio Technique",
+        "Star Rage",
+        "Shrine",
+        "Antigravity System",
+        "Deadly Sentencing"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Gotei 13 captains",
+      "answers": [
+        "Genryusai Yamamoto",
+        "Soifon",
+        "Gin Ichimaru",
+        "Retsu Unohana",
+        "Sosuke Aizen",
+        "Byakuya Kuchiki",
+        "Sajin Komamura",
+        "Shunsui Kyoraku",
+        "Kaname Tosen",
+        "Toshiro Hitsugaya",
+        "Kenpachi Zaraki",
+        "Mayuri Kurotsuchi",
+        "Jushiro Ukitake"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Dragon Ball Z villains",
+      "answers": [
+        "Raditz",
+        "Nappa",
+        "Vegeta",
+        "Frieza",
+        "Cooler",
+        "Garlic Jr.",
+        "Dr. Gero",
+        "Android 19",
+        "Cell",
+        "Babidi",
+        "Dabura",
+        "Majin Buu",
+        "Broly",
+        "Janemba",
+        "Turles"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "My Hero Academia Class 1-A",
+      "answers": [
+        "Izuku Midoriya",
+        "Katsuki Bakugo",
+        "Shoto Todoroki",
+        "Tenya Iida",
+        "Ochaco Uraraka",
+        "Tsuyu Asui",
+        "Eijiro Kirishima",
+        "Denki Kaminari",
+        "Mina Ashido",
+        "Momo Yaoyorozu",
+        "Fumikage Tokoyami",
+        "Kyoka Jiro",
+        "Mezo Shoji",
+        "Yuga Aoyama",
+        "Hanta Sero"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Anime studios",
+      "answers": [
+        "Studio Ghibli",
+        "MAPPA",
+        "Ufotable",
+        "Madhouse",
+        "Kyoto Animation",
+        "Toei Animation",
+        "Bones",
+        "Trigger",
+        "Wit Studio",
+        "Pierrot",
+        "Sunrise",
+        "Production I.G",
+        "A-1 Pictures",
+        "CloverWorks",
+        "Shaft"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "JoJo Stands",
+      "answers": [
+        "Star Platinum",
+        "The World",
+        "Crazy Diamond",
+        "Gold Experience",
+        "Stone Free",
+        "Tusk",
+        "Killer Queen",
+        "King Crimson",
+        "Made in Heaven",
+        "Silver Chariot",
+        "Hierophant Green",
+        "Magician's Red",
+        "Sticky Fingers",
+        "Purple Haze",
+        "Echoes"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Iconic anime opening themes",
+      "answers": [
+        "Cha-La Head Cha-La",
+        "Tank!",
+        "Guren no Yumiya",
+        "Blue Bird",
+        "We Are!",
+        "Asterisk",
+        "Again",
+        "Crossing Field",
+        "A Cruel Angel's Thesis",
+        "Gurenge",
+        "Kaikai Kitan",
+        "Unravel",
+        "The Rumbling",
+        "Silhouette"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Death Note characters",
+      "answers": [
+        "Light Yagami",
+        "L Lawliet",
+        "Misa Amane",
+        "Ryuk",
+        "Rem",
+        "Near",
+        "Mello",
+        "Watari",
+        "Soichiro Yagami",
+        "Teru Mikami",
+        "Touta Matsuda",
+        "Naomi Misora"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Demon Slayer Twelve Kizuki",
+      "answers": [
+        "Kokushibo",
+        "Doma",
+        "Akaza",
+        "Hantengu",
+        "Gyokko",
+        "Gyutaro",
+        "Daki",
+        "Kaigaku",
+        "Enmu",
+        "Rokuro",
+        "Wakuraba",
+        "Mukago",
+        "Rui",
+        "Kamanue"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Demon Slayer breathing styles",
+      "answers": [
+        "Sun Breathing",
+        "Moon Breathing",
+        "Water Breathing",
+        "Flame Breathing",
+        "Wind Breathing",
+        "Stone Breathing",
+        "Thunder Breathing",
+        "Love Breathing",
+        "Serpent Breathing",
+        "Mist Breathing",
+        "Insect Breathing",
+        "Flower Breathing",
+        "Beast Breathing",
+        "Sound Breathing"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Naruto Kage (village leaders)",
+      "answers": [
+        "Hashirama Senju",
+        "Tobirama Senju",
+        "Hiruzen Sarutobi",
+        "Minato Namikaze",
+        "Tsunade",
+        "Kakashi Hatake",
+        "Naruto Uzumaki",
+        "Gaara",
+        "Rasa",
+        "Onoki",
+        "Mu",
+        "A (Fourth Raikage)",
+        "Mei Terumi",
+        "Yagura"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Tailed Beasts (Naruto)",
+      "answers": [
+        "Shukaku",
+        "Matatabi",
+        "Isobu",
+        "Son Goku",
+        "Kokuo",
+        "Saiken",
+        "Chomei",
+        "Gyuki",
+        "Kurama",
+        "Ten-Tails"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "The Konoha 11",
+      "answers": [
+        "Naruto Uzumaki",
+        "Sakura Haruno",
+        "Shikamaru Nara",
+        "Choji Akimichi",
+        "Ino Yamanaka",
+        "Kiba Inuzuka",
+        "Shino Aburame",
+        "Hinata Hyuga",
+        "Neji Hyuga",
+        "Rock Lee",
+        "Tenten"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Famous Naruto jutsu",
+      "answers": [
+        "Rasengan",
+        "Chidori",
+        "Shadow Clone Jutsu",
+        "Amaterasu",
+        "Susanoo",
+        "Kamui",
+        "Tsukuyomi",
+        "Edo Tensei",
+        "Eight Inner Gates",
+        "Rasenshuriken",
+        "Kirin",
+        "Flying Raijin",
+        "Summoning Jutsu",
+        "Sexy Jutsu"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "One Piece Marines",
+      "answers": [
+        "Monkey D. Garp",
+        "Sengoku",
+        "Akainu",
+        "Aokiji",
+        "Kizaru",
+        "Fujitora",
+        "Ryokugyu",
+        "Smoker",
+        "Tashigi",
+        "Coby",
+        "Helmeppo",
+        "Hina",
+        "Momonga",
+        "Tsuru",
+        "Kong"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Seven Warlords of the Sea",
+      "answers": [
+        "Dracule Mihawk",
+        "Bartholomew Kuma",
+        "Boa Hancock",
+        "Jinbe",
+        "Crocodile",
+        "Gecko Moria",
+        "Donquixote Doflamingo",
+        "Marshall D. Teach",
+        "Trafalgar Law",
+        "Buggy",
+        "Edward Weevil"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "One Piece story arcs",
+      "answers": [
+        "East Blue",
+        "Alabasta",
+        "Skypiea",
+        "Water 7",
+        "Enies Lobby",
+        "Thriller Bark",
+        "Sabaody Archipelago",
+        "Impel Down",
+        "Marineford",
+        "Fishman Island",
+        "Punk Hazard",
+        "Dressrosa",
+        "Whole Cake Island",
+        "Wano Country",
+        "Egghead"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "The Espada (Bleach)",
+      "answers": [
+        "Coyote Starrk",
+        "Baraggan Louisenbairn",
+        "Tier Harribel",
+        "Ulquiorra Cifer",
+        "Nnoitra Gilga",
+        "Grimmjow Jaegerjaquez",
+        "Zommari Rureaux",
+        "Szayelaporro Granz",
+        "Aaroniero Arruruerie",
+        "Yammy Llargo"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Fullmetal Alchemist characters",
+      "answers": [
+        "Edward Elric",
+        "Alphonse Elric",
+        "Winry Rockbell",
+        "Roy Mustang",
+        "Riza Hawkeye",
+        "Maes Hughes",
+        "Alex Louis Armstrong",
+        "Scar",
+        "Ling Yao",
+        "May Chang",
+        "Izumi Curtis",
+        "Van Hohenheim",
+        "Father",
+        "Envy",
+        "Greed"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Hunter x Hunter characters",
+      "answers": [
+        "Gon Freecss",
+        "Killua Zoldyck",
+        "Kurapika",
+        "Leorio",
+        "Hisoka",
+        "Chrollo Lucilfer",
+        "Illumi Zoldyck",
+        "Isaac Netero",
+        "Meruem",
+        "Ging Freecss",
+        "Biscuit Krueger",
+        "Kite",
+        "Knuckle",
+        "Neferpitou",
+        "Komugi"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Phantom Troupe members",
+      "answers": [
+        "Chrollo Lucilfer",
+        "Hisoka",
+        "Machi",
+        "Feitan",
+        "Nobunaga",
+        "Shalnark",
+        "Uvogin",
+        "Pakunoda",
+        "Franklin",
+        "Shizuku",
+        "Bonolenov",
+        "Kortopi",
+        "Phinks",
+        "Kalluto",
+        "Illumi"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "The Zoldyck household",
+      "answers": [
+        "Zeno Zoldyck",
+        "Silva Zoldyck",
+        "Kikyo Zoldyck",
+        "Illumi Zoldyck",
+        "Milluki Zoldyck",
+        "Killua Zoldyck",
+        "Alluka Zoldyck",
+        "Kalluto Zoldyck",
+        "Maha Zoldyck",
+        "Gotoh",
+        "Canary",
+        "Tsubone",
+        "Mike"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Super Saiyan transformations",
+      "answers": [
+        "Great Ape (Oozaru)",
+        "Super Saiyan",
+        "Super Saiyan 2",
+        "Super Saiyan 3",
+        "Super Saiyan 4",
+        "Legendary Super Saiyan",
+        "Super Saiyan God",
+        "Super Saiyan Blue",
+        "Super Saiyan Rosé",
+        "Ultra Instinct",
+        "Ultra Ego"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "League of Villains",
+      "answers": [
+        "Tomura Shigaraki",
+        "All For One",
+        "Dabi",
+        "Himiko Toga",
+        "Kurogiri",
+        "Twice",
+        "Spinner",
+        "Mr. Compress",
+        "Magne",
+        "Muscular",
+        "Mustard",
+        "Moonfish",
+        "Gigantomachia"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "My Hero Academia pro heroes",
+      "answers": [
+        "All Might",
+        "Endeavor",
+        "Hawks",
+        "Best Jeanist",
+        "Edgeshot",
+        "Mirko",
+        "Ryukyu",
+        "Crust",
+        "Kamui Woods",
+        "Eraser Head",
+        "Present Mic",
+        "Gang Orca",
+        "Mt. Lady",
+        "Fat Gum",
+        "Sir Nighteye"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Domain Expansion users (Jujutsu Kaisen)",
+      "answers": [
+        "Satoru Gojo",
+        "Ryomen Sukuna",
+        "Jogo",
+        "Dagon",
+        "Mahito",
+        "Kenjaku",
+        "Megumi Fushiguro",
+        "Kinji Hakari",
+        "Hiromi Higuruma",
+        "Yuta Okkotsu"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Chainsaw Man devils",
+      "answers": [
+        "Chainsaw Devil",
+        "Gun Devil",
+        "Bomb Devil",
+        "Blood Devil",
+        "Fox Devil",
+        "Curse Devil",
+        "Ghost Devil",
+        "Eternity Devil",
+        "Darkness Devil",
+        "Angel Devil",
+        "Future Devil",
+        "Control Devil",
+        "Falling Devil",
+        "Doll Devil"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Seven Deadly Sins characters",
+      "answers": [
+        "Meliodas",
+        "Ban",
+        "King",
+        "Diane",
+        "Gowther",
+        "Merlin",
+        "Escanor",
+        "Elizabeth Liones",
+        "Hawk",
+        "Elaine",
+        "Zeldris",
+        "Estarossa",
+        "Arthur Pendragon",
+        "Gilthunder",
+        "Melascula"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Sailor Guardians",
+      "answers": [
+        "Sailor Moon",
+        "Sailor Mercury",
+        "Sailor Mars",
+        "Sailor Jupiter",
+        "Sailor Venus",
+        "Sailor Uranus",
+        "Sailor Neptune",
+        "Sailor Pluto",
+        "Sailor Saturn",
+        "Sailor Chibi Moon"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Starter Pokémon",
+      "answers": [
+        "Bulbasaur",
+        "Charmander",
+        "Squirtle",
+        "Chikorita",
+        "Cyndaquil",
+        "Totodile",
+        "Treecko",
+        "Torchic",
+        "Mudkip",
+        "Turtwig",
+        "Chimchar",
+        "Piplup",
+        "Snivy",
+        "Tepig",
+        "Oshawott"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Kanto Gym Leaders & Elite Four",
+      "answers": [
+        "Brock",
+        "Misty",
+        "Lt. Surge",
+        "Erika",
+        "Koga",
+        "Sabrina",
+        "Blaine",
+        "Giovanni",
+        "Lorelei",
+        "Bruno",
+        "Agatha",
+        "Lance",
+        "Blue"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "One Punch Man S-Class heroes",
+      "answers": [
+        "Blast",
+        "Tatsumaki",
+        "Silver Fang (Bang)",
+        "Atomic Samurai",
+        "Child Emperor",
+        "Metal Knight",
+        "King",
+        "Zombieman",
+        "Drive Knight",
+        "Pig God",
+        "Superalloy Darkshine",
+        "Watchdog Man",
+        "Flashy Flash",
+        "Tanktop Master",
+        "Genos"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "JoJo's Bizarre Adventure villains",
+      "answers": [
+        "Dio Brando",
+        "Kars",
+        "Wamuu",
+        "Esidisi",
+        "Santana",
+        "Yoshikage Kira",
+        "Diavolo",
+        "Enrico Pucci",
+        "Funny Valentine",
+        "Vanilla Ice",
+        "Cioccolata",
+        "Risotto Nero",
+        "Tooru"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Fairy Tail Dragon Slayers",
+      "answers": [
+        "Natsu Dragneel",
+        "Gajeel Redfox",
+        "Wendy Marvell",
+        "Laxus Dreyar",
+        "Sting Eucliffe",
+        "Rogue Cheney",
+        "Cobra (Erik)",
+        "Acnologia",
+        "God Serena",
+        "Irene Belserion",
+        "Bloodman"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Longest-running anime series",
+      "answers": [
+        "Sazae-san",
+        "Doraemon",
+        "Detective Conan",
+        "One Piece",
+        "Crayon Shin-chan",
+        "Pokémon",
+        "Naruto",
+        "Chibi Maruko-chan",
+        "Anpanman",
+        "Bleach",
+        "Dragon Ball",
+        "Gintama"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Highest-grossing anime films",
+      "answers": [
+        "Demon Slayer: Mugen Train",
+        "Spirited Away",
+        "Your Name",
+        "Suzume",
+        "Howl's Moving Castle",
+        "Princess Mononoke",
+        "Ponyo",
+        "Weathering with You",
+        "Jujutsu Kaisen 0",
+        "One Piece Film: Red",
+        "Dragon Ball Super: Broly",
+        "The First Slam Dunk",
+        "The Boy and the Heron"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Isekai anime",
+      "answers": [
+        "Sword Art Online",
+        "Re:Zero",
+        "KonoSuba",
+        "That Time I Got Reincarnated as a Slime",
+        "Overlord",
+        "No Game No Life",
+        "Mushoku Tensei",
+        "The Rising of the Shield Hero",
+        "Log Horizon",
+        "The Devil is a Part-Timer!",
+        "Ascendance of a Bookworm",
+        "The Eminence in Shadow",
+        "Inuyasha"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Sports anime",
+      "answers": [
+        "Haikyu!!",
+        "Slam Dunk",
+        "Kuroko's Basketball",
+        "Blue Lock",
+        "Yuri!!! on Ice",
+        "Ace of Diamond",
+        "Free!",
+        "Hajime no Ippo",
+        "Initial D",
+        "Captain Tsubasa",
+        "Eyeshield 21",
+        "Megalo Box",
+        "Ping Pong the Animation",
+        "Chihayafuru",
+        "The Prince of Tennis"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Mecha anime",
+      "answers": [
+        "Mobile Suit Gundam",
+        "Neon Genesis Evangelion",
+        "Code Geass",
+        "Gurren Lagann",
+        "Macross",
+        "Darling in the Franxx",
+        "86",
+        "Aldnoah.Zero",
+        "The Vision of Escaflowne",
+        "Getter Robo",
+        "Mazinger Z",
+        "The Big O",
+        "Full Metal Panic!",
+        "Eureka Seven",
+        "Knights of Sidonia"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Famous anime directors",
+      "answers": [
+        "Hayao Miyazaki",
+        "Makoto Shinkai",
+        "Satoshi Kon",
+        "Mamoru Hosoda",
+        "Isao Takahata",
+        "Hideaki Anno",
+        "Katsuhiro Otomo",
+        "Shinichiro Watanabe",
+        "Mamoru Oshii",
+        "Naoko Yamada",
+        "Masaaki Yuasa",
+        "Tetsuro Araki",
+        "Haruo Sotozaki",
+        "Sunghoo Park",
+        "Kenji Kamiyama"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Iconic anime villains",
+      "answers": [
+        "Frieza",
+        "Madara Uchiha",
+        "Sosuke Aizen",
+        "Dio Brando",
+        "Light Yagami",
+        "Griffith",
+        "Muzan Kibutsuji",
+        "All For One",
+        "Ryomen Sukuna",
+        "Meruem",
+        "Johan Liebert",
+        "Makima",
+        "Tomura Shigaraki",
+        "Pain",
+        "Father (FMA)"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Anime animal sidekicks",
+      "answers": [
+        "Happy",
+        "Luna",
+        "Jiji",
+        "Kirara",
+        "Meowth",
+        "Pikachu",
+        "Puar",
+        "Nyanko-sensei",
+        "Blair",
+        "Sakamoto",
+        "Akamaru",
+        "Ein",
+        "Pochita",
+        "Ryo-Ohki",
+        "Kon"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Anime high schools",
+      "answers": [
+        "U.A. High",
+        "Karasuno High",
+        "Ouran Academy",
+        "Tokyo Jujutsu High",
+        "Cross Academy",
+        "Hope's Peak Academy",
+        "Seirin High",
+        "Shohoku High",
+        "Sakuragaoka High",
+        "Shuchiin Academy",
+        "Kunugigaoka Junior High"
+      ],
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "category": "Saturday-Morning Cartoons",
+      "answers": [
+        "Tom and Jerry",
+        "Voltron",
+        "Spider-Man",
+        "X-Men",
+        "Power Rangers",
+        "Samurai Jack",
+        "Dexter's Laboratory",
+        "Johnny Bravo",
+        "Captain Planet",
+        "Scooby-Doo",
+        "Thundercats",
+        "SuperTed"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Justice League members",
+      "answers": [
+        "Superman",
+        "Batman",
+        "Wonder Woman",
+        "The Flash",
+        "Aquaman",
+        "Green Lantern",
+        "Martian Manhunter",
+        "Cyborg",
+        "Hawkgirl",
+        "Green Arrow",
+        "Black Canary",
+        "Shazam",
+        "Zatanna",
+        "Hawkman"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Avengers members",
+      "answers": [
+        "Iron Man",
+        "Captain America",
+        "Thor",
+        "Hulk",
+        "Black Widow",
+        "Hawkeye",
+        "Scarlet Witch",
+        "Vision",
+        "Spider-Man",
+        "Black Panther",
+        "Doctor Strange",
+        "Captain Marvel",
+        "Ant-Man",
+        "The Wasp",
+        "Wolverine"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "X-Men members",
+      "answers": [
+        "Professor X",
+        "Cyclops",
+        "Jean Grey",
+        "Wolverine",
+        "Storm",
+        "Rogue",
+        "Beast",
+        "Gambit",
+        "Nightcrawler",
+        "Colossus",
+        "Iceman",
+        "Kitty Pryde",
+        "Jubilee",
+        "Angel",
+        "Psylocke"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Batman villains",
+      "answers": [
+        "Joker",
+        "Penguin",
+        "Riddler",
+        "Two-Face",
+        "Catwoman",
+        "Poison Ivy",
+        "Harley Quinn",
+        "Mr. Freeze",
+        "Scarecrow",
+        "Bane",
+        "Clayface",
+        "Killer Croc",
+        "Mad Hatter",
+        "Firefly"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Superhero alter egos",
+      "answers": [
+        "Clark Kent",
+        "Bruce Wayne",
+        "Peter Parker",
+        "Diana Prince",
+        "Steve Rogers",
+        "Tony Stark",
+        "Bruce Banner",
+        "Barry Allen",
+        "Hal Jordan",
+        "Arthur Curry",
+        "Matt Murdock",
+        "T'Challa",
+        "Reed Richards",
+        "Victor von Doom"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Classic superpowers",
+      "answers": [
+        "Flight",
+        "Super strength",
+        "Super speed",
+        "Invisibility",
+        "Telepathy",
+        "Telekinesis",
+        "Shapeshifting",
+        "Teleportation",
+        "Time travel",
+        "Mind control",
+        "X-ray vision",
+        "Healing factor",
+        "Weather control",
+        "Fire manipulation"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Cartoon & superhero catchphrases",
+      "answers": [
+        "With great power comes great responsibility",
+        "Avengers assemble",
+        "I am vengeance, I am the night, I am Batman",
+        "Up, up and away",
+        "It's clobberin' time",
+        "Flame on!",
+        "Hulk smash",
+        "Wakanda forever",
+        "I am Iron Man",
+        "Scooby-Dooby-Doo!",
+        "To infinity and beyond",
+        "By the power of Grayskull"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Comic book sound effects",
+      "answers": [
+        "Pow!",
+        "Bam!",
+        "Zap!",
+        "Boom!",
+        "Wham!",
+        "Kapow!",
+        "Splat!",
+        "Thwip!",
+        "Snikt!",
+        "Bif!",
+        "Krakoom!",
+        "Zowie!"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Characters Stan Lee co-created",
+      "answers": [
+        "Spider-Man",
+        "The Hulk",
+        "Thor",
+        "Iron Man",
+        "Doctor Strange",
+        "The Fantastic Four",
+        "The X-Men",
+        "Black Panther",
+        "Daredevil",
+        "The Avengers",
+        "Ant-Man",
+        "The Wasp",
+        "Doctor Doom",
+        "Silver Surfer",
+        "Loki"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Western comic publishers",
+      "answers": [
+        "Marvel",
+        "DC",
+        "Image Comics",
+        "Dark Horse",
+        "IDW",
+        "Valiant",
+        "Boom! Studios",
+        "Dynamite",
+        "Fantagraphics",
+        "Milestone",
+        "Vertigo",
+        "2000 AD"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Famous comic book artists",
+      "answers": [
+        "Jack Kirby",
+        "Steve Ditko",
+        "Jim Lee",
+        "Todd McFarlane",
+        "Frank Miller",
+        "Alex Ross",
+        "Neal Adams",
+        "John Romita Sr.",
+        "George Pérez",
+        "John Byrne",
+        "Mike Mignola",
+        "Dave Gibbons",
+        "Carl Barks",
+        "Moebius"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Famous cartoon voice actors",
+      "answers": [
+        "Mel Blanc",
+        "Frank Welker",
+        "Tara Strong",
+        "Tom Kenny",
+        "Jim Cummings",
+        "Kevin Conroy",
+        "Mark Hamill",
+        "Dan Castellaneta",
+        "Nancy Cartwright",
+        "Yeardley Smith",
+        "Billy West",
+        "John DiMaggio",
+        "Grey DeLisle",
+        "Rob Paulsen"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Iconic cartoon theme songs",
+      "answers": [
+        "Spider-Man theme (1960s)",
+        "DuckTales theme",
+        "Meet the Flintstones",
+        "Scooby-Doo, Where Are You!",
+        "Animaniacs theme",
+        "SpongeBob SquarePants theme",
+        "Ninja Turtles theme (1987)",
+        "1966 Batman theme",
+        "Call Me, Beep Me (Kim Possible)",
+        "Gravity Falls theme",
+        "Phineas and Ferb theme",
+        "Adventure Time theme"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Cartoon Network shows",
+      "answers": [
+        "Dexter's Laboratory",
+        "Johnny Bravo",
+        "The Powerpuff Girls",
+        "Ed, Edd n Eddy",
+        "Courage the Cowardly Dog",
+        "Cow and Chicken",
+        "The Grim Adventures of Billy & Mandy",
+        "Samurai Jack",
+        "Codename: Kids Next Door",
+        "Foster's Home for Imaginary Friends",
+        "Ben 10",
+        "Adventure Time",
+        "Regular Show",
+        "Steven Universe",
+        "The Amazing World of Gumball"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Nickelodeon cartoons",
+      "answers": [
+        "Rugrats",
+        "Hey Arnold!",
+        "Doug",
+        "Rocko's Modern Life",
+        "The Ren & Stimpy Show",
+        "The Angry Beavers",
+        "CatDog",
+        "The Wild Thornberrys",
+        "SpongeBob SquarePants",
+        "Rocket Power",
+        "The Fairly OddParents",
+        "The Adventures of Jimmy Neutron",
+        "Danny Phantom",
+        "Invader Zim",
+        "Avatar: The Last Airbender"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Classic Hanna-Barbera cartoons",
+      "answers": [
+        "The Flintstones",
+        "The Jetsons",
+        "Scooby-Doo",
+        "Tom and Jerry",
+        "The Yogi Bear Show",
+        "Top Cat",
+        "The Huckleberry Hound Show",
+        "Quick Draw McGraw",
+        "Wacky Races",
+        "Hong Kong Phooey",
+        "Josie and the Pussycats",
+        "Magilla Gorilla",
+        "Atom Ant",
+        "Snagglepuss"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Toonami classics (shows that aired on Toonami)",
+      "answers": [
+        "Dragon Ball Z",
+        "Sailor Moon",
+        "Gundam Wing",
+        "Tenchi Muyo!",
+        "Batman Beyond",
+        "Justice League",
+        "Teen Titans",
+        "Samurai Jack",
+        "Megas XLR",
+        "Naruto",
+        "One Piece",
+        "Yu Yu Hakusho",
+        "Rurouni Kenshin",
+        "Hamtaro",
+        ".hack//SIGN"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Adult animation shows",
+      "answers": [
+        "The Simpsons",
+        "Family Guy",
+        "South Park",
+        "Futurama",
+        "King of the Hill",
+        "American Dad!",
+        "The Cleveland Show",
+        "Bob's Burgers",
+        "Rick and Morty",
+        "BoJack Horseman",
+        "Archer",
+        "Beavis and Butt-Head",
+        "Daria",
+        "Aqua Teen Hunger Force",
+        "The Boondocks"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "The Simpsons characters",
+      "answers": [
+        "Homer Simpson",
+        "Marge Simpson",
+        "Bart Simpson",
+        "Lisa Simpson",
+        "Maggie Simpson",
+        "Mr. Burns",
+        "Ned Flanders",
+        "Moe Szyslak",
+        "Krusty the Clown",
+        "Milhouse Van Houten",
+        "Nelson Muntz",
+        "Principal Skinner",
+        "Waylon Smithers",
+        "Barney Gumble",
+        "Apu Nahasapeemapetilon"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "SpongeBob SquarePants characters",
+      "answers": [
+        "SpongeBob SquarePants",
+        "Patrick Star",
+        "Squidward Tentacles",
+        "Mr. Krabs",
+        "Sandy Cheeks",
+        "Plankton",
+        "Karen",
+        "Gary the Snail",
+        "Mrs. Puff",
+        "Pearl Krabs",
+        "Larry the Lobster",
+        "The Flying Dutchman",
+        "Mermaid Man",
+        "Barnacle Boy",
+        "Squilliam Fancyson"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Avatar: The Last Airbender characters",
+      "answers": [
+        "Aang",
+        "Katara",
+        "Sokka",
+        "Toph Beifong",
+        "Zuko",
+        "Iroh",
+        "Azula",
+        "Appa",
+        "Momo",
+        "Fire Lord Ozai",
+        "Suki",
+        "Mai",
+        "Ty Lee",
+        "King Bumi",
+        "Admiral Zhao"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "The Powerpuff Girls characters",
+      "answers": [
+        "Blossom",
+        "Bubbles",
+        "Buttercup",
+        "Professor Utonium",
+        "Mojo Jojo",
+        "Him",
+        "Fuzzy Lumpkins",
+        "Princess Morbucks",
+        "Sedusa",
+        "The Mayor",
+        "Ms. Bellum",
+        "Ms. Keane",
+        "Brick",
+        "Boomer",
+        "Butch"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Ed, Edd n Eddy characters",
+      "answers": [
+        "Ed",
+        "Edd (Double D)",
+        "Eddy",
+        "Kevin",
+        "Nazz",
+        "Rolf",
+        "Jimmy",
+        "Sarah",
+        "Jonny 2x4",
+        "Plank",
+        "Lee Kanker",
+        "Marie Kanker",
+        "May Kanker"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Ben 10's original ten aliens",
+      "answers": [
+        "Heatblast",
+        "Wildmutt",
+        "Diamondhead",
+        "XLR8",
+        "Grey Matter",
+        "Four Arms",
+        "Stinkfly",
+        "Ripjaws",
+        "Upgrade",
+        "Ghostfreak"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Disney Renaissance films",
+      "answers": [
+        "The Little Mermaid",
+        "The Rescuers Down Under",
+        "Beauty and the Beast",
+        "Aladdin",
+        "The Lion King",
+        "Pocahontas",
+        "The Hunchback of Notre Dame",
+        "Hercules",
+        "Mulan",
+        "Tarzan"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Walt Disney Animation classics",
+      "answers": [
+        "Snow White and the Seven Dwarfs",
+        "Pinocchio",
+        "Fantasia",
+        "Dumbo",
+        "Bambi",
+        "Cinderella",
+        "Alice in Wonderland",
+        "Peter Pan",
+        "Lady and the Tramp",
+        "Sleeping Beauty",
+        "One Hundred and One Dalmatians",
+        "The Sword in the Stone",
+        "The Jungle Book",
+        "The Aristocats",
+        "Robin Hood"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Newspaper comic-strip characters",
+      "answers": [
+        "Garfield",
+        "Snoopy",
+        "Charlie Brown",
+        "Calvin",
+        "Hobbes",
+        "Dilbert",
+        "Popeye",
+        "Dennis the Menace",
+        "Beetle Bailey",
+        "Hagar the Horrible",
+        "Blondie",
+        "Lucy van Pelt",
+        "Linus van Pelt",
+        "Marmaduke",
+        "Nancy"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Famous cartoon dogs",
+      "answers": [
+        "Scooby-Doo",
+        "Pluto",
+        "Odie",
+        "Brian Griffin",
+        "Courage the Cowardly Dog",
+        "Astro (The Jetsons)",
+        "Bolt",
+        "Clifford the Big Red Dog",
+        "Spike (Rugrats)",
+        "Santa's Little Helper",
+        "Muttley",
+        "Droopy",
+        "Huckleberry Hound",
+        "Gromit"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Invincible characters",
+      "answers": [
+        "Mark Grayson (Invincible)",
+        "Omni-Man",
+        "Debbie Grayson",
+        "Atom Eve",
+        "Amber",
+        "Cecil Stedman",
+        "Robot",
+        "Rex Splode",
+        "Monster Girl",
+        "The Immortal",
+        "Dupli-Kate",
+        "Shrinking Rae",
+        "Allen the Alien",
+        "Battle Beast",
+        "Mauler Twins"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "category": "Things you'd find at a comic convention",
+      "answers": [
+        "Cosplay",
+        "Funko Pops",
+        "Variant covers",
+        "Long boxes",
+        "Artists' alley",
+        "Photo ops",
+        "Autograph sessions",
+        "Panel discussions",
+        "Merch stands",
+        "Foam weapons",
+        "First issues",
+        "CGC-graded comics",
+        "Sketch commissions",
+        "Queue lines",
+        "Lanyards"
+      ],
+      "tags": [
+        "comics-cartoons"
+      ]
+    }
+  ]
+}

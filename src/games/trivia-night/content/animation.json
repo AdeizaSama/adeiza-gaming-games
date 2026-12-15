@@ -1,0 +1,4004 @@
+{
+  "$schema": "../../../../schemas/trivia-night.pack.schema.json",
+  "id": "animation",
+  "name": "Animation",
+  "description": "Anime and Western comics & cartoons trivia: characters, places, powers and the shows and movies they come from.",
+  "language": "en",
+  "maturity": "everyone",
+  "contributors": [
+    "AdeizaSama"
+  ],
+  "items": [
+    {
+      "question": "What is the name of the place where Naruto and Sasuke had their final battle?",
+      "options": [
+        "Valley of the End",
+        "Forest of Death",
+        "Tenchi Bridge",
+        "Final Valley Stadium"
+      ],
+      "answer": "Valley of the End",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In One Piece, what is the name of Luffy's first pirate ship?",
+      "options": [
+        "Going Merry",
+        "Thousand Sunny",
+        "Red Force",
+        "Oro Jackson"
+      ],
+      "answer": "Going Merry",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Death Note, which Shinigami drops the Death Note that Light Yagami finds?",
+      "options": [
+        "Ryuk",
+        "Rem",
+        "Sidoh",
+        "Gelus"
+      ],
+      "answer": "Ryuk",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Attack on Titan, who inherits the Colossal Titan after Bertholdt?",
+      "options": [
+        "Armin Arlert",
+        "Eren Yeager",
+        "Reiner Braun",
+        "Jean Kirstein"
+      ],
+      "answer": "Armin Arlert",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Fullmetal Alchemist, what law governs alchemy?",
+      "options": [
+        "Equivalent Exchange",
+        "Conservation of Chakra",
+        "The Law of Nen",
+        "The Gate Contract"
+      ],
+      "answer": "Equivalent Exchange",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Cowboy Bebop, what is the name of Spike Spiegel's spaceship?",
+      "options": [
+        "Swordfish II",
+        "Bebop",
+        "Red Tail",
+        "Hammer Head"
+      ],
+      "answer": "Swordfish II",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Hunter x Hunter, which Nen category is Gon Freecss naturally aligned with?",
+      "options": [
+        "Enhancement",
+        "Transmutation",
+        "Emission",
+        "Conjuration"
+      ],
+      "answer": "Enhancement",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In One Punch Man, what is Saitama’s official hero rank when he first joins the Hero Association?",
+      "options": [
+        "A Class",
+        "B Class",
+        "C Class",
+        "S Class"
+      ],
+      "answer": "C Class",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Pokémon, which region is the starter Pokémon Torchic from?",
+      "options": [
+        "Sinnoh",
+        "Hoenn",
+        "Kalos",
+        "Alola"
+      ],
+      "answer": "Hoenn",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In My Hero Academia, which U.A. student has the Quirk “Creation”?",
+      "options": [
+        "Froppy",
+        "Jiro",
+        "Yaoyorozu",
+        "Ashido"
+      ],
+      "answer": "Yaoyorozu",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Fullmetal Alchemist: Brotherhood, which homunculus disguises themselves as King Bradley’s adopted son?",
+      "options": [
+        "Envy",
+        "Pride",
+        "Gluttony",
+        "Wrath"
+      ],
+      "answer": "Pride",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Pokémon, what Pokémon is known as the “Genetic Pokémon”?",
+      "options": [
+        "Mew",
+        "Deoxys",
+        "Mewtwo",
+        "Genesect"
+      ],
+      "answer": "Mewtwo",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Haikyuu!!, what school does Kageyama transfer from when joining Karasuno?",
+      "options": [
+        "Aoba Johsai",
+        "Kitagawa Daiichi",
+        "Date Tech",
+        "Nekoma"
+      ],
+      "answer": "Kitagawa Daiichi",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Bleach, what is the name of Ichigo’s inner hollow?",
+      "options": [
+        "White Skull",
+        "Inner Zangetsu",
+        "Hollow Ichigo",
+        "Zero Mask"
+      ],
+      "answer": "Hollow Ichigo",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Spirited Away, what animal does Yubaba’s giant baby transform into temporarily?",
+      "options": [
+        "Bird",
+        "Frog",
+        "Hamster",
+        "Mouse"
+      ],
+      "answer": "Mouse",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Naruto, which tailed beast is sealed inside Gaara?",
+      "options": [
+        "Two-Tails",
+        "One-Tail",
+        "Seven-Tails",
+        "Eight-Tails"
+      ],
+      "answer": "One-Tail",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Jujutsu Kaisen, what is the name of Yuji's delayed-impact punch technique?",
+      "options": [
+        "Divergent Fist",
+        "Black Flash",
+        "Cleave",
+        "Hollow Purple"
+      ],
+      "answer": "Divergent Fist",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Attack on Titan, what was Levi’s occupation before joining the Scouts?",
+      "options": [
+        "Soldier",
+        "Underground criminal",
+        "Merchant",
+        "Titan researcher"
+      ],
+      "answer": "Underground criminal",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Princess Mononoke, what curse afflicts Ashitaka?",
+      "options": [
+        "Wolf-Bite Curse",
+        "Boar-Demon Corruption",
+        "Forest Spirit’s Mark",
+        "Iron Poisoning"
+      ],
+      "answer": "Boar-Demon Corruption",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Tokyo Ghoul, what is the CCG’s specialized anti-ghoul weapon called?",
+      "options": [
+        "Scythe",
+        "Quinque",
+        "Arata",
+        "Bident"
+      ],
+      "answer": "Quinque",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Pokémon Diamond and Pearl, Eevee evolves into Leafeon by levelling up near what?",
+      "options": [
+        "A Moss Rock",
+        "An Ice Rock",
+        "A Leaf Stone",
+        "A Sun Stone"
+      ],
+      "answer": "A Moss Rock",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Your Name., Mitsuha lives in what rural town?",
+      "options": [
+        "Sapporo",
+        "Koumi",
+        "Itomori",
+        "Nagano"
+      ],
+      "answer": "Itomori",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Fairy Tail, what type of magic does Lucy specialize in?",
+      "options": [
+        "Dragon Slayer Magic",
+        "Archive Magic",
+        "Water Magic",
+        "Celestial Spirit Magic"
+      ],
+      "answer": "Celestial Spirit Magic",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In One Piece, which sea is the island of Drum located in?",
+      "options": [
+        "Grand Line",
+        "East Blue",
+        "West Blue",
+        "Calm Belt"
+      ],
+      "answer": "Grand Line",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In JoJo’s Bizarre Adventure, which stand does Jotaro Kujo possess?",
+      "options": [
+        "The World",
+        "Star Platinum",
+        "Killer Queen",
+        "Crazy Diamond"
+      ],
+      "answer": "Star Platinum",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Howl’s Moving Castle, what ingredient gives Calcifer his magical binding to Howl?",
+      "options": [
+        "Hair",
+        "A spell book",
+        "Howl’s heart",
+        "A star shard"
+      ],
+      "answer": "Howl’s heart",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Hunter x Hunter, what is Killua’s Nen type?",
+      "options": [
+        "Conjuration",
+        "Enhancement",
+        "Transmuter",
+        "Emission"
+      ],
+      "answer": "Transmuter",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Mob Psycho 100, Reigen claims he learned most of his “techniques” from what?",
+      "options": [
+        "A spirit",
+        "Self-help books",
+        "His mentor",
+        "Online videos"
+      ],
+      "answer": "Online videos",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Pokémon, which Pokémon did Ash release so it could protect a herd in the wild?",
+      "options": [
+        "Pidgeot",
+        "Charizard",
+        "Butterfree",
+        "Lapras"
+      ],
+      "answer": "Butterfree",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Made in Abyss, what is the curse of the 4th Layer known as?",
+      "options": [
+        "Splitting Headache",
+        "Strains of Ascension",
+        "Blood Fever",
+        "Soul Splinter"
+      ],
+      "answer": "Strains of Ascension",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Death Note, what is the requirement for a Shinigami to extend their own life?",
+      "options": [
+        "Eating human memories",
+        "Writing human names",
+        "Sharing their eyes",
+        "Removing their notebook"
+      ],
+      "answer": "Writing human names",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Steins;Gate, what is the name of Rintaro Okabe’s self-proclaimed organization?",
+      "options": [
+        "Future Agency",
+        "Future Gadget Laboratory",
+        "Chaos Order",
+        "Stein’s Division"
+      ],
+      "answer": "Future Gadget Laboratory",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In The Wind Rises, what real historical figure is Jiro based on?",
+      "options": [
+        "Hayao Miyazaki",
+        "Jiro Horikoshi",
+        "Saburo Sakai",
+        "Yoshisuke Aikawa"
+      ],
+      "answer": "Jiro Horikoshi",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Erased, how does Satoru travel back in time?",
+      "options": [
+        "Time machine",
+        "Revivals triggered by danger",
+        "A book that rewinds days",
+        "A supernatural entity"
+      ],
+      "answer": "Revivals triggered by danger",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Soul Eater, what is Maka’s weapon partner named?",
+      "options": [
+        "Black Star",
+        "Soul Evans",
+        "Stein",
+        "Kidd"
+      ],
+      "answer": "Soul Evans",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Kiki’s Delivery Service, what does Kiki deliver first during her business?",
+      "options": [
+        "Flowers",
+        "A bird cage with a toy inside",
+        "Bread",
+        "A black cat plush toy"
+      ],
+      "answer": "A black cat plush toy",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Code Geass, what is Lelouch’s Zero Requiem primarily meant to do?",
+      "options": [
+        "Kill all Britannians",
+        "Unite the world through his own death",
+        "Destroy Geass",
+        "Restore Japan’s independence"
+      ],
+      "answer": "Unite the world through his own death",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Neon Genesis Evangelion, what classification of beings are Angels said to be genetically related to?",
+      "options": [
+        "Animals",
+        "Nephilim",
+        "Demons",
+        "Humans"
+      ],
+      "answer": "Humans",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Princess Mononoke, what does Lady Eboshi create using iron production?",
+      "options": [
+        "Railroads",
+        "Firearms (rifles)",
+        "Protective armor",
+        "War chariots"
+      ],
+      "answer": "Firearms (rifles)",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Fate/Zero, which heroic spirit is Kiritsugu’s servant?",
+      "options": [
+        "Gilgamesh",
+        "Lancer",
+        "Saber",
+        "Caster"
+      ],
+      "answer": "Saber",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Pokémon, which move was banned from VGC competition after a glitch could freeze a battle indefinitely?",
+      "options": [
+        "Sky Drop",
+        "Metronome",
+        "Focus Energy",
+        "Wrap"
+      ],
+      "answer": "Sky Drop",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Vinland Saga, what is Askeladd’s true heritage?",
+      "options": [
+        "Half-Danish and Half-Welsh",
+        "Full Dane",
+        "Norwegian",
+        "Irish"
+      ],
+      "answer": "Half-Danish and Half-Welsh",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Your Lie in April, what instrument does Kaori truly wish Kousei would return to playing?",
+      "options": [
+        "Guitar",
+        "Violin",
+        "Cello",
+        "Piano"
+      ],
+      "answer": "Piano",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In The Tale of the Princess Kaguya, what causes Kaguya to be forced to return to the Moon?",
+      "options": [
+        "Her celestial guardians retrieve her",
+        "Earthly violence",
+        "Her powers fade",
+        "Illness"
+      ],
+      "answer": "Her celestial guardians retrieve her",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Mushoku Tensei, what is the name of the powerful “Laplace War” race?",
+      "options": [
+        "The Demon Kings",
+        "The Dragonfolk",
+        "The Superd",
+        "The Milis Order"
+      ],
+      "answer": "The Superd",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Castlevania (anime), which magician sets Dracula’s castle into motion?",
+      "options": [
+        "Carmilla",
+        "Sypha",
+        "Sala",
+        "Leon"
+      ],
+      "answer": "Sypha",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Monogatari Series, which oddity afflicts Mayoi Hachikuji?",
+      "options": [
+        "Snake",
+        "Snail",
+        "Cat",
+        "Tiger"
+      ],
+      "answer": "Snail",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Re:Zero, which Witch is Subaru's Return by Death tied to?",
+      "options": [
+        "The Witch of Envy",
+        "The Witch of Sloth",
+        "The Witch of Greed",
+        "The Witch of Wrath"
+      ],
+      "answer": "The Witch of Envy",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Berserk, what is the name of the cursed armour Guts wears?",
+      "options": [
+        "The Berserker Armor",
+        "The Dragonslayer Mail",
+        "The Hellhound Plate",
+        "The Skull Knight's Armor"
+      ],
+      "answer": "The Berserker Armor",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Pokémon, what was the original intended evolution for Pikachu before design changes?",
+      "options": [
+        "Raichu",
+        "Electrovolt",
+        "Gorochu",
+        "Raitora"
+      ],
+      "answer": "Gorochu",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Howl's Moving Castle, what is the name of the royal sorceress who summons Howl?",
+      "options": [
+        "Madame Suliman",
+        "The Witch of the Waste",
+        "Lettie",
+        "Yubaba"
+      ],
+      "answer": "Madame Suliman",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Steins;Gate 0, what AI becomes crucial to Okabe’s timeline collapse?",
+      "options": [
+        "Vega",
+        "Asterion",
+        "Delphi",
+        "Amadeus"
+      ],
+      "answer": "Amadeus",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Angel Beats!, what was Otonashi’s cause of death prior to arriving in the afterlife school?",
+      "options": [
+        "Drowning",
+        "Accident",
+        "Train derailment",
+        "Illness"
+      ],
+      "answer": "Train derailment",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Akira, what number is assigned to the esper known as Takashi?",
+      "options": [
+        "#26",
+        "#31",
+        "#23",
+        "#28"
+      ],
+      "answer": "#26",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Puella Magi Madoka Magica, which witch corresponds to Sayaka Miki?",
+      "options": [
+        "Homulilly",
+        "Candeloro",
+        "Oktavia von Seckendorff",
+        "Walpurgisnacht"
+      ],
+      "answer": "Oktavia von Seckendorff",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Nausicaä of the Valley of the Wind, what is the name of the toxic jungle that covers most of the world?",
+      "options": [
+        "The Sea of Decay",
+        "The Ohmu Nest",
+        "The Miasma Belt",
+        "The Crypt of Shuwa"
+      ],
+      "answer": "The Sea of Decay",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "What is the highest grossing anime film of all time?",
+      "options": [
+        "Demon Slayer: Infinity Castle",
+        "Demon Slayer: Mugen Train",
+        "Spirited Away",
+        "Your Name"
+      ],
+      "answer": "Demon Slayer: Infinity Castle",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "What is the first anime ever produced?",
+      "options": [
+        "Namakura Gatana",
+        "Astro Boy",
+        "Dragon Ball",
+        "Kimba the White Lion"
+      ],
+      "answer": "Namakura Gatana",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "What year was the first anime released?",
+      "options": [
+        "1917",
+        "1907",
+        "1928",
+        "1945"
+      ],
+      "answer": "1917",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Naruto, what is the highest rank a ninja can achieve?",
+      "options": [
+        "Hokage",
+        "Jonin",
+        "ANBU Captain",
+        "Chunin"
+      ],
+      "answer": "Hokage",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Dragon Ball, how many Dragon Balls are there?",
+      "options": [
+        "7",
+        "5",
+        "6",
+        "9"
+      ],
+      "answer": "7",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Sword Art Online, what is the name of the floating castle the players are trapped in?",
+      "options": [
+        "Aincrad",
+        "Alfheim",
+        "Underworld",
+        "Gun Gale Online"
+      ],
+      "answer": "Aincrad",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Sword Art Online, who is the creator of the death game?",
+      "options": [
+        "Akihiko Kayaba",
+        "Nobuyuki Sugou",
+        "Seijirou Kikuoka",
+        "Kazuto Kirigaya"
+      ],
+      "answer": "Akihiko Kayaba",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In One Punch Man, who is the highest-ranking hero in the Hero Association?",
+      "options": [
+        "Blast",
+        "King",
+        "Tatsumaki",
+        "Bang"
+      ],
+      "answer": "Blast",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Hunter x Hunter, what is the unique power system called?",
+      "options": [
+        "Nen",
+        "Haki",
+        "Reiatsu",
+        "Chakra"
+      ],
+      "answer": "Nen",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Bleach, what are the soul-guiding warriors who protect the Soul Society called?",
+      "options": [
+        "The Shinigami",
+        "The Quincy",
+        "The Arrancar",
+        "The Bounts"
+      ],
+      "answer": "The Shinigami",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In One Piece, what is the name of the currency?",
+      "options": [
+        "Beli",
+        "Zeni",
+        "Ryo",
+        "Jewel"
+      ],
+      "answer": "Beli",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Dragon Ball, what is the name of Goku's wife?",
+      "options": [
+        "Chi-Chi",
+        "Bulma",
+        "Videl",
+        "Launch"
+      ],
+      "answer": "Chi-Chi",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Naruto, what type of food does Naruto Uzumaki love the most?",
+      "options": [
+        "Ramen",
+        "Dango",
+        "Onigiri",
+        "Yakisoba"
+      ],
+      "answer": "Ramen",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In One Piece, what are the intelligent humanoid fish species called?",
+      "options": [
+        "Fish-Men",
+        "Merfolk",
+        "Sea Kings",
+        "Tontatta"
+      ],
+      "answer": "Fish-Men",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Fullmetal Alchemist, who is the Fullmetal Alchemist?",
+      "options": [
+        "Edward Elric",
+        "Alphonse Elric",
+        "Roy Mustang",
+        "Van Hohenheim"
+      ],
+      "answer": "Edward Elric",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Spirited Away, what is the name of the main character?",
+      "options": [
+        "Chihiro",
+        "Marnie",
+        "Kiki",
+        "Sophie"
+      ],
+      "answer": "Chihiro",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Death Note, which detective leads the hunt for Kira?",
+      "options": [
+        "L",
+        "Near",
+        "Mello",
+        "Soichiro Yagami"
+      ],
+      "answer": "L",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Cowboy Bebop, what is the name of the dog?",
+      "options": [
+        "Ein",
+        "Zwei",
+        "Hachi",
+        "Pochi"
+      ],
+      "answer": "Ein",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Inuyasha, what is the name of the sword wielded by Inuyasha?",
+      "options": [
+        "Tessaiga",
+        "Tenseiga",
+        "Sounga",
+        "Bakusaiga"
+      ],
+      "answer": "Tessaiga",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Attack on Titan, what does the Female Titan do to lure Pure Titans towards her enemies?",
+      "options": [
+        "Screams",
+        "Emits a scent",
+        "Sheds hardened skin",
+        "Roars a coded order"
+      ],
+      "answer": "Screams",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Naruto, who founded the Hidden Leaf Village and became its First Hokage?",
+      "options": [
+        "Hashirama Senju",
+        "Tobirama Senju",
+        "Madara Uchiha",
+        "Hiruzen Sarutobi"
+      ],
+      "answer": "Hashirama Senju",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In My Hero Academia, what is All Might's quirk?",
+      "options": [
+        "One For All",
+        "All For One",
+        "Super Strength",
+        "Detroit Smash"
+      ],
+      "answer": "One For All",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In the Dragon Ball series, what is the name of Goku's home planet?",
+      "options": [
+        "Vegeta",
+        "Mars",
+        "Namek",
+        "Earth"
+      ],
+      "answer": "Vegeta",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In One Piece, who is the original creator of the manga?",
+      "options": [
+        "Eiichiro Oda",
+        "Masashi Kishimoto",
+        "Akira Toriyama",
+        "Tite Kubo"
+      ],
+      "answer": "Eiichiro Oda",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Demon Slayer, who is the Water Hashira?",
+      "options": [
+        "Giyu Tomioka",
+        "Sakonji Urokodaki",
+        "Sanemi Shinazugawa",
+        "Kyojuro Rengoku"
+      ],
+      "answer": "Giyu Tomioka",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In JoJo's Bizarre Adventure, what are the supernatural abilities used by characters known as?",
+      "options": [
+        "Stands",
+        "Hamon",
+        "The Spin",
+        "Personas"
+      ],
+      "answer": "Stands",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Yu-Gi-Oh!, what is the name of the main character?",
+      "options": [
+        "Yugi Muto",
+        "Seto Kaiba",
+        "Joey Wheeler",
+        "Jaden Yuki"
+      ],
+      "answer": "Yugi Muto",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "Who is the creator of the Dragon Ball series?",
+      "options": [
+        "Akira Toriyama",
+        "Eiichiro Oda",
+        "Yoshihiro Togashi",
+        "Osamu Tezuka"
+      ],
+      "answer": "Akira Toriyama",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Attack on Titan, what is the name of the island where the Eldians live?",
+      "options": [
+        "Paradis",
+        "Marley",
+        "Hizuru",
+        "Liberio"
+      ],
+      "answer": "Paradis",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In My Hero Academia, who is the principal of U.A. High School?",
+      "options": [
+        "Nezu",
+        "All Might",
+        "Shota Aizawa",
+        "Gran Torino"
+      ],
+      "answer": "Nezu",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Black Clover, what is the name of Asta's grimoire?",
+      "options": [
+        "The Five-Leaf Clover Grimoire",
+        "The Four-Leaf Clover Grimoire",
+        "The Three-Leaf Clover Grimoire",
+        "The Six-Leaf Clover Grimoire"
+      ],
+      "answer": "The Five-Leaf Clover Grimoire",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "Who is the author of Berserk?",
+      "options": [
+        "Kentaro Miura",
+        "Hajime Isayama",
+        "Naoki Urasawa",
+        "Tsutomu Nihei"
+      ],
+      "answer": "Kentaro Miura",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Toradora!, what is the name of the high school?",
+      "options": [
+        "Ohashi High School",
+        "Karasuno High School",
+        "Shujin Academy",
+        "Sakuragaoka High School"
+      ],
+      "answer": "Ohashi High School",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Neon Genesis Evangelion, what is the name of Shinji's Evangelion?",
+      "options": [
+        "Unit-01",
+        "Unit-00",
+        "Unit-02",
+        "Unit-03"
+      ],
+      "answer": "Unit-01",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Sailor Moon, what is the name of Usagi's black cat guardian?",
+      "options": [
+        "Luna",
+        "Artemis",
+        "Diana",
+        "Hoshi"
+      ],
+      "answer": "Luna",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Tokyo Ghoul, what do ghouls eat?",
+      "options": [
+        "Human flesh",
+        "Blood",
+        "Souls",
+        "Coffee"
+      ],
+      "answer": "Human flesh",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Fullmetal Alchemist, what is the name of Edward's brother?",
+      "options": [
+        "Alphonse",
+        "Roy",
+        "Ling",
+        "Hohenheim"
+      ],
+      "answer": "Alphonse",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Naruto, what is the name of the technique that multiplies the user's body?",
+      "options": [
+        "Shadow Clone Jutsu",
+        "Transformation Jutsu",
+        "Substitution Jutsu",
+        "Multi-Size Jutsu"
+      ],
+      "answer": "Shadow Clone Jutsu",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Spirited Away, what is the name of the witch who runs the bathhouse?",
+      "options": [
+        "Yubaba",
+        "Zeniba",
+        "Rin",
+        "Kamaji"
+      ],
+      "answer": "Yubaba",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "Who is the author of Attack on Titan?",
+      "options": [
+        "Hajime Isayama",
+        "Kentaro Miura",
+        "Gege Akutami",
+        "Sui Ishida"
+      ],
+      "answer": "Hajime Isayama",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Princess Mononoke, which cursed prince travels west seeking a cure?",
+      "options": [
+        "Ashitaka",
+        "San",
+        "Jigo",
+        "Kohroku"
+      ],
+      "answer": "Ashitaka",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Code Geass, what is the name of the empire Lelouch aims to defeat?",
+      "options": [
+        "The Britannian Empire",
+        "The Chinese Federation",
+        "The Euro Universe",
+        "The Black Knights"
+      ],
+      "answer": "The Britannian Empire",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Hunter x Hunter, what is the name of Gon's father?",
+      "options": [
+        "Ging",
+        "Kite",
+        "Isaac Netero",
+        "Silva"
+      ],
+      "answer": "Ging",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Soul Eater, what kind of weapon does the main character wield?",
+      "options": [
+        "A scythe",
+        "A katana",
+        "A chain sickle",
+        "A pair of pistols"
+      ],
+      "answer": "A scythe",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "What is the title of the first Pokémon movie?",
+      "options": [
+        "Pokémon: Mewtwo Strikes Back",
+        "Pokémon: The Power of One",
+        "Pokémon 3: The Movie",
+        "Pokémon: Lucario and the Mystery of Mew"
+      ],
+      "answer": "Pokémon: Mewtwo Strikes Back",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Spirited Away, what is the name of the greedy spirit that eats everything in its path?",
+      "options": [
+        "No-Face",
+        "The Radish Spirit",
+        "The River Spirit",
+        "The Susuwatari"
+      ],
+      "answer": "No-Face",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Naruto, which spiralling chakra sphere does Naruto learn from Jiraiya?",
+      "options": [
+        "Rasengan",
+        "Chidori",
+        "Lightning Blade",
+        "Fireball Jutsu"
+      ],
+      "answer": "Rasengan",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Your Name, what is the name of the male main character?",
+      "options": [
+        "Taki Tachibana",
+        "Hodaka Morishima",
+        "Katsuhiko Teshigawara",
+        "Takao Akizuki"
+      ],
+      "answer": "Taki Tachibana",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Your Name, what is the name of the female main character?",
+      "options": [
+        "Mitsuha Miyamizu",
+        "Hina Amano",
+        "Yotsuha Miyamizu",
+        "Sayaka Natori"
+      ],
+      "answer": "Mitsuha Miyamizu",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Howl's Moving Castle, what is the name of the fire demon?",
+      "options": [
+        "Calcifer",
+        "Turnip Head",
+        "Markl",
+        "Heen"
+      ],
+      "answer": "Calcifer",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "Who is the author of Hunter x Hunter?",
+      "options": [
+        "Yoshihiro Togashi",
+        "Eiichiro Oda",
+        "Tite Kubo",
+        "Kentaro Miura"
+      ],
+      "answer": "Yoshihiro Togashi",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Fairy Tail, what is the name of Natsu's fire dragon?",
+      "options": [
+        "Igneel",
+        "Metalicana",
+        "Grandeeney",
+        "Acnologia"
+      ],
+      "answer": "Igneel",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In One Punch Man, who is Saitama's disciple?",
+      "options": [
+        "Genos",
+        "King",
+        "Mumen Rider",
+        "Bang"
+      ],
+      "answer": "Genos",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Mob Psycho 100, what is the real name of the powerful esper known as Mob?",
+      "options": [
+        "Shigeo Kageyama",
+        "Arataka Reigen",
+        "Ritsu Kageyama",
+        "Teruki Hanazawa"
+      ],
+      "answer": "Shigeo Kageyama",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Bleach, what is the name of the weapon used by the Shinigami?",
+      "options": [
+        "Zanpakuto",
+        "The Quincy Bow",
+        "The Hollow Mask",
+        "The Kido Rod"
+      ],
+      "answer": "Zanpakuto",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "Who is the creator of Fullmetal Alchemist?",
+      "options": [
+        "Hiromu Arakawa",
+        "Rumiko Takahashi",
+        "Naoko Takeuchi",
+        "Yoshihiro Togashi"
+      ],
+      "answer": "Hiromu Arakawa",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In My Hero Academia, what is the name of the school where students learn to become heroes?",
+      "options": [
+        "U.A. High School",
+        "Shiketsu High School",
+        "Ketsubutsu Academy",
+        "Isamu Academy"
+      ],
+      "answer": "U.A. High School",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In One Piece, what is the name of the three-sword fighting style Zoro uses?",
+      "options": [
+        "Santoryu",
+        "Nitoryu",
+        "Ittoryu",
+        "Rokutoryu"
+      ],
+      "answer": "Santoryu",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In One Piece, which underwater prison does Luffy break into to reach Ace?",
+      "options": [
+        "Impel Down",
+        "Enies Lobby",
+        "Marineford",
+        "Sabaody Archipelago"
+      ],
+      "answer": "Impel Down",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Naruto, which Akatsuki member fights from inside the puppet Hiruko?",
+      "options": [
+        "Sasori",
+        "Deidara",
+        "Kankuro",
+        "Kakuzu"
+      ],
+      "answer": "Sasori",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Naruto, which friend gave Kakashi his Sharingan eye?",
+      "options": [
+        "Obito Uchiha",
+        "Rin Nohara",
+        "Shisui Uchiha",
+        "Itachi Uchiha"
+      ],
+      "answer": "Obito Uchiha",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Bleach, what is the name of Byakuya Kuchiki's Zanpakuto?",
+      "options": [
+        "Senbonzakura",
+        "Sode no Shirayuki",
+        "Hyorinmaru",
+        "Zabimaru"
+      ],
+      "answer": "Senbonzakura",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Bleach, which division did Ichigo's father Isshin captain?",
+      "options": [
+        "The 10th Division",
+        "The 5th Division",
+        "The 11th Division",
+        "The 13th Division"
+      ],
+      "answer": "The 10th Division",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Dragon Ball Z, what is the name of the fusion of Goku and Vegeta created by the Potara earrings?",
+      "options": [
+        "Vegito",
+        "Gogeta",
+        "Gotenks",
+        "Vegerot"
+      ],
+      "answer": "Vegito",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Dragon Ball Z, whose death triggers Goku's first Super Saiyan transformation?",
+      "options": [
+        "Krillin",
+        "Piccolo",
+        "Chiaotzu",
+        "Yamcha"
+      ],
+      "answer": "Krillin",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Attack on Titan, which of the Nine Titans does Ymir inherit?",
+      "options": [
+        "The Jaw Titan",
+        "The Cart Titan",
+        "The Beast Titan",
+        "The War Hammer Titan"
+      ],
+      "answer": "The Jaw Titan",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Attack on Titan, how many years does someone live after inheriting a Titan?",
+      "options": [
+        "13 years",
+        "7 years",
+        "20 years",
+        "25 years"
+      ],
+      "answer": "13 years",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Demon Slayer, what is the collective name of Muzan's twelve strongest demons?",
+      "options": [
+        "The Twelve Kizuki",
+        "The Hashira",
+        "The Demon Court",
+        "The Blood Moons"
+      ],
+      "answer": "The Twelve Kizuki",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Demon Slayer, which breathing style is the origin of all the others?",
+      "options": [
+        "Sun Breathing",
+        "Flame Breathing",
+        "Moon Breathing",
+        "Thunder Breathing"
+      ],
+      "answer": "Sun Breathing",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Jujutsu Kaisen, what is the name of Sukuna's domain expansion?",
+      "options": [
+        "Malevolent Shrine",
+        "Unlimited Void",
+        "Chimera Shadow Garden",
+        "Self-Embodiment of Perfection"
+      ],
+      "answer": "Malevolent Shrine",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Jujutsu Kaisen, how many of Sukuna's fingers exist in total?",
+      "options": [
+        "20",
+        "10",
+        "15",
+        "12"
+      ],
+      "answer": "20",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In My Hero Academia, which hero name does Bakugo finally settle on?",
+      "options": [
+        "Dynamight",
+        "Lord Explosion Murder",
+        "King Explosion Murder",
+        "Ground Zero"
+      ],
+      "answer": "Dynamight",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In My Hero Academia, what is the name of Endeavor's quirk?",
+      "options": [
+        "Hellflame",
+        "Half-Cold Half-Hot",
+        "Blueflame",
+        "Prominence"
+      ],
+      "answer": "Hellflame",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Hunter x Hunter, which of Kurapika's chains kills its target if they break his condition?",
+      "options": [
+        "The Judgement Chain",
+        "The Chain Jail",
+        "The Holy Chain",
+        "The Dowsing Chain"
+      ],
+      "answer": "The Judgement Chain",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Hunter x Hunter, what is the name of the Chimera Ant King?",
+      "options": [
+        "Meruem",
+        "Neferpitou",
+        "Shaiapouf",
+        "Menthuthuyoupi"
+      ],
+      "answer": "Meruem",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Death Note, how long after a name is written does the victim die when no cause is given?",
+      "options": [
+        "40 seconds",
+        "23 seconds",
+        "6 minutes and 40 seconds",
+        "13 days"
+      ],
+      "answer": "40 seconds",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Fullmetal Alchemist, which limb does Edward sacrifice to bind Alphonse's soul to the armour?",
+      "options": [
+        "His right arm",
+        "His left leg",
+        "His left arm",
+        "His right leg"
+      ],
+      "answer": "His right arm",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Chainsaw Man, what is the name of the chainsaw devil that becomes Denji's heart?",
+      "options": [
+        "Pochita",
+        "Beam",
+        "Meowy",
+        "Zombie"
+      ],
+      "answer": "Pochita",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Chainsaw Man, Power is a fiend of which devil?",
+      "options": [
+        "The Blood Devil",
+        "The Gun Devil",
+        "The Fox Devil",
+        "The Bat Devil"
+      ],
+      "answer": "The Blood Devil",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Spy x Family, what is Loid Forger's spy codename?",
+      "options": [
+        "Twilight",
+        "Nightfall",
+        "Dusk",
+        "Shadow"
+      ],
+      "answer": "Twilight",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Frieren: Beyond Journey's End, which member of Himmel's party was the dwarf warrior?",
+      "options": [
+        "Eisen",
+        "Heiter",
+        "Stark",
+        "Sein"
+      ],
+      "answer": "Eisen",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Solo Leveling, what title does Sung Jinwoo take as his power grows?",
+      "options": [
+        "The Shadow Monarch",
+        "The Beast Monarch",
+        "The Frost Monarch",
+        "The Iron Body Monarch"
+      ],
+      "answer": "The Shadow Monarch",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Dr. Stone, roughly how long has humanity been petrified when Senku wakes up?",
+      "options": [
+        "About 3,700 years",
+        "About 500 years",
+        "About 1,000 years",
+        "About 10,000 years"
+      ],
+      "answer": "About 3,700 years",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Oshi no Ko, what is the name of the idol group Ai fronts?",
+      "options": [
+        "B-Komachi",
+        "LaLaLai",
+        "Sweet Today",
+        "New Moon"
+      ],
+      "answer": "B-Komachi",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Blue Lock, who is the coach that creates the project?",
+      "options": [
+        "Jinpachi Ego",
+        "Anri Teieri",
+        "Noel Noa",
+        "Jingo Raichi"
+      ],
+      "answer": "Jinpachi Ego",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Haikyuu!!, what position does Hinata play for Karasuno?",
+      "options": [
+        "Middle blocker",
+        "Setter",
+        "Libero",
+        "Opposite hitter"
+      ],
+      "answer": "Middle blocker",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Slam Dunk, which high school does Hanamichi Sakuragi play for?",
+      "options": [
+        "Shohoku",
+        "Ryonan",
+        "Kainan",
+        "Shoyo"
+      ],
+      "answer": "Shohoku",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Tokyo Revengers, which gang does Takemichi infiltrate?",
+      "options": [
+        "The Tokyo Manji Gang",
+        "Valhalla",
+        "The Black Dragons",
+        "Moebius"
+      ],
+      "answer": "The Tokyo Manji Gang",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Vinland Saga, who kills Thorfinn's father Thors?",
+      "options": [
+        "Askeladd",
+        "Floki",
+        "Thorkell",
+        "Canute"
+      ],
+      "answer": "Askeladd",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Berserk, what is the name of Griffith's mercenary company?",
+      "options": [
+        "The Band of the Hawk",
+        "The Blue Whale Knights",
+        "The Holy Iron Chain Knights",
+        "The Black Dogs"
+      ],
+      "answer": "The Band of the Hawk",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Gintama, what is the name of Gintoki's odd-jobs business?",
+      "options": [
+        "Yorozuya",
+        "The Shinsengumi",
+        "The Joui",
+        "The Kabukicho Four Devas"
+      ],
+      "answer": "Yorozuya",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Yu Yu Hakusho, what is the name of Yusuke's signature attack?",
+      "options": [
+        "The Spirit Gun",
+        "The Spirit Wave",
+        "The Dragon of the Darkness Flame",
+        "The Rose Whip"
+      ],
+      "answer": "The Spirit Gun",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Rurouni Kenshin, what is the name of Kenshin's reverse-blade sword?",
+      "options": [
+        "The Sakabato",
+        "The Zanbato",
+        "The Muramasa",
+        "The Nikkari Aoe"
+      ],
+      "answer": "The Sakabato",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Fist of the North Star, which martial art does Kenshiro practise?",
+      "options": [
+        "Hokuto Shinken",
+        "Nanto Seiken",
+        "Hokuto Ryuken",
+        "Gento Koken"
+      ],
+      "answer": "Hokuto Shinken",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Cowboy Bebop, which syndicate did Spike Spiegel belong to?",
+      "options": [
+        "The Red Dragon",
+        "The White Tiger",
+        "The Blue Snake",
+        "The Black Lotus"
+      ],
+      "answer": "The Red Dragon",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Samurai Champloo, what is Fuu searching for?",
+      "options": [
+        "The samurai who smells of sunflowers",
+        "Her stolen family sword",
+        "The man who burned her village",
+        "A cure for her illness"
+      ],
+      "answer": "The samurai who smells of sunflowers",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Ghost in the Shell, which government section does Motoko Kusanagi work for?",
+      "options": [
+        "Section 9",
+        "Section 6",
+        "Section 4",
+        "Section 1"
+      ],
+      "answer": "Section 9",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Akira, what is the name of the biker gang Kaneda leads?",
+      "options": [
+        "The Capsules",
+        "The Clowns",
+        "The Wreckers",
+        "The Espers"
+      ],
+      "answer": "The Capsules",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Neon Genesis Evangelion, which organisation operates the Evangelion units?",
+      "options": [
+        "NERV",
+        "SEELE",
+        "GEHIRN",
+        "WILLE"
+      ],
+      "answer": "NERV",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Code Geass, who grants Lelouch his Geass?",
+      "options": [
+        "C.C.",
+        "V.V.",
+        "Charles zi Britannia",
+        "Marianne vi Britannia"
+      ],
+      "answer": "C.C.",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Steins;Gate, what does Okabe call the microwave that sends messages to the past?",
+      "options": [
+        "The Phone Microwave",
+        "The Time Leap Machine",
+        "The Divergence Meter",
+        "The IBN 5100"
+      ],
+      "answer": "The Phone Microwave",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Re:Zero, which spirit is contracted to Emilia?",
+      "options": [
+        "Puck",
+        "Beatrice",
+        "Otto",
+        "Roswaal"
+      ],
+      "answer": "Puck",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Konosuba, which goddess does Kazuma drag into the fantasy world with him?",
+      "options": [
+        "Aqua",
+        "Eris",
+        "Wiz",
+        "Chris"
+      ],
+      "answer": "Aqua",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Overlord, what alias does Ainz use when working as an adventurer?",
+      "options": [
+        "Momon",
+        "Momonga",
+        "Suzuki Satoru",
+        "Touch Me"
+      ],
+      "answer": "Momon",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Mushoku Tensei, who is Rudeus's first magic teacher?",
+      "options": [
+        "Roxy Migurdia",
+        "Sylphiette",
+        "Eris Greyrat",
+        "Ghislaine Dedoldia"
+      ],
+      "answer": "Roxy Migurdia",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Sailor Moon, which guardian is Ami Mizuno?",
+      "options": [
+        "Sailor Mercury",
+        "Sailor Mars",
+        "Sailor Venus",
+        "Sailor Jupiter"
+      ],
+      "answer": "Sailor Mercury",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "In Parasyte, what does Shinichi name the parasite living in his right hand?",
+      "options": [
+        "Migi",
+        "Lefty",
+        "Reiko",
+        "Goto"
+      ],
+      "answer": "Migi",
+      "tags": [
+        "anime"
+      ]
+    },
+    {
+      "question": "What is the name of Thor's hammer?",
+      "options": [
+        "Mjolnir",
+        "Gungnir",
+        "Stormbreaker",
+        "Gram"
+      ],
+      "answer": "Mjolnir",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What metal forms Wolverine's skeleton and claws?",
+      "options": [
+        "Adamantium",
+        "Vibranium",
+        "Carbonadium",
+        "Uru"
+      ],
+      "answer": "Adamantium",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What fictional African nation is Black Panther's home?",
+      "options": [
+        "Wakanda",
+        "Genosha",
+        "Latveria",
+        "Madripoor"
+      ],
+      "answer": "Wakanda",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who is the main villain hunting the six Infinity Stones in the Avengers films?",
+      "options": [
+        "Thanos",
+        "Ultron",
+        "Loki",
+        "Ronan"
+      ],
+      "answer": "Thanos",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is Tony Stark's superhero name?",
+      "options": [
+        "Iron Man",
+        "War Machine",
+        "Mister Fantastic",
+        "Doctor Strange"
+      ],
+      "answer": "Iron Man",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which Avenger carries an indestructible shield made of vibranium?",
+      "options": [
+        "Captain America",
+        "Hawkeye",
+        "Black Widow",
+        "Falcon"
+      ],
+      "answer": "Captain America",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of the school where Charles Xavier trains young mutants?",
+      "options": [
+        "Xavier's School for Gifted Youngsters",
+        "Midtown High",
+        "Ravenscroft Academy",
+        "New Salem Academy"
+      ],
+      "answer": "Xavier's School for Gifted Youngsters",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which X-Men member can control the weather?",
+      "options": [
+        "Storm",
+        "Jean Grey",
+        "Rogue",
+        "Mystique"
+      ],
+      "answer": "Storm",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What does S.H.I.E.L.D. stand for in the Marvel universe?",
+      "options": [
+        "Strategic Homeland Intervention, Enforcement and Logistics Division",
+        "Special Heroes Investigation and Espionage League Division",
+        "Secret Headquarters for Intelligence and Espionage League Defense",
+        "Shadow Heroes In Elite Legion Division"
+      ],
+      "answer": "Strategic Homeland Intervention, Enforcement and Logistics Division",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who is Thor's trickster adopted brother?",
+      "options": [
+        "Loki",
+        "Baldur",
+        "Heimdall",
+        "Fandral"
+      ],
+      "answer": "Loki",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What city does Daredevil protect?",
+      "options": [
+        "New York City",
+        "Chicago",
+        "Metropolis",
+        "Gotham City"
+      ],
+      "answer": "New York City",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which team of mutants does Wolverine most often belong to?",
+      "options": [
+        "X-Men",
+        "Avengers",
+        "Inhumans",
+        "Defenders"
+      ],
+      "answer": "X-Men",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the Hulk's human name?",
+      "options": [
+        "Bruce Banner",
+        "Otto Octavius",
+        "Hank Pym",
+        "Victor Von Doom"
+      ],
+      "answer": "Bruce Banner",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which villain is famously Spider-Man's childhood friend's father?",
+      "options": [
+        "Green Goblin",
+        "Doctor Octopus",
+        "Vulture",
+        "Sandman"
+      ],
+      "answer": "Green Goblin",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What device lets Ant-Man shrink and grow in size?",
+      "options": [
+        "Pym Particles",
+        "Nanites",
+        "Quantum Band",
+        "Gamma Core"
+      ],
+      "answer": "Pym Particles",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of the talking raccoon in the Guardians of the Galaxy?",
+      "options": [
+        "Rocket",
+        "Groot",
+        "Drax",
+        "Nebula"
+      ],
+      "answer": "Rocket",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who is the Sorcerer Supreme first introduced defending Earth from mystical threats?",
+      "options": [
+        "Doctor Strange",
+        "Scarlet Witch",
+        "Mister Fantastic",
+        "Mordo"
+      ],
+      "answer": "Doctor Strange",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of the Punisher's signature chest emblem?",
+      "options": [
+        "A white skull",
+        "A red fist",
+        "A black spider",
+        "A silver star"
+      ],
+      "answer": "A white skull",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which Marvel team is Captain America the longtime leader of?",
+      "options": [
+        "Avengers",
+        "Fantastic Four",
+        "Inhumans",
+        "Defenders"
+      ],
+      "answer": "Avengers",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is Peter Parker's job at the Daily Bugle?",
+      "options": [
+        "Photographer",
+        "Reporter",
+        "Editor",
+        "Cartoonist"
+      ],
+      "answer": "Photographer",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who leads the Guardians of the Galaxy?",
+      "options": [
+        "Star-Lord",
+        "Rocket",
+        "Drax",
+        "Gamora"
+      ],
+      "answer": "Star-Lord",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of Magneto's mutant-only island nation in the comics?",
+      "options": [
+        "Genosha",
+        "Krakoa",
+        "Wakanda",
+        "Latveria"
+      ],
+      "answer": "Genosha",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which Avenger wields a vibranium-metal shield and super-soldier strength?",
+      "options": [
+        "Captain America",
+        "Hawkeye",
+        "Black Panther",
+        "Falcon"
+      ],
+      "answer": "Captain America",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the Vision primarily made from, besides vibranium?",
+      "options": [
+        "An android body powered by the Mind Stone",
+        "Pure magic",
+        "Nanotech armor",
+        "Adamantium plating"
+      ],
+      "answer": "An android body powered by the Mind Stone",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who is the ruler of Latveria in the Marvel comics?",
+      "options": [
+        "Doctor Doom",
+        "Magneto",
+        "Red Skull",
+        "Kingpin"
+      ],
+      "answer": "Doctor Doom",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of Spider-Man's web-slinging nemesis who also has spider-powers?",
+      "options": [
+        "Venom",
+        "Rhino",
+        "Vulture",
+        "Mysterio"
+      ],
+      "answer": "Venom",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which Infinity Stone is primarily associated with the mind and is found in Vision's forehead?",
+      "options": [
+        "The Mind Stone",
+        "The Soul Stone",
+        "The Time Stone",
+        "The Power Stone"
+      ],
+      "answer": "The Mind Stone",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the real name of the crime boss known as Kingpin?",
+      "options": [
+        "Wilson Fisk",
+        "Norman Osborn",
+        "Justin Hammer",
+        "Alexander Pierce"
+      ],
+      "answer": "Wilson Fisk",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which Avenger is a master archer with no superpowers of his own?",
+      "options": [
+        "Hawkeye",
+        "Black Widow",
+        "Falcon",
+        "War Machine"
+      ],
+      "answer": "Hawkeye",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of the hidden Wakandan metal used to make Black Panther's suit?",
+      "options": [
+        "Vibranium",
+        "Adamantium",
+        "Uru",
+        "Promethium"
+      ],
+      "answer": "Vibranium",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is Superman's Kryptonian name?",
+      "options": [
+        "Kal-El",
+        "Jor-El",
+        "Zod",
+        "Dru-Zod"
+      ],
+      "answer": "Kal-El",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What city does Batman protect?",
+      "options": [
+        "Gotham City",
+        "Metropolis",
+        "Star City",
+        "Central City"
+      ],
+      "answer": "Gotham City",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who is Batman's loyal butler and confidant?",
+      "options": [
+        "Alfred Pennyworth",
+        "Lucius Fox",
+        "Commissioner Gordon",
+        "Dick Grayson"
+      ],
+      "answer": "Alfred Pennyworth",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of Batman's sidekick who first wore the Robin costume?",
+      "options": [
+        "Dick Grayson",
+        "Jason Todd",
+        "Tim Drake",
+        "Damian Wayne"
+      ],
+      "answer": "Dick Grayson",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What rare mineral from Superman's home planet weakens him?",
+      "options": [
+        "Kryptonite",
+        "Adamantium",
+        "Vibranium",
+        "Dilithium"
+      ],
+      "answer": "Kryptonite",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who is the Flash's archenemy who can also control speed?",
+      "options": [
+        "Reverse-Flash",
+        "Captain Cold",
+        "Gorilla Grodd",
+        "Zoom"
+      ],
+      "answer": "Reverse-Flash",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the secret identity of the Flash most commonly known today?",
+      "options": [
+        "Barry Allen",
+        "Wally West",
+        "Jay Garrick",
+        "Bart Allen"
+      ],
+      "answer": "Barry Allen",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which team of superheroes includes Batman, Superman and Wonder Woman?",
+      "options": [
+        "Justice League",
+        "Avengers",
+        "Teen Titans",
+        "Suicide Squad"
+      ],
+      "answer": "Justice League",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What island did Wonder Woman grow up on?",
+      "options": [
+        "Themyscira",
+        "Atlantis",
+        "Krypton",
+        "Oa"
+      ],
+      "answer": "Themyscira",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who is the clown-faced archenemy of Batman?",
+      "options": [
+        "The Joker",
+        "Two-Face",
+        "The Riddler",
+        "The Penguin"
+      ],
+      "answer": "The Joker",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What color ring does Green Lantern wear to gain his powers?",
+      "options": [
+        "Green",
+        "Yellow",
+        "Red",
+        "Blue"
+      ],
+      "answer": "Green",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is Aquaman's underwater kingdom called?",
+      "options": [
+        "Atlantis",
+        "Themyscira",
+        "Xebel",
+        "Poseidonis"
+      ],
+      "answer": "Atlantis",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who is the Batman villain obsessed with riddles and puzzles?",
+      "options": [
+        "The Riddler",
+        "The Joker",
+        "Two-Face",
+        "Scarecrow"
+      ],
+      "answer": "The Riddler",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What planet did Superman come from?",
+      "options": [
+        "Krypton",
+        "Mars",
+        "Oa",
+        "Apokolips"
+      ],
+      "answer": "Krypton",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which DC villain team is famous for being made up of imprisoned criminals forced on missions?",
+      "options": [
+        "Suicide Squad",
+        "Legion of Doom",
+        "Rogues",
+        "Secret Society"
+      ],
+      "answer": "Suicide Squad",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who is Superman's longtime love interest and Daily Planet colleague?",
+      "options": [
+        "Lois Lane",
+        "Lana Lang",
+        "Diana Prince",
+        "Mercy Graves"
+      ],
+      "answer": "Lois Lane",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the real name of Batman?",
+      "options": [
+        "Bruce Wayne",
+        "Dick Grayson",
+        "Harvey Dent",
+        "Lucius Fox"
+      ],
+      "answer": "Bruce Wayne",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which Batman villain has a split, scarred face and flips a coin to decide fates?",
+      "options": [
+        "Two-Face",
+        "The Riddler",
+        "Scarecrow",
+        "Clayface"
+      ],
+      "answer": "Two-Face",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What newspaper does Superman's alter ego Clark Kent work for?",
+      "options": [
+        "The Daily Planet",
+        "The Daily Bugle",
+        "Gotham Gazette",
+        "Central City Citizen"
+      ],
+      "answer": "The Daily Planet",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who is the fastest member of the Justice League, known for running at super speed?",
+      "options": [
+        "The Flash",
+        "Superman",
+        "Green Lantern",
+        "Cyborg"
+      ],
+      "answer": "The Flash",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In SpongeBob SquarePants, what is the name of SpongeBob's pet snail?",
+      "options": [
+        "Gary",
+        "Patrick",
+        "Squidward",
+        "Larry"
+      ],
+      "answer": "Gary",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of the restaurant where SpongeBob works as a fry cook?",
+      "options": [
+        "The Krusty Krab",
+        "The Chum Bucket",
+        "Goo Lagoon Grill",
+        "Salty Spitoon"
+      ],
+      "answer": "The Krusty Krab",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What town do SpongeBob and his friends live in?",
+      "options": [
+        "Bikini Bottom",
+        "Rock Bottom",
+        "Jellyfish Fields",
+        "Tentacle Acres"
+      ],
+      "answer": "Bikini Bottom",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who is SpongeBob's grumpy octopus neighbor?",
+      "options": [
+        "Squidward Tentacles",
+        "Patrick Star",
+        "Sandy Cheeks",
+        "Eugene Krabs"
+      ],
+      "answer": "Squidward Tentacles",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which Avatar: The Last Airbender character can bend all four elements?",
+      "options": [
+        "Aang",
+        "Zuko",
+        "Katara",
+        "Toph"
+      ],
+      "answer": "Aang",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In Avatar: The Last Airbender, what nation is Zuko originally from?",
+      "options": [
+        "Fire Nation",
+        "Water Tribe",
+        "Earth Kingdom",
+        "Air Nomads"
+      ],
+      "answer": "Fire Nation",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of Aang's flying bison companion?",
+      "options": [
+        "Appa",
+        "Momo",
+        "Naga",
+        "Elephant koi"
+      ],
+      "answer": "Appa",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In The Powerpuff Girls, who created the girls using sugar, spice and everything nice?",
+      "options": [
+        "Professor Utonium",
+        "Mojo Jojo",
+        "HIM",
+        "The Mayor"
+      ],
+      "answer": "Professor Utonium",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of the evil monkey villain in The Powerpuff Girls?",
+      "options": [
+        "Mojo Jojo",
+        "HIM",
+        "Fuzzy Lumpkins",
+        "Princess Morbucks"
+      ],
+      "answer": "Mojo Jojo",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which city do the Powerpuff Girls protect?",
+      "options": [
+        "Townsville",
+        "Bikini Bottom",
+        "Gotham City",
+        "Jump City"
+      ],
+      "answer": "Townsville",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In Ben 10, what device gives Ben the ability to turn into aliens?",
+      "options": [
+        "The Omnitrix",
+        "The Infinity Gauntlet",
+        "The Power Ring",
+        "The Nanosuit"
+      ],
+      "answer": "The Omnitrix",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of the talking dog in Scooby-Doo?",
+      "options": [
+        "Scooby-Doo",
+        "Scrappy-Doo",
+        "Astro",
+        "Blue"
+      ],
+      "answer": "Scooby-Doo",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In Scooby-Doo, what is the name of the gang's van?",
+      "options": [
+        "The Mystery Machine",
+        "The Ghost Buster",
+        "The Monster Mobile",
+        "The Spook Wagon"
+      ],
+      "answer": "The Mystery Machine",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which Scooby-Doo character is known for always being hungry alongside Scooby?",
+      "options": [
+        "Shaggy",
+        "Fred",
+        "Velma",
+        "Daphne"
+      ],
+      "answer": "Shaggy",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In The Simpsons, what is the name of the family's hometown?",
+      "options": [
+        "Springfield",
+        "Shelbyville",
+        "Ogdenville",
+        "Capital City"
+      ],
+      "answer": "Springfield",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is Homer Simpson's catchphrase of frustration?",
+      "options": [
+        "D'oh!",
+        "Cowabunga!",
+        "Eat my shorts!",
+        "Ay caramba!"
+      ],
+      "answer": "D'oh!",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of the nuclear plant where Homer Simpson works?",
+      "options": [
+        "Springfield Nuclear Power Plant",
+        "Shelbyville Power Station",
+        "Monty Burns Energy",
+        "Capital City Reactor"
+      ],
+      "answer": "Springfield Nuclear Power Plant",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who is Bart Simpson's favorite comic-book superhero?",
+      "options": [
+        "Radioactive Man",
+        "Captain America",
+        "Fallout Boy",
+        "Bartman"
+      ],
+      "answer": "Radioactive Man",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In Tom and Jerry, what kind of animal is Jerry?",
+      "options": [
+        "A mouse",
+        "A cat",
+        "A dog",
+        "A bird"
+      ],
+      "answer": "A mouse",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of the prehistoric family in The Flintstones?",
+      "options": [
+        "The Flintstones",
+        "The Rubbles",
+        "The Jetsons",
+        "The Bedrocks"
+      ],
+      "answer": "The Flintstones",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In The Flintstones, who is Fred's best friend and neighbor?",
+      "options": [
+        "Barney Rubble",
+        "George Jetson",
+        "Yogi Bear",
+        "Barney Google"
+      ],
+      "answer": "Barney Rubble",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What town do the Jetsons live in the future-set Hanna-Barbera cartoon?",
+      "options": [
+        "Orbit City",
+        "Bedrock",
+        "Springfield",
+        "Metro City"
+      ],
+      "answer": "Orbit City",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which Looney Tunes character is famous for the catchphrase 'What's up, Doc?'",
+      "options": [
+        "Bugs Bunny",
+        "Daffy Duck",
+        "Porky Pig",
+        "Elmer Fudd"
+      ],
+      "answer": "Bugs Bunny",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who is Bugs Bunny's rival hunter who is always trying to catch him?",
+      "options": [
+        "Elmer Fudd",
+        "Yosemite Sam",
+        "Foghorn Leghorn",
+        "Taz"
+      ],
+      "answer": "Elmer Fudd",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of the fast, lovable canine partner of Wile E. Coyote's prey?",
+      "options": [
+        "Road Runner",
+        "Speedy Gonzales",
+        "Taz",
+        "Tweety"
+      ],
+      "answer": "Road Runner",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What does Wile E. Coyote constantly try, and fail, to catch?",
+      "options": [
+        "The Road Runner",
+        "Bugs Bunny",
+        "Tweety Bird",
+        "Foghorn Leghorn"
+      ],
+      "answer": "The Road Runner",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In Teen Titans, who is the team's brooding leader often called Robin?",
+      "options": [
+        "Dick Grayson",
+        "Wally West",
+        "Victor Stone",
+        "Garfield Logan"
+      ],
+      "answer": "Dick Grayson",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which Teen Titans member can transform into any animal?",
+      "options": [
+        "Beast Boy",
+        "Cyborg",
+        "Raven",
+        "Starfire"
+      ],
+      "answer": "Beast Boy",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In Steven Universe, what kind of beings are the Crystal Gems?",
+      "options": [
+        "Alien gemstone warriors",
+        "Robots",
+        "Ghosts",
+        "Wizards"
+      ],
+      "answer": "Alien gemstone warriors",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of Steven Universe's talking pink lion?",
+      "options": [
+        "Lion",
+        "Leo",
+        "Pearl",
+        "Rose"
+      ],
+      "answer": "Lion",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In Adventure Time, what is the name of Finn's best friend, a magical talking dog?",
+      "options": [
+        "Jake",
+        "BMO",
+        "Ice King",
+        "Marceline"
+      ],
+      "answer": "Jake",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What candy-themed kingdom does Princess Bubblegum rule in Adventure Time?",
+      "options": [
+        "Candy Kingdom",
+        "Ice Kingdom",
+        "Fire Kingdom",
+        "Grass Kingdom"
+      ],
+      "answer": "Candy Kingdom",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In Phineas and Ferb, what does the family pet Perry secretly do?",
+      "options": [
+        "Work as a secret agent platypus",
+        "Fly a spaceship",
+        "Run a candy shop",
+        "Teach school"
+      ],
+      "answer": "Work as a secret agent platypus",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of Mickey Mouse's girlfriend?",
+      "options": [
+        "Minnie Mouse",
+        "Daisy Duck",
+        "Clarabelle Cow",
+        "Pluto"
+      ],
+      "answer": "Minnie Mouse",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which Disney duck character is known for his bad temper and unintelligible speech?",
+      "options": [
+        "Donald Duck",
+        "Daffy Duck",
+        "Darkwing Duck",
+        "Launchpad McQuack"
+      ],
+      "answer": "Donald Duck",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In DuckTales, who is the wealthy, adventurous uncle of Huey, Dewey and Louie?",
+      "options": [
+        "Scrooge McDuck",
+        "Donald Duck",
+        "Gyro Gearloose",
+        "Launchpad McQuack"
+      ],
+      "answer": "Scrooge McDuck",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of the evil queen's magic communication device in Snow White?",
+      "options": [
+        "The Magic Mirror",
+        "The Crystal Ball",
+        "The Enchanted Scroll",
+        "The Talking Portrait"
+      ],
+      "answer": "The Magic Mirror",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In Pixar's The Incredibles, what is the family's shared superhero surname?",
+      "options": [
+        "Parr",
+        "Huph",
+        "Deavor",
+        "Moreau"
+      ],
+      "answer": "Parr",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which Pixar film features a rat who dreams of becoming a chef in Paris?",
+      "options": [
+        "Ratatouille",
+        "Up",
+        "Cars",
+        "Brave"
+      ],
+      "answer": "Ratatouille",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In Toy Story, what kind of toy is Buzz Lightyear?",
+      "options": [
+        "A space ranger action figure",
+        "A cowboy doll",
+        "A dinosaur",
+        "A robot"
+      ],
+      "answer": "A space ranger action figure",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who is Woody's main toy rival-turned-friend in Toy Story?",
+      "options": [
+        "Buzz Lightyear",
+        "Mr. Potato Head",
+        "Rex",
+        "Jessie"
+      ],
+      "answer": "Buzz Lightyear",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In Finding Nemo, what kind of fish is Nemo?",
+      "options": [
+        "A clownfish",
+        "A blue tang",
+        "A pufferfish",
+        "An angelfish"
+      ],
+      "answer": "A clownfish",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What forgetful blue fish helps Marlin search for Nemo?",
+      "options": [
+        "Dory",
+        "Bruce",
+        "Crush",
+        "Gill"
+      ],
+      "answer": "Dory",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In Monsters, Inc., what is the name of the giant green one-eyed monster who befriends a human child?",
+      "options": [
+        "Mike Wazowski",
+        "Sulley",
+        "Randall",
+        "Roz"
+      ],
+      "answer": "Mike Wazowski",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which Marvel team includes Mister Fantastic, Invisible Woman, Human Torch and The Thing?",
+      "options": [
+        "Fantastic Four",
+        "Avengers",
+        "X-Men",
+        "Defenders"
+      ],
+      "answer": "Fantastic Four",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who in the Fantastic Four can stretch his body like rubber?",
+      "options": [
+        "Mister Fantastic",
+        "The Thing",
+        "Human Torch",
+        "Invisible Woman"
+      ],
+      "answer": "Mister Fantastic",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What catchphrase does the Human Torch shout when he ignites?",
+      "options": [
+        "Flame on!",
+        "It's clobberin' time!",
+        "Excelsior!",
+        "Hulk smash!"
+      ],
+      "answer": "Flame on!",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which Fantastic Four member is covered in rocky orange skin and super strength?",
+      "options": [
+        "The Thing",
+        "Mister Fantastic",
+        "Human Torch",
+        "Galactus"
+      ],
+      "answer": "The Thing",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What device do the X-Men use to train and simulate battles?",
+      "options": [
+        "The Danger Room",
+        "The Cerebro Chamber",
+        "The War Room",
+        "The Combat Simulator"
+      ],
+      "answer": "The Danger Room",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What device does Professor Xavier use to locate mutants around the world?",
+      "options": [
+        "Cerebro",
+        "The Danger Room",
+        "The Blackbird",
+        "The Mutant Scanner"
+      ],
+      "answer": "Cerebro",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which X-Men villain can control magnetic fields and metal?",
+      "options": [
+        "Magneto",
+        "Mystique",
+        "Apocalypse",
+        "Sabretooth"
+      ],
+      "answer": "Magneto",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who leads the Brotherhood of Mutants in most X-Men stories?",
+      "options": [
+        "Magneto",
+        "Professor X",
+        "Apocalypse",
+        "Juggernaut"
+      ],
+      "answer": "Magneto",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which shape-shifting blue mutant is a frequent member of Magneto's Brotherhood?",
+      "options": [
+        "Mystique",
+        "Storm",
+        "Rogue",
+        "Psylocke"
+      ],
+      "answer": "Mystique",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What ability does Rogue have that makes physical contact dangerous to others?",
+      "options": [
+        "She absorbs others' powers and memories by touch",
+        "She turns invisible",
+        "She controls fire",
+        "She reads minds"
+      ],
+      "answer": "She absorbs others' powers and memories by touch",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which superhero team is based in Jump City and includes Robin, Starfire, Raven, Beast Boy and Cyborg?",
+      "options": [
+        "Teen Titans",
+        "Young Justice",
+        "Avengers",
+        "Justice League"
+      ],
+      "answer": "Teen Titans",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of Cyborg's real human name before his accident, in Teen Titans?",
+      "options": [
+        "Victor Stone",
+        "Garfield Logan",
+        "Dick Grayson",
+        "Wally West"
+      ],
+      "answer": "Victor Stone",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In Invincible, what is the superhero name of the main character Mark Grayson?",
+      "options": [
+        "Invincible",
+        "Omni-Man",
+        "Atom Eve",
+        "War Woman"
+      ],
+      "answer": "Invincible",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who is Mark Grayson's powerful alien father in Invincible?",
+      "options": [
+        "Omni-Man",
+        "Battle Beast",
+        "Allen the Alien",
+        "Robot"
+      ],
+      "answer": "Omni-Man",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the Joker's long-suffering, sometimes-reformed girlfriend called?",
+      "options": [
+        "Harley Quinn",
+        "Poison Ivy",
+        "Catwoman",
+        "Talia al Ghul"
+      ],
+      "answer": "Harley Quinn",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which Batman villain is a botanist obsessed with plants and uses toxins and mind control?",
+      "options": [
+        "Poison Ivy",
+        "Harley Quinn",
+        "Killer Croc",
+        "Clayface"
+      ],
+      "answer": "Poison Ivy",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of Batman's fortified base hidden beneath Wayne Manor?",
+      "options": [
+        "The Batcave",
+        "The Fortress of Solitude",
+        "The Watchtower",
+        "The Hall of Justice"
+      ],
+      "answer": "The Batcave",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is Superman's isolated Arctic base called?",
+      "options": [
+        "The Fortress of Solitude",
+        "The Batcave",
+        "Themyscira",
+        "Metropolis Tower"
+      ],
+      "answer": "The Fortress of Solitude",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which DC villain, a genius bald businessman, is Superman's archenemy?",
+      "options": [
+        "Lex Luthor",
+        "Brainiac",
+        "Darkseid",
+        "General Zod"
+      ],
+      "answer": "Lex Luthor",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who is the tyrannical ruler of the planet Apokolips in DC Comics?",
+      "options": [
+        "Darkseid",
+        "Brainiac",
+        "Steppenwolf",
+        "Lex Luthor"
+      ],
+      "answer": "Darkseid",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What city does the Flash protect in most versions of the story?",
+      "options": [
+        "Central City",
+        "Gotham City",
+        "Metropolis",
+        "Star City"
+      ],
+      "answer": "Central City",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which DC hero is a billionaire archer and vigilante who protects Star City?",
+      "options": [
+        "Green Arrow",
+        "Batman",
+        "Nightwing",
+        "Red Arrow"
+      ],
+      "answer": "Green Arrow",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who created Spider-Man, along with artist Steve Ditko?",
+      "options": [
+        "Stan Lee",
+        "Jack Kirby",
+        "Bob Kane",
+        "Jerry Siegel"
+      ],
+      "answer": "Stan Lee",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which two creators are credited with creating Superman?",
+      "options": [
+        "Jerry Siegel and Joe Shuster",
+        "Stan Lee and Jack Kirby",
+        "Bob Kane and Bill Finger",
+        "Bob Kane and Steve Ditko"
+      ],
+      "answer": "Jerry Siegel and Joe Shuster",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which comic book company publishes Batman and Superman?",
+      "options": [
+        "DC Comics",
+        "Marvel Comics",
+        "Dark Horse Comics",
+        "Image Comics"
+      ],
+      "answer": "DC Comics",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which comic book company publishes the Avengers and the X-Men?",
+      "options": [
+        "Marvel Comics",
+        "DC Comics",
+        "Dark Horse Comics",
+        "Image Comics"
+      ],
+      "answer": "Marvel Comics",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In Courage the Cowardly Dog, what type of pet is Courage?",
+      "options": [
+        "A dog",
+        "A cat",
+        "A rabbit",
+        "A ferret"
+      ],
+      "answer": "A dog",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of Dexter's genius secret laboratory hidden in his house?",
+      "options": [
+        "Dexter's Laboratory",
+        "The Think Tank",
+        "The Brain Room",
+        "Dexter's Hideout"
+      ],
+      "answer": "Dexter's Laboratory",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who is Dexter's constant rival and sister in Dexter's Laboratory?",
+      "options": [
+        "Dee Dee",
+        "Mandark",
+        "Blossom",
+        "Mom"
+      ],
+      "answer": "Dee Dee",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In Ed, Edd n Eddy, what do the three Eds spend most episodes scheming to buy?",
+      "options": [
+        "Jawbreakers",
+        "Comic books",
+        "Bicycles",
+        "Video games"
+      ],
+      "answer": "Jawbreakers",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of the superhero alter ego of the title character in Danny Phantom?",
+      "options": [
+        "Danny Phantom",
+        "Danny Fenton",
+        "Phantom Boy",
+        "Ghost Kid"
+      ],
+      "answer": "Danny Phantom",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In The Fairly OddParents, what are Timmy Turner's magical godparents called?",
+      "options": [
+        "Cosmo and Wanda",
+        "Blip and Blop",
+        "Puff and Fluff",
+        "Zap and Zip"
+      ],
+      "answer": "Cosmo and Wanda",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In Rugrats, who is the adventurous baby leader of the group?",
+      "options": [
+        "Tommy Pickles",
+        "Chuckie Finster",
+        "Angelica Pickles",
+        "Phil DeVille"
+      ],
+      "answer": "Tommy Pickles",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of the bossy older cousin who torments the babies in Rugrats?",
+      "options": [
+        "Angelica Pickles",
+        "Susie Carmichael",
+        "Lil DeVille",
+        "Kimi Finster"
+      ],
+      "answer": "Angelica Pickles",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In Gravity Falls, what are the twins Dipper and Mabel's last name?",
+      "options": [
+        "Pines",
+        "Gleeful",
+        "Corduroy",
+        "Stan"
+      ],
+      "answer": "Pines",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who is Dipper and Mabel's great-uncle who runs the Mystery Shack in Gravity Falls?",
+      "options": [
+        "Grunkle Stan",
+        "Soos",
+        "Wendy",
+        "Old Man McGucket"
+      ],
+      "answer": "Grunkle Stan",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In Samurai Jack, what is the villain's name who sends Jack into the future?",
+      "options": [
+        "Aku",
+        "Darkseid",
+        "Megatron",
+        "Shredder"
+      ],
+      "answer": "Aku",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the title character's job in Johnny Bravo?",
+      "options": [
+        "He has no steady job; he's a vain, muscle-bound flirt",
+        "He is a superhero",
+        "He is a mechanic",
+        "He is a detective"
+      ],
+      "answer": "He has no steady job; he's a vain, muscle-bound flirt",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In Regular Show, what two animals are Mordecai and Rigby?",
+      "options": [
+        "A blue jay and a raccoon",
+        "A cat and a dog",
+        "A bear and a rabbit",
+        "A fox and a wolf"
+      ],
+      "answer": "A blue jay and a raccoon",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of the evil emperor Kuzco turns into a llama in The Emperor's New Groove?",
+      "options": [
+        "Kuzco",
+        "Yzma",
+        "Kronk",
+        "Pacha"
+      ],
+      "answer": "Kuzco",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who is the villainous sorceress who transforms Kuzco into a llama?",
+      "options": [
+        "Yzma",
+        "Maleficent",
+        "Ursula",
+        "Mother Gothel"
+      ],
+      "answer": "Yzma",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In The Lion King, who is Simba's villainous uncle?",
+      "options": [
+        "Scar",
+        "Mufasa",
+        "Zazu",
+        "Banzai"
+      ],
+      "answer": "Scar",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Who are the two warthog-and-meerkat friends who raise Simba in the jungle?",
+      "options": [
+        "Timon and Pumbaa",
+        "Rafiki and Zazu",
+        "Shenzi and Banzai",
+        "Nala and Sarabi"
+      ],
+      "answer": "Timon and Pumbaa",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In Aladdin, what is the name of the wish-granting Genie's lamp owner before Aladdin?",
+      "options": [
+        "Jafar",
+        "The Sultan",
+        "Abu",
+        "Iago"
+      ],
+      "answer": "Jafar",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of Aladdin's mischievous pet monkey?",
+      "options": [
+        "Abu",
+        "Iago",
+        "Rajah",
+        "Pascal"
+      ],
+      "answer": "Abu",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which Disney villain is a sea witch who steals Ariel's voice?",
+      "options": [
+        "Ursula",
+        "Maleficent",
+        "Yzma",
+        "Evil Queen"
+      ],
+      "answer": "Ursula",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of Ariel's crab friend in The Little Mermaid?",
+      "options": [
+        "Sebastian",
+        "Flounder",
+        "Scuttle",
+        "Max"
+      ],
+      "answer": "Sebastian",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "Which Disney villain curses Sleeping Beauty to prick her finger and fall into eternal sleep?",
+      "options": [
+        "Maleficent",
+        "Ursula",
+        "Evil Queen",
+        "Mother Gothel"
+      ],
+      "answer": "Maleficent",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "In Frozen, which sister has the power to create ice and snow?",
+      "options": [
+        "Elsa",
+        "Anna",
+        "Hans",
+        "Kristoff"
+      ],
+      "answer": "Elsa",
+      "tags": [
+        "comics-cartoons"
+      ]
+    },
+    {
+      "question": "What is the name of the living snowman created by Elsa in Frozen?",
+      "options": [
+        "Olaf",
+        "Sven",
+        "Marshmallow",
+        "Kristoff"
+      ],
+      "answer": "Olaf",
+      "tags": [
+        "comics-cartoons"
+      ]
+    }
+  ]
+}
