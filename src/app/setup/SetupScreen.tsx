@@ -17,9 +17,11 @@ import {
   loadFreePlaySetup,
   loadSetup,
   loadTab,
+  loadTopic,
   loadVariantSetup,
   saveSetup,
   saveTab,
+  saveTopic,
   variantSetupId,
   type SetupChoices,
   type SetupTab,
@@ -102,15 +104,22 @@ export function SetupScreen<
   }, [freePlay, setupId, tab, solo])
   const playingAlone = tab === 'free-play' && solo !== undefined
 
+  // A variant may offer a closed choice of topics instead of the free tag row (ADR 0023). The first is the default.
+  const topics = variant?.topics
+  const [topicId, setTopicId] = useState(() => (topics ? loadTopic(setupId, topics) : undefined))
+  const topic = topics?.find((candidate) => candidate.id === topicId)
+
   // Remember every change as it's made, so a back swipe or a refresh in the middle of setup loses nothing.
   useEffect(() => {
     saveTeams(teams)
     saveSetup(setupId, choices)
-  }, [setupId, teams, choices])
+    if (topics && topicId) saveTopic(setupId, topicId)
+  }, [setupId, teams, choices, topics, topicId])
 
   // Only the chosen packs' tags are offered. A tag picked before its pack was unticked stops counting.
   const tags = [...new Set(packs.filter((pack) => chosenPacks.includes(pack.id)).flatMap((pack) => pack.items.flatMap((item) => item.tags ?? [])))].sort()
-  const activeTags = chosenTags.filter((tag) => tags.includes(tag))
+  // A variant's topic (if it has any) picks the tag filter instead of the free row, which variants never show anyway.
+  const activeTags = topic ? topic.tags : chosenTags.filter((tag) => tags.includes(tag))
 
   const settings = playingAlone
     ? game.config.schema.safeParse({ ...solo, teams: [soloPlayer] })
@@ -214,6 +223,24 @@ export function SetupScreen<
               format={(value) => `${value} seconds`}
               onChange={(value) => change({ seconds: value })}
             />
+          </Section>
+        )}
+
+        {topics && (
+          <Section title="Topic">
+            <div role="radiogroup" aria-label="Topic" className="flex flex-wrap gap-2">
+              {topics.map((candidate) => (
+                <Button
+                  key={candidate.id}
+                  role="radio"
+                  aria-checked={candidate.id === topicId}
+                  variant={candidate.id === topicId ? 'primary' : 'outline'}
+                  onClick={() => setTopicId(candidate.id)}
+                >
+                  {candidate.label}
+                </Button>
+              ))}
+            </div>
           </Section>
         )}
 

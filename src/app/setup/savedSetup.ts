@@ -93,6 +93,31 @@ export function saveTab(setupId: string, tab: SetupTab, storage: Storage = local
   }
 }
 
+const topicKey = (setupId: string) => `ku-zo-wasa:setup-topic:${setupId}`
+
+/**
+ * The topic players last picked on a variant's setup (ADR 0023): the first of `topics` if none was saved, the save
+ * is missing, or it no longer names one of the variant's topics (the variant's topics changed since).
+ */
+export function loadTopic(setupId: string, topics: readonly { id: string }[], storage: Storage = localStorage): string {
+  const fallback = topics[0].id
+  try {
+    const saved = storage.getItem(topicKey(setupId))
+    return saved !== null && topics.some((topic) => topic.id === saved) ? saved : fallback
+  } catch {
+    return fallback
+  }
+}
+
+/** Remembers the topic players picked. Does nothing if storage is switched off. */
+export function saveTopic(setupId: string, topicId: string, storage: Storage = localStorage): void {
+  try {
+    storage.setItem(topicKey(setupId), topicId)
+  } catch {
+    // Storage full or switched off: remembering is a nicety.
+  }
+}
+
 /**
  * A variant's Free Play setup (ADR 0019): `freePlaySettings`, with what players chose last time in Free Play on top.
  * Kept apart from the variant's Competitive setup, so each tab remembers its own.

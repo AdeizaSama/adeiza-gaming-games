@@ -68,6 +68,55 @@ describe('a variant’s setup screen', () => {
   })
 })
 
+describe('a variant’s topics (ADR 0023)', () => {
+  beforeEach(() => localStorage.clear())
+
+  const topics = [
+    { id: 'everything', label: 'Everything', tags: [] },
+    { id: 'subjects', label: 'Subjects', tags: ['subject'] },
+  ]
+  const withTopics: Variant = { ...variant, id: 'topic-test', tags: [], topics }
+
+  function renderWithTopics(onStart = vi.fn()) {
+    const view = render(
+      <MemoryRouter>
+        <SetupScreen game={charades} variant={withTopics} onStart={onStart} />
+      </MemoryRouter>,
+    )
+    return { onStart, ...view }
+  }
+
+  it('shows no Topic row when the variant has none', () => {
+    renderSetup()
+    expect(screen.queryByRole('radiogroup', { name: 'Topic' })).toBeNull()
+  })
+
+  it('defaults to the first topic, and narrows the pool when another is picked', async () => {
+    const user = userEvent.setup()
+    const { onStart } = renderWithTopics()
+    const group = screen.getByRole('radiogroup', { name: 'Topic' })
+    expect(within(group).getByRole('radio', { name: 'Everything' }).getAttribute('aria-checked')).toBe('true')
+    const everythingCount = screen.getByText(/items to play/).textContent
+
+    await user.click(within(group).getByRole('radio', { name: 'Subjects' }))
+    expect(within(group).getByRole('radio', { name: 'Subjects' }).getAttribute('aria-checked')).toBe('true')
+    expect(screen.getByText(/items to play/).textContent).not.toBe(everythingCount)
+
+    await user.click(screen.getByRole('button', { name: 'Start' }))
+    expect(onStart).toHaveBeenCalledWith(expect.objectContaining({ tags: ['subject'] }))
+  })
+
+  it('remembers the topic picked, per variant', async () => {
+    const user = userEvent.setup()
+    const { unmount } = renderWithTopics()
+    await user.click(screen.getByRole('radio', { name: 'Subjects' }))
+    unmount()
+
+    renderWithTopics()
+    expect(screen.getByRole('radio', { name: 'Subjects' }).getAttribute('aria-checked')).toBe('true')
+  })
+})
+
 describe('a variant’s setup with Free Play', () => {
   beforeEach(() => localStorage.clear())
 
