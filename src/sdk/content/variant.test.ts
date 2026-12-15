@@ -40,6 +40,26 @@ describe('checkVariant', () => {
   })
 })
 
+describe('checkVariant topics (ADR 0023)', () => {
+  const topics = [
+    { id: 'anime', label: 'Anime', tags: ['anime'] },
+    { id: 'comics', label: 'Comics & Cartoons', tags: ['comics-cartoons'] },
+  ]
+
+  it('accepts topics, filling in each one’s tags default and the whole field’s absence', () => {
+    expect(checkVariant('quick-food.json', { ...variant, topics })).toEqual({
+      ok: true,
+      variant: { ...variant, tags: [], freePlay: false, topics },
+    })
+    expect(checkVariant('quick-food.json', variant)).toEqual({ ok: true, variant: { ...variant, tags: [], freePlay: false } })
+  })
+
+  it('needs at least two topics, each id listed once', () => {
+    expect(problems('quick-food.json', { ...variant, topics: [topics[0]] })).toEqual(['topics'])
+    expect(problems('quick-food.json', { ...variant, topics: [topics[0], { ...topics[1], id: 'anime' }] })).toEqual(['topics'])
+  })
+})
+
 describe('loadVariants', () => {
   it('loads every file, sorted by id, and throws one error listing every problem', () => {
     const files = { './variants/quick-food.json': variant, './variants/all-food.json': { ...variant, id: 'all-food' } }

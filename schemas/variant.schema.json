@@ -60,6 +60,43 @@
         "description": "Lowercase words joined by hyphens, e.g. \"snack\" or \"tv-show\"."
       }
     },
+    "topics": {
+      "description": "Optional (ADR 0023). A closed set of tag groups shown as a toggle on the setup screen, e.g. Anime / Comics & Cartoons / Both. The first is the default.",
+      "minItems": 2,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Unique within this file. Not shown to players."
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "The button text players see, e.g. \"Anime\"."
+          },
+          "tags": {
+            "default": [],
+            "description": "The tag filter while this topic is picked. Empty plays every item in the variant.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "description": "Lowercase words joined by hyphens, e.g. \"snack\" or \"tv-show\"."
+            }
+          }
+        },
+        "required": [
+          "id",
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
     "settings": {
       "default": {},
       "description": "The settings that differ from the game's defaults, e.g. { \"mode\": \"clock\", \"seconds\": 90 }.",
