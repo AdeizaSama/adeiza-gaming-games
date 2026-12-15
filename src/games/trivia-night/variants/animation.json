@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../../schemas/variant.schema.json",
+  "id": "animation",
+  "name": "Animation Trivia",
+  "tagline": "Anime and comics & cartoons: how much do you really know?",
+  "categories": ["party", "trivia"],
+  "packs": ["animation"],
+  "topics": [
+    { "id": "both", "label": "Both", "tags": [] },
+    { "id": "anime", "label": "Anime", "tags": ["anime"] },
+    { "id": "comics-cartoons", "label": "Comics & Cartoons", "tags": ["comics-cartoons"] }
+  ],
+  "open": ["rounds", "seconds", "mode", "questions"],
+  "freePlay": true,
+  "contributors": ["AdeizaSama"]
+}

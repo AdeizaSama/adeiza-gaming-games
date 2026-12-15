@@ -36,8 +36,11 @@ describe('Browse', () => {
     ])
     expect(pressed()).toBe('All')
     expect(names()).toEqual([
+      'Animation Charades',
       'Charades: Back to School',
+      'Animation Name Ten',
       'Name Ten: Back to School',
+      'Animation Trivia',
       'Back to School Trivia',
       'Conjugaison française',
       'Masculin ou féminin ?',
@@ -45,7 +48,7 @@ describe('Browse', () => {
       'French Match-Up',
       "L'intrus",
     ])
-    expect(cards()[0].getAttribute('href')).toBe('/charades/naija-back-to-school')
+    expect(cards()[0].getAttribute('href')).toBe('/charades/animation')
     expect(cards()[0].textContent).toContain('Charades · 2–20 players')
   })
 
@@ -65,13 +68,13 @@ describe('Browse', () => {
     expect(names()).toHaveLength(3)
 
     await user.click(screen.getByRole('button', { name: 'All' }))
-    expect(names()).toHaveLength(8)
+    expect(names()).toHaveLength(11)
   })
 
   it('shows every game for a category it doesn’t offer', () => {
     renderAt('/games?category=chess')
     expect(pressed()).toBe('All')
-    expect(names()).toHaveLength(8)
+    expect(names()).toHaveLength(11)
   })
 
   it('sends a setup opened by its address back to Browse for a variant, Custom game for a game, unless the card said where', () => {

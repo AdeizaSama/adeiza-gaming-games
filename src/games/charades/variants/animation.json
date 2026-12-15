@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../schemas/variant.schema.json",
+  "id": "animation",
+  "name": "Animation Charades",
+  "tagline": "Anime and comics & cartoons, described, acted and sung.",
+  "categories": ["party"],
+  "packs": ["animation"],
+  "topics": [
+    { "id": "both", "label": "Both", "tags": [] },
+    { "id": "anime", "label": "Anime", "tags": ["anime"] },
+    { "id": "comics-cartoons", "label": "Comics & Cartoons", "tags": ["comics-cartoons"] }
+  ],
+  "open": ["rounds", "seconds", "mode"],
+  "contributors": ["AdeizaSama"]
+}
