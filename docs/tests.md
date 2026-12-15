@@ -4,7 +4,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 
 **Keep it in sync.** A pull request that adds, removes or changes a test updates this file in the same commit. The "Test" column is the test's name in the code, so you can search for it.
 
-**Counts:** 547 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
+**Counts:** 552 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
 
 | Area | File | Runtime tests | Compile-time checks |
 |---|---|---|---|
@@ -19,7 +19,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [Duplicate items](#duplicate-items) | `src/sdk/content/duplicates.test.ts` | 10 | |
 | [Multiple-choice options](#multiple-choice-options) | `src/sdk/content/choices.test.ts` | 5 | |
 | [Loading packs](#loading-packs) | `src/sdk/content/loadPacks.test.ts` | 12 | |
-| [Variant files](#variant-files) | `src/sdk/content/variant.test.ts` | 4 | |
+| [Variant files](#variant-files) | `src/sdk/content/variant.test.ts` | 6 | |
 | [Categories](#categories) | `src/sdk/content/categories.test.ts` | 2 | |
 | [Finding games (scripts)](#finding-games-scripts) | `scripts/lib/games.test.ts` | 6 | |
 | [Charades content](#charades-content) | `src/games/charades/schema.test.ts` | 8 | |
@@ -89,7 +89,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [Playing Pairs](#playing-pairs) | `src/app/play/pairs.test.tsx` | 1 | |
 | [Playing Trivia Night](#playing-trivia-night) | `src/app/play/triviaNight.test.tsx` | 2 | |
 | [Setup screen](#setup-screen) | `src/app/setup/setup.test.tsx` | 14 | |
-| [Variant setup](#variant-setup) | `src/app/setup/variantSetup.test.tsx` | 5 | |
+| [Variant setup](#variant-setup) | `src/app/setup/variantSetup.test.tsx` | 8 | |
 | [Saved game](#saved-game) | `src/app/play/savedGame.test.ts` | 13 | |
 | [Play page](#play-page) | `src/app/play/PlayPage.test.tsx` | 3 | |
 | [Continuing a saved game](#continuing-a-saved-game) | `src/app/library/continue.test.tsx` | 7 | |
@@ -305,6 +305,8 @@ Each row is a mistake TypeScript must reject.
 | 445 | needs its id to be its file name, at least one pack, a name and contributors, and no unknown fields | `checkVariant` | File `food.json`; no packs; blank name, no contributors; a `presets` field | Problems at `id`; `packs`; `name` and `contributors`; one problem | The id is the address; a typo in a field name is caught. |
 | 507 | needs at least one category, each from the list and listed once | `checkVariant` | No categories; an empty list; `nigerian`; `party` twice | A problem at `categories`; `categories`; `categories.0`; `categories` | Browse filters by category, and one list keeps the names consistent (ADR 0021). |
 | 446 | loads every file, sorted by id, and throws one error listing every problem | `loadVariants` | Two good files; then a bad id and an empty pack list | `all-food`, `quick-food`; then one error naming both files | Every problem at once, like packs. |
+| 566 | accepts topics, filling in each one's tags default and the whole field's absence | `checkVariant` | A variant with two topics; the same variant without `topics` | The topics with each `tags` defaulted to `[]`; `topics` left out entirely | A variant with no topics (most of them) must not gain the field (ADR 0023). |
+| 567 | needs at least two topics, each id listed once | `checkVariant` | One topic only; two topics sharing an id | A problem at `topics` both times | A single topic is just `tags`, written oddly; a shared id would make the setup toggle pick the wrong one. |
 
 ## Categories
 
@@ -1263,6 +1265,9 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 | 478 | offers Competitive and Free Play; Free Play asks only for its length and starts one player, one round, no clock | Free Play tab | Trivia given the choice Free Play, a variant offering it; tap Free Play; Start | Competitive selected, with teams; then no teams or rounds, 10 questions checked; Start sends solo, You, 1 round, 10 questions, no timer, the variant's pack | Playing alone asks only what matters alone (ADR 0019). |
 | 479 | remembers the tab and Free Play's own choices, apart from Competitive's | Free Play tab | Free Play, 20 questions; open the screen again | Free Play still selected, 20 checked; Competitive's saved setup not 20 | Each tab keeps its own settings. |
 | 480 | shows no tabs on a variant that doesn't offer Free Play | Free Play tab | The same variant with `freePlay: false` | No tab list | Only variants that say so offer Free Play. |
+| 568 | shows no Topic row when the variant has none | Topics (ADR 0023) | Snack Attack (no `topics`) | No `radiogroup` named Topic | Most variants don't use topics; they must not gain a row. |
+| 569 | defaults to the first topic, and narrows the pool when another is picked | Topics | A variant with Everything (`tags: []`) and Subjects (`tags: ["subject"]`) topics; pick Subjects; Start | Everything checked first; the item count changes when Subjects is picked; Start sends `tags: ["subject"]` | The toggle actually filters the pool, the same way the hidden tag row would. |
+| 570 | remembers the topic picked, per variant | `loadTopic`, `saveTopic` | Pick Subjects; reopen the same variant's setup | Subjects still checked | A refresh or a later visit keeps what was picked, like every other setup choice. |
 
 ## Saved game
 
