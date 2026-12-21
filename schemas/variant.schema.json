@@ -61,7 +61,7 @@
       }
     },
     "topics": {
-      "description": "Optional (ADR 0023). A closed set of tag groups shown as a toggle on the setup screen, e.g. Anime / Comics & Cartoons / Both. The first is the default.",
+      "description": "Optional (ADR 0023, 0024). Groups of tags players pick from on the setup screen, any number at once, e.g. Anime and Comics & Cartoons. All start picked. Leave \"tags\" empty when you use topics.",
       "minItems": 2,
       "type": "array",
       "items": {
@@ -80,19 +80,20 @@
             "description": "The button text players see, e.g. \"Anime\"."
           },
           "tags": {
-            "default": [],
-            "description": "The tag filter while this topic is picked. Empty plays every item in the variant.",
+            "minItems": 1,
             "type": "array",
             "items": {
               "type": "string",
               "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
               "description": "Lowercase words joined by hyphens, e.g. \"snack\" or \"tv-show\"."
-            }
+            },
+            "description": "The items this topic plays: those with at least one of these tags."
           }
         },
         "required": [
           "id",
-          "label"
+          "label",
+          "tags"
         ],
         "additionalProperties": false
       }

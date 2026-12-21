@@ -93,29 +93,36 @@ export function saveTab(setupId: string, tab: SetupTab, storage: Storage = local
   }
 }
 
-const topicKey = (setupId: string) => `ku-zo-wasa:setup-topic:${setupId}`
+const topicsKey = (setupId: string) => `ku-zo-wasa:setup-topics:${setupId}`
 
 /**
- * The topic players last picked on a variant's setup (ADR 0023): the first of `topics` if none was saved, the save
- * is missing, or it no longer names one of the variant's topics (the variant's topics changed since).
+ * The topics players last picked on a variant's setup (ADR 0023, 0024), in the variant's order. Ids the variant no
+ * longer has are dropped; if none are left, or nothing was saved, every topic is picked.
  */
-export function loadTopic(setupId: string, topics: readonly { id: string }[], storage: Storage = localStorage): string {
-  const fallback = topics[0].id
+export function loadTopics(setupId: string, topics: readonly { id: string }[], storage: Storage = localStorage): string[] {
+  const every = topics.map((topic) => topic.id)
   try {
-    const saved = storage.getItem(topicKey(setupId))
-    return saved !== null && topics.some((topic) => topic.id === saved) ? saved : fallback
+    const saved: unknown = JSON.parse(storage.getItem(topicsKey(setupId)) ?? 'null')
+    if (!Array.isArray(saved)) return every
+    const picked = every.filter((id) => saved.includes(id))
+    return picked.length > 0 ? picked : every
   } catch {
-    return fallback
+    return every // not JSON, or storage switched off
   }
 }
 
-/** Remembers the topic players picked. Does nothing if storage is switched off. */
-export function saveTopic(setupId: string, topicId: string, storage: Storage = localStorage): void {
+/** Remembers the topics players picked. Does nothing if storage is switched off. */
+export function saveTopics(setupId: string, topicIds: readonly string[], storage: Storage = localStorage): void {
   try {
-    storage.setItem(topicKey(setupId), topicId)
+    storage.setItem(topicsKey(setupId), JSON.stringify(topicIds))
   } catch {
     // Storage full or switched off: remembering is a nicety.
   }
+}
+
+/** The tags of the picked topics, each once: the items to play are those with at least one (ADR 0024). */
+export function topicTags(topics: readonly { id: string; tags: readonly string[] }[], picked: readonly string[]): string[] {
+  return [...new Set(topics.filter((topic) => picked.includes(topic.id)).flatMap((topic) => topic.tags))]
 }
 
 /**
