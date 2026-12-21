@@ -4,7 +4,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 
 **Keep it in sync.** A pull request that adds, removes or changes a test updates this file in the same commit. The "Test" column is the test's name in the code, so you can search for it.
 
-**Counts:** 568 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
+**Counts:** 574 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
 
 | Area | File | Runtime tests | Compile-time checks |
 |---|---|---|---|
@@ -79,6 +79,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [Review](#review) | `src/sdk/interactions/review.test.tsx` | 3 | |
 | [PromptCard](#promptcard) | `src/sdk/interactions/promptcard.test.tsx` | 3 | |
 | [MultipleChoice](#multiplechoice) | `src/sdk/interactions/multiplechoice.test.tsx` | 6 | |
+| [TypedAnswer](#typedanswer) | `src/sdk/interactions/typedanswer.test.tsx` | 6 | |
 | [FlipCard](#flipcard) | `src/sdk/interactions/flipcard.test.tsx` | 1 | |
 | [PickCard](#pickcard) | `src/sdk/interactions/pickcard.test.tsx` | 2 | |
 | [A pause after time runs out](#a-pause-after-time-runs-out) | `src/sdk/interactions/settle.test.tsx` | 3 | |
@@ -1146,6 +1147,19 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 | 428 | shows a subtitle in smaller text right under the question, and nothing without one | `subtitle` | chaise with subtitle chair; then without | "chair" right after the heading, in the muted color; then no text there | A hint or a translation sits with the question it belongs to. |
 | 395 | shares the height about 65 : 35, with options at least 44px and the question giving way | Layout | The card, four options | The question `flex-[13_1_0%] min-h-0`; the options `flex-[7_0_0%]`, two columns, rows `minmax(2.75rem,1fr)`; no tile spanning a row | Pins the layout ADR 0015 chose: 2x2 for four (happy-dom doesn't lay pages out). |
 | 424 | lays out 2 as 2x1, and gives the last of an odd number the whole row | `spansRow`, layout | 2, 3 and 5 options; the card with A, B, C | Only the last of 3 and of 5 spans; C's tile has `col-span-2` | An odd number of tiles leaves no empty cell. |
+
+## TypedAnswer
+
+`src/sdk/interactions/typedanswer.test.tsx`, testing `src/sdk/interactions/TypedAnswer.tsx` and `src/sdk/content/gap.ts` (ADR 0025, 0026). Screen tests (happy-dom), except the gap helpers and `typedResultText`, plain functions. The machine's part is played by a bit of state, judging with `judgeTyped`. The prompt is "Je ___ au marché.", answer `vais`.
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 587 | counts, splits and fills a prompt's gap of three or more underscores | `countGaps`, `splitGap`, `fillGap` | Prompts with one gap, a two-underscore run and two gaps, and none | 1, 2, 0; the text either side; the gap filled; a gapless prompt unchanged | Two underscores aren't a gap; a schema refuses two gaps by counting them. |
+| 588 | shows the prompt with a blank, its hint, and a box with autocorrect off; Check waits for text | `TypedAnswer` | Open the card | The heading without the gap, a blank marked, on the themed card; the hint; autocorrect, autocomplete and spell check off; Check off | The phone mustn't fix a learner's mistake or add one. |
+| 589 | sends the text on Enter, then fills the gap, locks the box and says Right! | `TypedAnswer` | Type `Vais`, Enter | `Vais` sent; `correct` played; the heading reads "Je vais au marché."; Right!; the box read-only, still showing `Vais`; no Check | Enter is how a phone keyboard says done. |
+| 590 | says Almost with what to check, or Not quite, with the answer, and plays wrong | `TypedAnswer`, `typedResultText` | Type `vias`, Check; then the text for almost-accents and wrong | "Almost: check the spelling. It's vais."; `wrong` played; the accents and Not quite lines | Almost tells a slip from not knowing, and is worth nothing (ADR 0025). |
+| 591 | Show answer gives up: the answer, no box, and the skip sound | `TypedAnswer` | Tap Show answer | Pass reported; `skip` played; "It's vais."; no box | A player who doesn't know isn't stuck. |
+| 592 | shows a prompt with no gap as it is | `TypedAnswer` | "le chat", label Translate | The heading is the prompt; the label shows | Not every prompt is a sentence with a gap. |
 
 ## A pause after time runs out
 
