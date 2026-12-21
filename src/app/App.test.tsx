@@ -76,7 +76,7 @@ describe('App', () => {
     await user.click(nameTen)
     expect(screen.getByRole('heading', { level: 1, name: 'Name Ten' })).toBeDefined()
     expect(screen.getByRole('group', { name: 'Answers on the board' })).toBeDefined()
-    expect(screen.getByText('38 items to play')).toBeDefined()
+    expect(screen.getByText('125 items to play')).toBeDefined() // every pack, the animation one included
   })
 
   it('lists Trivia Night too, with its own icon and setup', async () => {
@@ -91,7 +91,7 @@ describe('App', () => {
     expect(screen.getByRole('radio', { name: /Against the clock/ })).toBeDefined()
     expect(screen.getByRole('group', { name: 'Questions per turn' })).toBeDefined()
     expect(within(screen.getByRole('group', { name: 'Turn length' })).getByText('30 seconds')).toBeDefined()
-    expect(screen.getByText('772 items to play')).toBeDefined() // every pack, the French ones included
+    expect(screen.getByText('1079 items to play')).toBeDefined() // every pack, the French and animation ones included
   })
 
   it.each(['/chess', '/charades/nope', '/charades/nope/extra'])('says "Page not found" at %s, with a way back', async (address) => {

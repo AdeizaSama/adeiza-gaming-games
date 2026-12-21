@@ -40,6 +40,21 @@ export const VariantFile = z.strictObject({
     .array(Tag)
     .default([])
     .meta({ description: 'Optional. Only play items with at least one of these tags. Leave out to play every item.' }),
+  topics: z
+    .array(
+      z.strictObject({
+        id: z.string().trim().min(1).max(40).meta({ description: 'Unique within this file. Not shown to players.' }),
+        label: z.string().trim().min(1).max(40).meta({ description: 'The button text players see, e.g. "Anime".' }),
+        tags: z.array(Tag).default([]).meta({ description: 'The tag filter while this topic is picked. Empty plays every item in the variant.' }),
+      }),
+    )
+    .min(2, 'List at least two topics, or leave "topics" out entirely')
+    .refine((topics) => new Set(topics.map((topic) => topic.id)).size === topics.length, 'List each topic id once')
+    .optional()
+    .meta({
+      description:
+        'Optional (ADR 0023). A closed set of tag groups shown as a toggle on the setup screen, e.g. Anime / Comics & Cartoons / Both. The first is the default.',
+    }),
   settings: z
     .record(z.string(), z.unknown())
     .default({})

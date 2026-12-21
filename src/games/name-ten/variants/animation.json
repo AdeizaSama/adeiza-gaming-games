@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../schemas/variant.schema.json",
+  "id": "animation",
+  "name": "Animation Name Ten",
+  "tagline": "Anime and comics & cartoons: name ten before the clock runs out.",
+  "categories": ["party"],
+  "packs": ["animation"],
+  "topics": [
+    { "id": "both", "label": "Both", "tags": [] },
+    { "id": "anime", "label": "Anime", "tags": ["anime"] },
+    { "id": "comics-cartoons", "label": "Comics & Cartoons", "tags": ["comics-cartoons"] }
+  ],
+  "open": ["rounds", "seconds"],
+  "contributors": ["AdeizaSama"]
+}

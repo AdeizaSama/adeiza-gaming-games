@@ -86,6 +86,8 @@ export default defineGame({
 
 **Free Play** ([ADR 0019](decisions/0019-free-play.md)): a variant with `"freePlay": true` has two tabs on its setup, Competitive and Free Play (one player, at their own pace). Only a game that gives `config.freePlay` (its Free Play settings view, and where Free Play starts) can have such variants; `defineGame` checks. The choice turn gives `choiceFreePlay`: 10, 20 or 50 questions with no clock, or against the clock.
 
+**Topics** ([ADR 0023](decisions/0023-variant-topics.md)): `tags` can never be an open setting (above) — a variant's content is fixed, invisible to players. A variant that wants a visible, player-picked slice of its own pack instead lists `topics`: a closed set of named tag groups, e.g. `[{ "id": "anime", "label": "Anime", "tags": ["anime"] }, …]`. The setup screen shows them as a single-select row, the first by default, remembered per variant like the rest of its setup. Resolved entirely in the content/setup layer: it adds no setting to any game's config schema.
+
 ```json
 {
   "$schema": "../../../../schemas/variant.schema.json",
