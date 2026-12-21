@@ -17,7 +17,7 @@ export function GapText({ prompt, fill }: { prompt: string; fill?: string }) {
     <>
       {parts[0]}
       {fill === undefined ? (
-        <span aria-label="blank" className="inline-block w-[4ch] border-b-3 border-current align-baseline" />
+        <span aria-label="blank" className="inline-block w-[4ch] border-current align-baseline [border-bottom-width:var(--line)]" />
       ) : (
         <span className="text-primary underline decoration-3 underline-offset-4">{fill}</span>
       )}

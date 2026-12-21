@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
-import { choosePoolItems } from '../../sdk/formats/team-turns/pool'
+import { poolItems } from '../../sdk/game/poolItems'
 import { NotFoundPage } from '../NotFoundPage'
 import { findGame } from '../registry'
 import { GameScreen } from './GameScreen'
@@ -24,7 +24,7 @@ export function PlayPage() {
 
   const { config } = saved.state.context
   // For Play again: the same settings, and the items they choose today.
-  const input = { config, items: choosePoolItems(game.content.packs, config, game.content.itemKey) }
+  const input = { config, items: poolItems(game.content, config) }
   return (
     <GameScreen
       key={location.key}

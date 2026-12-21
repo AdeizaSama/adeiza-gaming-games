@@ -4,7 +4,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 
 **Keep it in sync.** A pull request that adds, removes or changes a test updates this file in the same commit. The "Test" column is the test's name in the code, so you can search for it.
 
-**Counts:** 574 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
+**Counts:** 576 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
 
 | Area | File | Runtime tests | Compile-time checks |
 |---|---|---|---|
@@ -54,6 +54,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [teamTurns (Word Duel)](#teamturns-word-duel) | `src/sdk/formats/team-turns/teamTurns.test.ts` | 16 | 11 |
 | [defineGame](#definegame) | `src/sdk/game/defineGame.test.ts` | 14 | 6 |
 | [Settings and variants](#settings-and-variants) | `src/sdk/game/settings.test.ts` | 6 | |
+| [Playable items](#playable-items) | `src/sdk/game/poolItems.test.ts` | 2 | |
 | [Charades machine](#charades-machine) | `src/games/charades/machine.test.ts` | 22 | |
 | [Charades views](#charades-views) | `src/games/charades/views/views.test.tsx` | 8 | |
 | [App](#app) | `src/app/App.test.tsx` | 11 | |
@@ -626,6 +627,15 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 | 449 | withOpenChanges: takes players' changes to open settings only, never packs or tags | `withOpenChanges` | Changes to rounds, seconds, packs, tags, bonus; open rounds and packs; then nothing open | Only rounds changed; then nothing | A remembered change to a setting the variant closes later doesn't leak through. |
 | 477 | freePlaySettings: the variant's, then Free Play's start, then players' changes; always one round, solo, its content | `freePlaySettings` | `quick` with Free Play at 45 s, no timer; then changes to seconds, rounds, packs; then a change that fails | 1 round, 45 s, `food`, `fruit`, solo, no timer; 90 s but still 1 round and `food`; 45 s | Free Play is one round with the variant's content, whatever was saved. |
 | 450 | isOpen: every setting on a game's own setup, only the open ones on a variant's | `isOpen` | No list; `['rounds']` | true; true for rounds, false for mode | Settings views ask it which settings to show. |
+
+## Playable items
+
+`src/sdk/game/poolItems.test.ts`, testing `src/sdk/game/poolItems.ts` (ADR 0026): the items a game plays with its settings. One pack, Quiz: `one` (options, maths), `two` (maths, no options), `three` (options, science).
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 593 | chooses by pack and tag, as choosePoolItems does, when the game says nothing about playable items | `poolItems` | No `playable`; pack Quiz, tag maths | `one`, `two` | Games without the hook are unchanged. |
+| 594 | keeps only the items the game's playable accepts, given the settings | `poolItems` | `playable` keeps items with options when `choiceOnly`; with and without a tag, and with `choiceOnly` off | `one`, `three`; `one`; all three | The count on setup, Start and Play again agree on what can really be played: Fill In The Blank with only multiple choice can't ask an item without options. |
 
 ## Charades machine
 

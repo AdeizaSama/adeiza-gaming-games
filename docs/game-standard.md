@@ -57,6 +57,7 @@ export default defineGame({
       itemSchema,
       itemKey,
     ),
+    // playable: (item, settings) => …, // optional: only the items these settings can play (ADR 0026)
   },
   config: {
     schema: CharadesConfig,          // zod schema for setup options, defaults included (§7)

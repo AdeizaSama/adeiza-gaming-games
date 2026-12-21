@@ -3,8 +3,8 @@ import { useEffect, useId, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
 import type { Variant } from '../../sdk/content/variant'
 import type { TeamTurnsConfig } from '../../sdk/formats/team-turns/config'
-import { choosePoolItems } from '../../sdk/formats/team-turns/pool'
 import type { Game } from '../../sdk/game/defineGame'
+import { poolItems } from '../../sdk/game/poolItems'
 import type { MachineEvent } from '../../sdk/machine/types'
 import { Button } from '../../ui/button'
 import { Input } from '../../ui/input'
@@ -79,7 +79,7 @@ export function SetupScreen<
   GuardName extends string,
   ActionName extends string,
 >({ game, variant, onStart }: SetupScreenProps<Item, Config, Setup, Turn, Event, Phase, GuardName, ActionName>) {
-  const { packs, itemKey } = game.content
+  const { packs } = game.content
   const SettingsView = game.config.view
   // Every setting but the teams, as one draft (ADR 0008): what players chose last time on this device, or the
   // game's defaults, read from its schema so this screen can't disagree with it. A variant's starts from its own.
@@ -127,9 +127,10 @@ export function SetupScreen<
   const settings = playingAlone
     ? game.config.schema.safeParse({ ...solo, teams: [soloPlayer], ...(fromTopics && { tags: fromTopics }) })
     : game.config.schema.safeParse({ ...choices, teams, tags: activeTags })
+  // Only the items these settings can play (ADR 0026): the count says what Start will really play.
   const items = playingAlone
-    ? choosePoolItems(packs, { packs: solo.packs, tags: fromTopics ?? solo.tags }, itemKey)
-    : choosePoolItems(packs, { packs: chosenPacks, tags: activeTags }, itemKey)
+    ? poolItems(game.content, { ...solo, tags: fromTopics ?? solo.tags })
+    : poolItems(game.content, { ...choices, tags: activeTags })
 
   /** The schema's message for exactly this field, e.g. `('teams', 1)` for the second team's name. */
   const problem = (...path: (string | number)[]) =>

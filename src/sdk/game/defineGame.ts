@@ -7,7 +7,7 @@ import type { TeamTurnsConfig } from '../formats/team-turns/config'
 import type { TeamTurnsMachine, TeamTurnsPhase } from '../formats/team-turns/teamTurns'
 import { teamTurnsViews, type TeamTurnsView } from '../formats/team-turns/views'
 import { parseMarkdown } from '../interactions/markdown'
-import { checkVariantSettings, freePlaySettings, openableSettings, type FreePlay, type SettingsView } from './settings'
+import { checkVariantSettings, freePlaySettings, openableSettings, type FreePlay, type Settings, type SettingsView } from './settings'
 
 /** Addresses the library's own pages use (`/games`, `/custom`, ADR 0021), so no game can have them as its id. */
 export const reservedGameIds = ['games', 'custom'] as const
@@ -65,6 +65,11 @@ export interface GameDefinition<
     itemKey: ItemKey<Item>
     /** Every pack, from `loadPacks`. */
     packs: Pack<Item>[]
+    /**
+     * Optional (ADR 0026): whether an item can be played with these settings, e.g. only items with options when only
+     * multiple choice is picked. `poolItems` keeps only those. Leave out to play every item.
+     */
+    playable?: NoInfer<(item: Item, settings: Settings<Config>) => boolean>
   }
   config: {
     /** The settings players choose, with defaults: `TeamTurnsConfig`, or the game's extension of it. */
