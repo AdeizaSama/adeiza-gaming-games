@@ -1,0 +1,17 @@
+{
+  "$schema": "../../../../schemas/variant.schema.json",
+  "id": "tcf-practice",
+  "name": "TCF Practice",
+  "tagline": "French verbs, articles and words: pick, flip or write the answer.",
+  "categories": ["learning", "french"],
+  "packs": ["francais-starter"],
+  "topics": [
+    { "id": "verbs", "label": "Verbs", "tags": ["verbs"] },
+    { "id": "articles", "label": "Articles", "tags": ["articles"] },
+    { "id": "prepositions", "label": "Prepositions", "tags": ["prepositions"] },
+    { "id": "vocabulary", "label": "Vocabulary", "tags": ["vocabulary"] }
+  ],
+  "open": ["rounds", "seconds", "mode", "questions", "kinds"],
+  "freePlay": true,
+  "contributors": ["AdeizaSama"]
+}

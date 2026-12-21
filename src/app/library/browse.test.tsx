@@ -47,6 +47,7 @@ describe('Browse', () => {
       'French Flash Cards',
       'French Match-Up',
       "L'intrus",
+      'TCF Practice',
     ])
     expect(cards()[0].getAttribute('href')).toBe('/charades/animation')
     expect(cards()[0].textContent).toContain('Charades · 2–20 players')
@@ -68,13 +69,13 @@ describe('Browse', () => {
     expect(names()).toHaveLength(3)
 
     await user.click(screen.getByRole('button', { name: 'All' }))
-    expect(names()).toHaveLength(11)
+    expect(names()).toHaveLength(12)
   })
 
   it('shows every game for a category it doesn’t offer', () => {
     renderAt('/games?category=chess')
     expect(pressed()).toBe('All')
-    expect(names()).toHaveLength(11)
+    expect(names()).toHaveLength(12)
   })
 
   it('sends a setup opened by its address back to Browse for a variant, Custom game for a game, unless the card said where', () => {

@@ -13,7 +13,7 @@ Changes to this standard, the SDK (`src/sdk/`) or the content pack format need a
 | Level | What it decides | Example | Who makes one |
 |---|---|---|---|
 | **Format** | The outer loop: how turns, rounds and scoring flow ([§7](#7-formats)) | `team-turns`, `host-led` | Core maintainers, rarely |
-| **Game** | What happens inside a turn: interaction, events, scoring rules, content shape | Charades, Name Ten, Trivia Night, Pairs | Developers |
+| **Game** | What happens inside a turn: interaction, events, scoring rules, content shape | Charades, Name Ten, Trivia Night, Pairs, Fill In The Blank | Developers |
 | **Variant** | Settings + content only. Same rules. A JSON file; what Browse lists ([ADR 0018](decisions/0018-variants.md)) | "Charades: Back to School", "Masculin ou féminin ?" | Anyone, no code |
 
 A format is the outer loop, a game fills in the turn, and a variant fills in the settings and content. Name Ten is not a Charades variant: its turn is different, so it's a separate game in the same format. Masculin ou féminin ? is a Trivia Night variant: the same turn, with its own pack and defaults. In code and docs, say **Game** (`defineGame`).
@@ -218,7 +218,7 @@ A format is the outer loop shared by several games: setup, turn order, rounds, s
 
 | Format | Shape | Games |
 |---|---|---|
-| `team-turns` | Teams take timed turns over N rounds; each turn uses items from the pool; points per turn | Charades, Name Ten, Trivia Night, Pairs |
+| `team-turns` | Teams take timed turns over N rounds; each turn uses items from the pool; points per turn | Charades, Name Ten, Trivia Night, Pairs, Fill In The Blank |
 | `host-led` | One device held by a host; secret roles; cyclic phases with eliminations and win conditions | Mafia/Werewolf. Built after the team-turns games. |
 
 **team-turns: what the format provides**
@@ -277,7 +277,7 @@ export const machine = teamTurns<CharadesItem, CharadesTurn, CharadesEvent>()({
 
 ## 8. v1 games
 
-These five are the whole v1 scope, built in this order. Masculin ou féminin ? is a Trivia Night variant ([ADR 0018](decisions/0018-variants.md)):
+These six are the whole v1 scope, built in this order. Masculin ou féminin ? is a Trivia Night variant ([ADR 0018](decisions/0018-variants.md)):
 
 | # | Game | Format | Content item | Turn interaction | Notes |
 |---|---|---|---|---|---|
@@ -285,7 +285,8 @@ These five are the whole v1 scope, built in this order. Masculin ou féminin ? i
 | 2 | Name Ten | team-turns | `{ category, answers[], tags[] }` | PromptCard | A judge from another team holds the phone |
 | 3 | Trivia Night | team-turns | `{ question, subtitle?, options[], answer, tags[] }` | MultipleChoice | One question a turn, a set number, or against the clock. Steals (a missed question passing to the next team) need a format extension |
 | 4 | Pairs | team-turns | `{ front, back, tags[] }` | FlipCard, PickCard | Flip cards, match-up or odd-one-out, a setting a variant picks ([ADR 0020](decisions/0020-pairs.md)). Two-way packs (a word and its partner) or one-way (a word and its group) |
-| 5 | Mafia | host-led | roles + theme skins | SecretReveal, Vote | Needs the host-led format first |
+| 5 | Fill In The Blank | team-turns | `{ prompt, subtitle?, answer, accept[]?, options[]?, tags[] }` | MultipleChoice, FlipCard, TypedAnswer | Each question asked one of the ways chosen, mixed; only items with options as multiple choice ([ADR 0026](decisions/0026-fill-in-the-blank.md)). Typed answers can be almost ([ADR 0025](decisions/0025-typed-answers.md)) |
+| 6 | Mafia | host-led | roles + theme skins | SecretReveal, Vote | Needs the host-led format first |
 
 Out of scope for v1: multiplayer or multi-device play; accounts, backends or any collection of personal data; image or media content.
 

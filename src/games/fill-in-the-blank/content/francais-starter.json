@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../../schemas/fill-in-the-blank.pack.schema.json",
+  "id": "francais-starter",
+  "name": "Français : pour commencer",
+  "description": "A first set of everyday French (A1–A2): common verbs, articles, prepositions and words to translate. Filter by tag: verbs, articles, prepositions or vocabulary.",
+  "language": "fr",
+  "maturity": "everyone",
+  "contributors": [
+    "AdeizaSama"
+  ],
+  "items": [
+    {"prompt":"Je ___ étudiant.","subtitle":"être, présent","answer":"suis","options":["suis","es","est","sommes"],"tags":["verbs"]},
+    {"prompt":"Nous ___ deux enfants.","subtitle":"avoir, présent","answer":"avons","options":["avons","avez","ont","ai"],"tags":["verbs"]},
+    {"prompt":"Ils ___ au cinéma ce soir.","subtitle":"aller, présent","answer":"vont","options":["vont","vas","allez","va"],"tags":["verbs"]},
+    {"prompt":"Vous ___ du sport le week-end ?","subtitle":"faire, présent","answer":"faites","options":["faites","faisez","fais","font"],"tags":["verbs"]},
+    {"prompt":"Tu ___ quel âge ?","subtitle":"avoir, présent","answer":"as","options":["as","a","es","ai"],"tags":["verbs"]},
+    {"prompt":"Elle ___ française.","subtitle":"être, présent","answer":"est","options":["est","es","et","ai"],"tags":["verbs"]},
+    {"prompt":"Hier, je ___ allé au marché.","subtitle":"être ou avoir ? passé composé","answer":"suis","options":["suis","ai","étais","serai"],"tags":["verbs"]},
+    {"prompt":"Nous ___ mangé au restaurant.","subtitle":"avoir, passé composé","answer":"avons","tags":["verbs"]},
+    {"prompt":"J'aime ___ chocolat.","subtitle":"le, la, l' ou les ?","answer":"le","options":["le","la","les","l'"],"tags":["articles"]},
+    {"prompt":"Il boit ___ eau.","subtitle":"du, de la, de l' ou des ?","answer":"de l'","options":["de l'","du","de la","des"],"tags":["articles"]},
+    {"prompt":"Je n'ai pas ___ voiture.","subtitle":"une, de ou la ?","answer":"de","options":["de","une","la","d'"],"tags":["articles"]},
+    {"prompt":"Elle achète ___ pommes.","subtitle":"du, de la ou des ?","answer":"des","options":["des","du","de la","les"],"tags":["articles"]},
+    {"prompt":"Elle va ___ école à pied.","subtitle":"à + article","answer":"à l'","options":["à l'","au","à la","aux"],"tags":["prepositions"]},
+    {"prompt":"Nous allons ___ États-Unis.","subtitle":"à + article","answer":"aux","options":["aux","au","en","à"],"tags":["prepositions"]},
+    {"prompt":"Il habite ___ France.","subtitle":"en, au ou aux ?","answer":"en","options":["en","au","aux","à"],"tags":["prepositions"]},
+    {"prompt":"Le livre est ___ la table.","subtitle":"on","answer":"sur","options":["sur","sous","dans","devant"],"tags":["prepositions"]},
+    {"prompt":"J'habite ici ___ trois ans.","subtitle":"for (up to now)","answer":"depuis","options":["depuis","pendant","pour","il y a"],"tags":["prepositions"]},
+    {"prompt":"the school","subtitle":"In French, with its article","answer":"l'école","tags":["vocabulary"]},
+    {"prompt":"the grandmother","subtitle":"In French, with its article","answer":"la grand-mère","accept":["la grand mère"],"tags":["vocabulary"]},
+    {"prompt":"the bread","subtitle":"In French, with its article","answer":"le pain","tags":["vocabulary"]},
+    {"prompt":"the week","subtitle":"In French, with its article","answer":"la semaine","tags":["vocabulary"]},
+    {"prompt":"the train station","subtitle":"In French, with its article","answer":"la gare","tags":["vocabulary"]},
+    {"prompt":"tomorrow","subtitle":"In French","answer":"demain","options":["demain","hier","aujourd'hui","bientôt"],"tags":["vocabulary"]},
+    {"prompt":"to learn","subtitle":"In French","answer":"apprendre","options":["apprendre","comprendre","prendre","entendre"],"tags":["vocabulary"]},
+    {"prompt":"always","subtitle":"In French","answer":"toujours","options":["toujours","jamais","souvent","parfois"],"tags":["vocabulary"]}
+  ]
+}

@@ -4,7 +4,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 
 **Keep it in sync.** A pull request that adds, removes or changes a test updates this file in the same commit. The "Test" column is the test's name in the code, so you can search for it.
 
-**Counts:** 591 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
+**Counts:** 599 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
 
 | Area | File | Runtime tests | Compile-time checks |
 |---|---|---|---|
@@ -44,6 +44,8 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [Fill In The Blank content](#fill-in-the-blank-content) | `src/games/fill-in-the-blank/schema.test.ts` | 5 | |
 | [Fill In The Blank settings](#fill-in-the-blank-settings) | `src/games/fill-in-the-blank/config.test.ts` | 2 | |
 | [Fill In The Blank machine](#fill-in-the-blank-machine) | `src/games/fill-in-the-blank/machine.test.ts` | 8 | |
+| [Fill In The Blank views](#fill-in-the-blank-views) | `src/games/fill-in-the-blank/views/views.test.tsx` | 3 | |
+| [Fill In The Blank game](#fill-in-the-blank-game) | `src/games/fill-in-the-blank/game.test.ts` | 3 | |
 | [Charades settings](#charades-settings) | `src/games/charades/config.test.ts` | 5 | |
 | [JSON Schemas (scripts)](#json-schemas-scripts) | `scripts/lib/jsonSchema.test.ts` | 9 | |
 | [Loading game schemas (scripts)](#loading-game-schemas-scripts) | `scripts/lib/gameSchema.test.ts` | 4 | |
@@ -93,6 +95,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [Game screen](#game-screen) | `src/app/play/GameScreen.test.tsx` | 3 | |
 | [Playing Name Ten](#playing-name-ten) | `src/app/play/nameTen.test.tsx` | 1 | |
 | [Playing Pairs](#playing-pairs) | `src/app/play/pairs.test.tsx` | 1 | |
+| [Playing Fill In The Blank](#playing-fill-in-the-blank) | `src/app/play/fillInTheBlank.test.tsx` | 2 | |
 | [Playing Trivia Night](#playing-trivia-night) | `src/app/play/triviaNight.test.tsx` | 2 | |
 | [Setup screen](#setup-screen) | `src/app/setup/setup.test.tsx` | 14 | |
 | [Variant setup](#variant-setup) | `src/app/setup/variantSetup.test.tsx` | 10 | |
@@ -932,6 +935,26 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 | 608 | flip: shows the answer, then Knew it scores and Not yet doesn't | `flip`, `markKnew`, `markNotYet` | Flip; Knew it; Not yet; `continue` | `reveal`, shown, nothing recorded; next question, `[true]`; `[false]`; ignored | Flip cards are marked by the player, as in Pairs. |
 | 609 | ends the turn after the set number of questions, or keeps going against the clock until time is up | `anotherQuestion`, `anotherCard` | Two typed questions; two flip cards; against the clock, two cards, then time up | The summary after two; 2 points; still in `turn`, then the summary | Flip cards count when marked, the others when answered. |
 
+## Fill In The Blank views
+
+`src/games/fill-in-the-blank/views/views.test.tsx`, testing `src/games/fill-in-the-blank/views/TurnView.tsx` and `SettingsView.tsx` (ADR 0026). Screen tests (happy-dom), except `questionCount`. The item is "Je ___ au marché.", answer `vais`, options vais and va.
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 610 | counts questions, a flip card once marked and the others once answered | `questionCount` | A fresh question; one answered; a flip card marked; against the clock after two | Question 1 of 5; 1 of 5; 2 of 5; Question 3 | The count doesn't jump when an answer shows. |
+| 611 | shows the question the way it's asked: options, a card to flip, or a box to write in | `TurnView` | The first question with only choice, only flip, only typed; type `vais`, Enter | Options; the prompt and Show the answer; `submit` with `vais` sent | The view follows the kind the machine dealt. |
+| 612 | offers the ways to answer as checkboxes, keeping the last one ticked | `KindsChoice` | Tick Flip cards; untick Multiple choice; only Write it ticked | `choice, flip, typed`; `typed`; Write it can't be unticked | Kept in a fixed order, and never none. |
+
+## Fill In The Blank game
+
+`src/games/fill-in-the-blank/game.test.ts`, testing `src/games/fill-in-the-blank/index.ts`, its variant and its starter pack (ADR 0026).
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 613 | is a valid game with its starter pack, its settings, Free Play, playable items and one view for question and answer | `defineGame` | The game | Its id, the Français : pour commencer pack, `playable`, the machine, settings, settings view, Free Play, one view for both phases, rules with "Write it" | `defineGame` checks the rest; a broken game fails here. |
+| 614 | has TCF Practice, with Free Play, every way to answer, and a topic per tag of its pack | Variant | TCF Practice | Free Play; `kinds` open, all three by default; topics Verbs, Articles, Prepositions, Vocabulary | The practice variant players pick from Browse. |
+| 615 | gives every starter item exactly one of the topics' tags, so each topic plays its own and every item is reachable | Content | Every item in the starter pack | One topic tag each | An item with no topic tag would never be played; one with two would blur the topics. |
+
 ## Library cards
 
 `src/app/library/cards.test.tsx`, testing `src/app/registry/images.ts` and `src/app/library/GameCard.tsx` (ADR 0021): the pictures on the library's cards, and the card itself. Screen test (happy-dom) for the card.
@@ -949,9 +972,9 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 
 | # | Test | Feature | Input | Expected output | Why |
 |---|---|---|---|---|---|
-| 515 | lists every variant at /games, with a filter of the categories they use | Browse | Start at `/games` | The heading; All and the seven categories, in the list's order, All pressed; the eight variants, the first linking to `/charades/naija-back-to-school` with "Charades · 2–20 players" | Every way to play in one place; only filters that show something. |
-| 516 | filters by category, and a setup's back link returns to the same filter | Filter, back link | Tap Back to School; open Back to School Trivia; tap Games; tap All | Three variants; the setup's Games link to `/games?category=school`; Back to School still pressed with three; then all eight | The filter lives in the address, so coming back from a setup doesn't lose it. |
-| 517 | shows every game for a category it doesn't offer | Filter | Start at `/games?category=chess` | All pressed; eight variants | An old or mistyped link still shows the games. |
+| 515 | lists every variant at /games, with a filter of the categories they use | Browse | Start at `/games` | The heading; All and the seven categories, in the list's order, All pressed; the twelve variants, the first linking to `/charades/animation` with "Charades · 2–20 players" | Every way to play in one place; only filters that show something. |
+| 516 | filters by category, and a setup's back link returns to the same filter | Filter, back link | Tap Back to School; open Back to School Trivia; tap Games; tap All | Three variants; the setup's Games link to `/games?category=school`; Back to School still pressed with three; then all twelve | The filter lives in the address, so coming back from a setup doesn't lose it. |
+| 517 | shows every game for a category it doesn't offer | Filter | Start at `/games?category=chess` | All pressed; twelve variants | An old or mistyped link still shows the games. |
 | 518 | sends a setup opened by its address back to Browse for a variant, Custom game for a game, unless the card said where | `backLink` | No state for a variant; none for a game; other state; a link off the site; a card's link home | `/games` "Games"; `/custom` "Custom game"; the same; `/games`; `/` "Home" | Navigation state can be anything: only a link inside the app is followed. |
 
 ## Custom game
@@ -960,7 +983,7 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 
 | # | Test | Feature | Input | Expected output | Why |
 |---|---|---|---|---|---|
-| 519 | lists every game at /custom, each opening its own setup, which leads back here | Custom game | Start at `/custom`; tap Charades; tap Custom game; tap Home | Charades, Name Ten, Trivia Night, Pairs, linking to their setups, with players; Charades' setup; Custom game again; home | The full setup of every game, away from the home page; each page leads back the way it came. |
+| 519 | lists every game at /custom, each opening its own setup, which leads back here | Custom game | Start at `/custom`; tap Charades; tap Custom game; tap Home | Charades, Name Ten, Trivia Night, Pairs, Fill In The Blank, linking to their setups, with players; Charades' setup; Custom game again; home | The full setup of every game, away from the home page; each page leads back the way it came. |
 
 ## App
 
@@ -1298,6 +1321,15 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 | # | Test | Feature | Input | Expected output | Why |
 |---|---|---|---|---|---|
 | 506 | plays L'intrus alone: ten sets, picking the three that don't belong each time, then the score | Pairs, Free Play, end to end | Free Play; Start; in each set, tap the tiles not in the group, Check, go on | "Set 1 of 10" to "10 of 10", "3 of 3 right" every time; then "Your score" 30 | Odd-one-out from setup to the score, through the real app. |
+
+## Playing Fill In The Blank
+
+`src/app/play/fillInTheBlank.test.tsx`, the whole app at `/fill-in-the-blank/tcf-practice` with nothing saved (ADR 0026). The test knows each prompt's answer from the starter pack, through the registry.
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 616 | plays TCF Practice alone, writing every answer: ten questions, then the score | Fill In The Blank, Free Play, end to end | Free Play; untick Multiple choice and Flip cards; Start; type each answer in capitals, Enter, go on | "25 items to play"; "Question 1 of 10" to "10 of 10", Right! every time; then "Your score" 10 | Written answers from setup to the score, through the real app; capitals don't matter. |
+| 617 | counts only items with options when only multiple choice is picked | `playable`, setup count | Untick Flip cards and Write it | "19 items to play" | The count is what Start will really play (ADR 0026). |
 
 ## Playing Trivia Night
 

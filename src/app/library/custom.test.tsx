@@ -22,6 +22,7 @@ describe('Custom game', () => {
       ['Name Ten', '/name-ten'],
       ['Trivia Night', '/trivia-night'],
       ['Pairs', '/pairs'],
+      ['Fill In The Blank', '/fill-in-the-blank'],
     ])
     expect(cards[1].textContent).toContain('2–20 players')
 
