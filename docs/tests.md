@@ -4,7 +4,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 
 **Keep it in sync.** A pull request that adds, removes or changes a test updates this file in the same commit. The "Test" column is the test's name in the code, so you can search for it.
 
-**Counts:** 555 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
+**Counts:** 568 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
 
 | Area | File | Runtime tests | Compile-time checks |
 |---|---|---|---|
@@ -18,6 +18,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [Friendly messages](#friendly-messages) | `src/sdk/content/messages.test.ts` | 10 | |
 | [Duplicate items](#duplicate-items) | `src/sdk/content/duplicates.test.ts` | 10 | |
 | [Multiple-choice options](#multiple-choice-options) | `src/sdk/content/choices.test.ts` | 5 | |
+| [Typed answers](#typed-answers) | `src/sdk/content/typed.test.ts` | 13 | |
 | [Loading packs](#loading-packs) | `src/sdk/content/loadPacks.test.ts` | 12 | |
 | [Variant files](#variant-files) | `src/sdk/content/variant.test.ts` | 7 | |
 | [Categories](#categories) | `src/sdk/content/categories.test.ts` | 2 | |
@@ -275,6 +276,26 @@ Each row is a mistake TypeScript must reject.
 | 389 | passes an answer that is one of the options, and refuses one that isn't or is written differently | `checkAnswer` | Answer `Abuja`, `Kano`, `abuja` with options Lagos, Abuja | Passes; then a problem at `answer` twice | The machine compares a pick with the answer as written, so `abuja` would never be right. |
 | 390 | shuffle: a new order from the machine's random numbers, the same for the same seed, the original unchanged | `orderOptions` | Six options, seed 7, twice | The same options; the same order both times; the original list unchanged | A saved game shows a question's options in the same order after a refresh. |
 | 391 | alphabetical: A to Z ignoring capitals, numbers in number order | `orderOptions` | `Year 10, banana, Year 9, Apple, 12, 8` | `8, 12, Apple, banana, Year 9, Year 10` | A plain text sort puts 12 before 8 and Year 10 before Year 9. |
+
+## Typed answers
+
+`src/sdk/content/typed.test.ts`, testing `src/sdk/content/typed.ts` (ADR 0025). How a written answer is tidied and judged right, almost or wrong, and the rules for the other answers an item accepts.
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 574 | ignores capitals, spaces at the ends and in between, and a final full stop, ! ? or … | `tidyAnswer` | `  Je   Vais  au marché. `; `Bonjour !`; `Quoi?!…` | `je vais au marché`; `bonjour`; `quoi` | None of these is a mistake a learner made. |
+| 575 | makes curly apostrophes, French quotes and non-breaking spaces plain | `tidyAnswer` | `L’école`; `« oui »`; `quoi` + no-break space + `?`; a narrow no-break space | `l'école`; `" oui "`; `quoi`; `a b` | iPhones type `’` and French keyboards add no-break spaces: a right answer must not fail on them. |
+| 576 | treats an accent typed as a separate mark the same as the accented letter | `tidyAnswer` | `e` + combining acute + `cole`; `école` | The same text | Some keyboards send é as two characters. |
+| 577 | is true for one letter changed, added or dropped, or two side by side swapped | `oneSlipApart` | `aprendre`, `apprrendre`, `appremdre`, `aprpendre` against `apprendre` | True each time | The four slips a typist makes. |
+| 578 | is false for the same text, two slips, or two letters swapped apart | `oneSlipApart` | `apprendre`; `aprendr`; `epprendra`; `ab` against `abcd` | False each time | Only one slip is "almost". |
+| 579 | is right for the answer or one of the others, however it's tidied | `judgeTyped` | `VAIS`; `  chat. ` with `le chat`, `chat`; `l’école` | Right each time | Right answers are never marked down for typing details. |
+| 580 | is almost, for the accents, when only accents differ, at any length | `judgeTyped` | `ecole`/`école`; `a`/`à`; `soeur`/`sœur`; `éléve`/`élève` | Almost, accents | An accent is spelling in French, but a learner who knew the word is told what's off (ADR 0025). |
+| 581 | is almost, for the spelling, one slip away from an answer of four letters or more, accents aside | `judgeTyped` | `aprendre`/`apprendre`; `ecolle`/`école`; `vias`/`vais` | Almost, spelling | A slip is told apart from not knowing the word. |
+| 582 | is wrong for short words one letter off, two slips, another word, or nothing | `judgeTyped` | `le`/`la`; `vas`/`va`; `aprendr`/`apprendre`; `allons`/`vais`; spaces | Wrong each time | In short words one letter is a different word (le, la); an empty answer is never almost. |
+| 583 | prefers right over almost, and accents over spelling, across every answer | `judgeTyped` | `chats` with `chat`, `chats`; `cote` with `côté`, `cotes`, `côte` | Right; almost, accents | The kindest true verdict wins. |
+| 584 | reads the answers of an item: its answer, then the others | `typedAnswers` | `le chat` with `chat`; `vais` with no others | `le chat, chat`; `vais` | The list `judgeTyped` is given. |
+| 585 | accepts other answers, or none | `acceptField`, `checkAccept` | `le chat` with `chat`, `un chat`; with no `accept` | No problems | Most items need none. |
+| 586 | refuses an answer repeated, the answer itself, an empty one, or more than 10 | `acceptField`, `checkAccept` | `chat`, `Chat.`; `Le Chat` for `le chat`; a blank; 11 answers | Problems at `accept.1`, `accept.0`, `accept.0`, `accept` | Repeats compare tidied, as `judgeTyped` does, so they'd add nothing. |
 
 ## Loading packs
 
