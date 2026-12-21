@@ -947,13 +947,13 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 
 ## Fill In The Blank game
 
-`src/games/fill-in-the-blank/game.test.ts`, testing `src/games/fill-in-the-blank/index.ts`, its variant and its starter pack (ADR 0026).
+`src/games/fill-in-the-blank/game.test.ts`, testing `src/games/fill-in-the-blank/index.ts`, its variant and its TCF pack (ADR 0026).
 
 | # | Test | Feature | Input | Expected output | Why |
 |---|---|---|---|---|---|
-| 613 | is a valid game with its starter pack, its settings, Free Play, playable items and one view for question and answer | `defineGame` | The game | Its id, the Français : pour commencer pack, `playable`, the machine, settings, settings view, Free Play, one view for both phases, rules with "Write it" | `defineGame` checks the rest; a broken game fails here. |
-| 614 | has TCF Practice, with Free Play, every way to answer, and a topic per tag of its pack | Variant | TCF Practice | Free Play; `kinds` open, all three by default; topics Verbs, Articles, Prepositions, Vocabulary | The practice variant players pick from Browse. |
-| 615 | gives every starter item exactly one of the topics' tags, so each topic plays its own and every item is reachable | Content | Every item in the starter pack | One topic tag each | An item with no topic tag would never be played; one with two would blur the topics. |
+| 613 | is a valid game with its TCF pack, its settings, Free Play, playable items and one view for question and answer | `defineGame` | The game | Its id, the TCF pack, `playable`, the machine, settings, settings view, Free Play, one view for both phases, rules with "Write it" | `defineGame` checks the rest; a broken game fails here. |
+| 614 | has TCF Practice, with Free Play, every way to answer, and a topic per tag of its pack | Variant | TCF Practice | Free Play; `kinds` open, all three by default; topics Environnement, Passé composé, Subjonctif, Participe présent et gérondif, Mots de liaison, Métiers | The practice variant players pick from Browse. |
+| 615 | gives every item exactly one of the topics' tags, so each topic plays its own and every item is reachable | Content | Every item in the TCF pack | One topic tag each | An item with no topic tag would never be played; one with two would blur the topics. |
 
 ## Library cards
 
@@ -1324,12 +1324,12 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 
 ## Playing Fill In The Blank
 
-`src/app/play/fillInTheBlank.test.tsx`, the whole app at `/fill-in-the-blank/tcf-practice` with nothing saved (ADR 0026). The test knows each prompt's answer from the starter pack, through the registry.
+`src/app/play/fillInTheBlank.test.tsx`, the whole app at `/fill-in-the-blank/tcf-practice` with nothing saved (ADR 0026). The test knows each prompt's answer from the TCF pack, through the registry.
 
 | # | Test | Feature | Input | Expected output | Why |
 |---|---|---|---|---|---|
-| 616 | plays TCF Practice alone, writing every answer: ten questions, then the score | Fill In The Blank, Free Play, end to end | Free Play; untick Multiple choice and Flip cards; Start; type each answer in capitals, Enter, go on | "25 items to play"; "Question 1 of 10" to "10 of 10", Right! every time; then "Your score" 10 | Written answers from setup to the score, through the real app; capitals don't matter. |
-| 617 | counts only items with options when only multiple choice is picked | `playable`, setup count | Untick Flip cards and Write it | "19 items to play" | The count is what Start will really play (ADR 0026). |
+| 616 | plays TCF Practice alone, writing every answer: ten questions, then the score | Fill In The Blank, Free Play, end to end | Free Play; untick Multiple choice and Flip cards; Start; type each answer in capitals, Enter, go on | "152 items to play"; "Question 1 of 10" to "10 of 10", Right! every time; then "Your score" 10 | Written answers from setup to the score, through the real app; capitals don't matter. |
+| 617 | counts only items with options when only multiple choice is picked | `playable`, setup count | Untick Flip cards and Write it | "135 items to play" | The count is what Start will really play (ADR 0026). |
 
 ## Playing Trivia Night
 

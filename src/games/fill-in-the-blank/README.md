@@ -11,7 +11,7 @@ The full rules players see are in [rules.md](rules.md), on the game's How to pla
 - **Written answers** ignore capitals, extra spaces, curly apostrophes and a final full stop. Accents count. An answer whose only mistake is its accents, or one slip (a letter added, dropped, changed, or two swapped) in a word of four letters or more, is **almost**: it scores nothing, and says what to check ([ADR 0025](../../../docs/decisions/0025-typed-answers.md)).
 - **Points:** the `points` setting (default 1) for each right pick, Knew it, or right written answer.
 - A turn is five questions (a setting, 1 to 10 in teams), or as many as fit against the clock. Free Play is 10, 20 or 50 questions, or against the clock.
-- **Variants:** TCF Practice (Français : pour commencer), with Free Play and topics.
+- **Variants:** TCF Practice (the TCF pack), with Free Play and six topics.
 - Settings players can open in a variant: `rounds`, `seconds`, `mode`, `questions`, `points`, `order`, `kinds`.
 
 ## Content guidelines
@@ -34,7 +34,8 @@ Packs are in [content/](content/), one JSON file each. [CONTRIBUTING.md](../../.
 - **`answer`:** what fills the gap, exactly as it should be written, accents included. When it's shown, it's put in the gap.
 - **`accept`** (optional): other answers that are just as right when written, e.g. `["la grand mère"]` for "la grand-mère". Don't list capitals, spacing or final punctuation: those are ignored already. Don't list an answer that's only nearly right: the game calls those almost by itself.
 - **`options`** (optional): 2 to 5 to pick from, the answer among them, written the same way. Make the wrong ones mistakes learners really make ("faisez" for "faites"). None of them may be in `accept`. Leave options out when there are no good wrong answers: the item is then only flipped or written.
-- **`tags`:** give each item one topic tag (`verbs`, `articles`, `prepositions`, `vocabulary`…), and make the variant's topics from them, so players can pick what to practise. A test checks the starter pack.
+- **Make it hard enough to learn from.** A wrong option should be a mistake a learner really makes (`a né` for `est née`, `aie` for `ait`, `une infirmière` after `Elle est`), not a word nobody would pick. Leave out what's too easy to need practice.
+- **`tags`:** give each item one topic tag (in the TCF pack: `environnement`, `passe-compose`, `subjonctif`, `participe-present`, `connecteurs`, `metiers`), and make the variant's topics from them, so players can pick what to practise. A test checks the TCF pack.
 
 ## Files
 

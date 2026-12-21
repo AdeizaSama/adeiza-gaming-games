@@ -106,8 +106,8 @@ The blank's underline uses the theme's line width, `[border-bottom-width:var(--l
 - `views/TurnView.tsx`: the count and clock, then `MultipleChoice`, `FlipCard` (its back is the sentence with the gap filled) or `TypedAnswer`, and Next question / End turn after a pick or a written answer.
 - `views/SettingsView.tsx`: "Ways to answer" as checkboxes (the last one ticked can't be unticked), then the choice turn's settings; Free Play shows its length and the ways to answer.
 - `rules.md`, `README.md`, the `pencil-line` icon, and the game in the registry.
-- `content/francais-starter.json`: 25 items (verbs, articles, prepositions, vocabulary), 19 with options. A starter, to play and test with, not the TCF pack.
-- `variants/tcf-practice.json`: TCF Practice, with four topics, Free Play, and `kinds` open.
+- `content/francais-starter.json`: 25 items (verbs, articles, prepositions, vocabulary), 19 with options. A starter, to play and test with; step 9 replaces it.
+- `variants/tcf-practice.json`: TCF Practice, with topics, Free Play, and `kinds` open.
 
 **Fallout:** Browse lists twelve variants and Custom game five games; their tests say so. The test catalog's Browse rows still said eight variants from before chapter 18, and are corrected.
 
@@ -120,3 +120,30 @@ The blank's underline uses the theme's line width, `[border-bottom-width:var(--l
 ## Step 8: Checks and docs
 
 `pnpm typecheck`, `pnpm lint`, `pnpm test` (599 tests), `pnpm validate-content`, `pnpm generate-schemas` (adds `schemas/fill-in-the-blank.pack.schema.json`), `pnpm build`. The Game Standard lists `TypedAnswer` (§6), `playable` (§3), Fill In The Blank (§8) and pick-several topics (§3); README and CONTRIBUTING name the game.
+
+---
+
+## Step 9: The home page and the real TCF pack
+
+**What:**
+
+- `src/app/library/featured.ts`: Animation Charades is featured on the home page instead of Charades: Back to School.
+- `content/tcf.json` replaces the starter: 152 items, 135 with options, in six topics. TCF Practice's topics follow.
+
+| Topic (tag) | Items | What it practises |
+|---|---|---|
+| Environnement (`environnement`) | 36 | The environment's vocabulary and expressions, asked in English, answered in French with the article. Other right answers where French has two ("les combustibles fossiles"), and `CO2` for `CO₂`, which no phone keyboard types |
+| Passé composé (`passe-compose`) | 25 | Irregular participles, être or avoir, agreement (with a direct object before the verb, with pronominal verbs, descendre with and without an object) |
+| Subjonctif (`subjonctif`) | 23 | Irregular subjunctives, and the traps that take the indicative (je pense que, espérer que). Every hint asks "indicatif ou subjonctif ?" so it never gives the mood away |
+| Participe présent et gérondif (`participe-present`) | 15 | étant, ayant, sachant; en + participe; the verbal adjective (fatigant, convaincants) |
+| Mots de liaison (`connecteurs`) | 26 | depuis / pendant / il y a, parce que / à cause de / grâce à, bien que / malgré, pour que / pour, dès que, jusqu'à ce que… The hint is the English sense; the options share it but not the grammar |
+| Métiers (`metiers`) | 27 | No article after être ("Elle est infirmière"), and the feminine forms |
+
+**Why no present tense:** it's too easy to practise. The wrong options are the mistakes learners make (`a né`, `aie` for `ait`, `savant` for `sachant`, `ingénieuse` for `ingénieure`), so multiple choice isn't a giveaway.
+
+The pack is written with a small script (not committed) and checked by `pnpm validate-content`: every answer among its options, no accepted answer that's also a wrong option.
+
+### How to verify
+
+`pnpm test` (the play test types an answer for ten random questions and expects Right! each time), then open TCF Practice and play a topic at a time.
+

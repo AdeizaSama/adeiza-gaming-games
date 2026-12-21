@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../App'
 import { games } from '../registry'
 
-// The starter pack's items, to know each prompt's answer. On screen, a gap is drawn, not written.
+// The TCF pack's items, to know each prompt's answer. On screen, a gap is drawn, not written.
 const items = games.find((game) => game.meta.id === 'fill-in-the-blank')!.content.packs[0].items as { prompt: string; answer: string }[]
 const answerTo = (heading: string) => items.find((item) => item.prompt.replace(/_{3,}/, '') === heading)!.answer
 
@@ -29,7 +29,7 @@ describe('playing Fill In The Blank', () => {
     await user.click(screen.getByRole('tab', { name: 'Free Play' }))
     await user.click(screen.getByRole('checkbox', { name: /Multiple choice/ }))
     await user.click(screen.getByRole('checkbox', { name: /Flip cards/ }))
-    expect(screen.getByText('25 items to play')).toBeDefined()
+    expect(screen.getByText('152 items to play')).toBeDefined()
     await user.click(screen.getByRole('button', { name: 'Start' }))
 
     for (let question = 1; question <= 10; question++) {
@@ -53,6 +53,6 @@ describe('playing Fill In The Blank', () => {
     )
     await user.click(screen.getByRole('checkbox', { name: /Flip cards/ }))
     await user.click(screen.getByRole('checkbox', { name: /Write it/ }))
-    expect(screen.getByText('19 items to play')).toBeDefined()
+    expect(screen.getByText('135 items to play')).toBeDefined()
   })
 })
