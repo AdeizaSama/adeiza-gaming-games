@@ -63,10 +63,10 @@ A variant is a way to play a game that Browse lists: its packs, its settings, an
 - `packs` lists pack ids from the game's `content/` folder. `tags`, optional, plays only items with those tags.
 - `settings` lists only what differs from the game's defaults. Each game's README says what its settings are called.
 - `open` lists the settings players may change on the variant's setup screen. Teams are always theirs; packs and tags never are.
-- `topics`, optional: a closed, player-visible choice between a few fixed tag filters, e.g. `[{ "id": "anime", "label": "Anime", "tags": ["anime"] }, { "id": "comics-cartoons", "label": "Comics & Cartoons", "tags": ["comics-cartoons"] }]` (at least two). Shown as a toggle on the setup screen, the first picked by default; this is how a variant offers a visible choice without making `tags` itself open. See [ADR 0023](docs/decisions/0023-variant-topics.md).
-- `freePlay`, optional: `true` to offer Free Play too, one player at their own pace. Only games that can be played alone allow it (Trivia Night and Pairs do; Charades and Name Ten don't), and the tests say so if not.
+- `topics`, optional: groups of tags players pick from on the setup screen, any number at once, e.g. `[{ "id": "anime", "label": "Anime", "tags": ["anime"] }, { "id": "comics-cartoons", "label": "Comics & Cartoons", "tags": ["comics-cartoons"] }]` (at least two, each with at least one tag). Every topic starts picked, so there's no need for a "Both" or "Everything" topic. A variant with topics leaves `tags` out. This is how a variant offers a visible choice without making `tags` itself open. See [ADR 0023](docs/decisions/0023-variant-topics.md) and [ADR 0024](docs/decisions/0024-pick-several-topics.md).
+- `freePlay`, optional: `true` to offer Free Play too, one player at their own pace. Only games that can be played alone allow it (Trivia Night, Pairs and Fill In The Blank do; Charades and Name Ten don't), and the tests say so if not.
 
-A new vocabulary list is a Pairs pack and a variant: see [Pairs' content guidelines](src/games/pairs/README.md#content-guidelines) for the two kinds of pack.
+A new vocabulary list is a Pairs pack and a variant: see [Pairs' content guidelines](src/games/pairs/README.md#content-guidelines) for the two kinds of pack. Grammar and vocabulary to answer three ways (pick, flip or write) is a Fill In The Blank pack: see [its content guidelines](src/games/fill-in-the-blank/README.md#content-guidelines).
 
 `pnpm validate-content` checks the file's shape, and `pnpm test` checks it against its game (packs that exist, settings the game has). See [ADR 0018](docs/decisions/0018-variants.md).
 

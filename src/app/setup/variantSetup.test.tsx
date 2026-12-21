@@ -68,52 +68,82 @@ describe('a variant’s setup screen', () => {
   })
 })
 
-describe('a variant’s topics (ADR 0023)', () => {
+describe('a variant’s topics (ADR 0023, 0024)', () => {
   beforeEach(() => localStorage.clear())
 
   const topics = [
-    { id: 'everything', label: 'Everything', tags: [] },
     { id: 'subjects', label: 'Subjects', tags: ['subject'] },
+    { id: 'snacks', label: 'Snacks', tags: ['snack'] },
   ]
   const withTopics: Variant = { ...variant, id: 'topic-test', tags: [], topics }
 
-  function renderWithTopics(onStart = vi.fn()) {
+  function renderWithTopics(onStart = vi.fn(), shown: Variant = withTopics, game = charades) {
     const view = render(
       <MemoryRouter>
-        <SetupScreen game={charades} variant={withTopics} onStart={onStart} />
+        <SetupScreen game={game} variant={shown} onStart={onStart} />
       </MemoryRouter>,
     )
     return { onStart, ...view }
   }
 
-  it('shows no Topic row when the variant has none', () => {
+  const topic = (name: string) => within(screen.getByRole('group', { name: 'Topics' })).getByRole('button', { name })
+  const count = () => screen.getByText(/items? to play/).textContent
+
+  it('shows no Topics row when the variant has none', () => {
     renderSetup()
-    expect(screen.queryByRole('radiogroup', { name: 'Topic' })).toBeNull()
+    expect(screen.queryByRole('group', { name: 'Topics' })).toBeNull()
   })
 
-  it('defaults to the first topic, and narrows the pool when another is picked', async () => {
+  it('starts with every topic picked, and plays the picked topics’ tags', async () => {
     const user = userEvent.setup()
     const { onStart } = renderWithTopics()
-    const group = screen.getByRole('radiogroup', { name: 'Topic' })
-    expect(within(group).getByRole('radio', { name: 'Everything' }).getAttribute('aria-checked')).toBe('true')
-    const everythingCount = screen.getByText(/items to play/).textContent
+    expect(topic('Subjects').getAttribute('aria-pressed')).toBe('true')
+    expect(topic('Snacks').getAttribute('aria-pressed')).toBe('true')
+    const both = count()
 
-    await user.click(within(group).getByRole('radio', { name: 'Subjects' }))
-    expect(within(group).getByRole('radio', { name: 'Subjects' }).getAttribute('aria-checked')).toBe('true')
-    expect(screen.getByText(/items to play/).textContent).not.toBe(everythingCount)
+    await user.click(topic('Snacks'))
+    expect(topic('Snacks').getAttribute('aria-pressed')).toBe('false')
+    expect(count()).not.toBe(both)
 
     await user.click(screen.getByRole('button', { name: 'Start' }))
     expect(onStart).toHaveBeenCalledWith(expect.objectContaining({ tags: ['subject'] }))
   })
 
-  it('remembers the topic picked, per variant', async () => {
+  it('keeps the last topic picked', async () => {
+    const user = userEvent.setup()
+    renderWithTopics()
+    await user.click(topic('Snacks'))
+    await user.click(topic('Subjects'))
+    expect(topic('Subjects').getAttribute('aria-pressed')).toBe('true')
+  })
+
+  it('remembers the topics picked, per variant', async () => {
     const user = userEvent.setup()
     const { unmount } = renderWithTopics()
-    await user.click(screen.getByRole('radio', { name: 'Subjects' }))
+    await user.click(topic('Subjects'))
     unmount()
 
     renderWithTopics()
-    expect(screen.getByRole('radio', { name: 'Subjects' }).getAttribute('aria-checked')).toBe('true')
+    expect(topic('Subjects').getAttribute('aria-pressed')).toBe('false')
+    expect(topic('Snacks').getAttribute('aria-pressed')).toBe('true')
+  })
+
+  it('filters Free Play by the picked topics too', async () => {
+    const user = userEvent.setup()
+    const trivia = games[2]
+    const game = { ...trivia, config: { ...trivia.config, freePlay: choiceFreePlay } }
+    const quizTopics = [
+      { id: 'maths', label: 'Maths', tags: ['maths'] },
+      { id: 'science', label: 'Science', tags: ['science'] },
+    ]
+    const solo: Variant = { ...withTopics, id: 'quiz', topics: quizTopics, settings: {}, open: [], freePlay: true }
+    const { onStart } = renderWithTopics(vi.fn(), solo, game)
+    await user.click(screen.getByRole('tab', { name: 'Free Play' }))
+    const both = count()
+    await user.click(topic('Science'))
+    expect(count()).not.toBe(both)
+    await user.click(screen.getByRole('button', { name: 'Start' }))
+    expect(onStart).toHaveBeenCalledWith(expect.objectContaining({ solo: true, tags: ['maths'] }))
   })
 })
 

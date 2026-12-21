@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
-import { choosePoolItems } from '../../sdk/formats/team-turns/pool'
+import { poolItems } from '../../sdk/game/poolItems'
 import { newGame } from '../../sdk/game/useGameSession'
 import { Button } from '../../ui/button'
 import { Dialog } from '../../ui/dialog'
@@ -34,7 +34,7 @@ export function SetupPage() {
         variant={variant}
         onStart={(config) => {
           const start = () => {
-            const items = choosePoolItems(game.content.packs, config, game.content.itemKey)
+            const items = poolItems(game.content, config)
             // Free Play's one player ("You") isn't a team name to offer next time.
             if (!config.solo) saveTeams(config.teams)
             saveGame(game, newGame(game.machine, { config, items }), { variantId: variant?.id })

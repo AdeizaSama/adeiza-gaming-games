@@ -1,4 +1,4 @@
-import { Drama, Gamepad2, Layers, Lightbulb, ListChecks, type LucideIcon } from 'lucide-react'
+import { Drama, Gamepad2, Layers, Lightbulb, ListChecks, PencilLine, type LucideIcon } from 'lucide-react'
 
 /**
  * The icons games can use, by the name in `meta.icon` (lucide's names: https://lucide.dev/icons).
@@ -10,6 +10,7 @@ export const gameIcons: Record<string, LucideIcon> = {
   layers: Layers,
   lightbulb: Lightbulb,
   'list-checks': ListChecks,
+  'pencil-line': PencilLine,
 }
 
 /** The icon for a game, or a plain game controller if its name isn't listed. */

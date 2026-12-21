@@ -4,7 +4,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 
 **Keep it in sync.** A pull request that adds, removes or changes a test updates this file in the same commit. The "Test" column is the test's name in the code, so you can search for it.
 
-**Counts:** 552 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
+**Counts:** 599 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
 
 | Area | File | Runtime tests | Compile-time checks |
 |---|---|---|---|
@@ -18,8 +18,9 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [Friendly messages](#friendly-messages) | `src/sdk/content/messages.test.ts` | 10 | |
 | [Duplicate items](#duplicate-items) | `src/sdk/content/duplicates.test.ts` | 10 | |
 | [Multiple-choice options](#multiple-choice-options) | `src/sdk/content/choices.test.ts` | 5 | |
+| [Typed answers](#typed-answers) | `src/sdk/content/typed.test.ts` | 13 | |
 | [Loading packs](#loading-packs) | `src/sdk/content/loadPacks.test.ts` | 12 | |
-| [Variant files](#variant-files) | `src/sdk/content/variant.test.ts` | 6 | |
+| [Variant files](#variant-files) | `src/sdk/content/variant.test.ts` | 7 | |
 | [Categories](#categories) | `src/sdk/content/categories.test.ts` | 2 | |
 | [Finding games (scripts)](#finding-games-scripts) | `scripts/lib/games.test.ts` | 6 | |
 | [Charades content](#charades-content) | `src/games/charades/schema.test.ts` | 8 | |
@@ -40,6 +41,11 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [Pairs machine](#pairs-machine) | `src/games/pairs/machine.test.ts` | 10 | |
 | [Pairs views](#pairs-views) | `src/games/pairs/views/views.test.tsx` | 5 | |
 | [Pairs game](#pairs-game) | `src/games/pairs/game.test.ts` | 2 | |
+| [Fill In The Blank content](#fill-in-the-blank-content) | `src/games/fill-in-the-blank/schema.test.ts` | 5 | |
+| [Fill In The Blank settings](#fill-in-the-blank-settings) | `src/games/fill-in-the-blank/config.test.ts` | 2 | |
+| [Fill In The Blank machine](#fill-in-the-blank-machine) | `src/games/fill-in-the-blank/machine.test.ts` | 8 | |
+| [Fill In The Blank views](#fill-in-the-blank-views) | `src/games/fill-in-the-blank/views/views.test.tsx` | 3 | |
+| [Fill In The Blank game](#fill-in-the-blank-game) | `src/games/fill-in-the-blank/game.test.ts` | 3 | |
 | [Charades settings](#charades-settings) | `src/games/charades/config.test.ts` | 5 | |
 | [JSON Schemas (scripts)](#json-schemas-scripts) | `scripts/lib/jsonSchema.test.ts` | 9 | |
 | [Loading game schemas (scripts)](#loading-game-schemas-scripts) | `scripts/lib/gameSchema.test.ts` | 4 | |
@@ -53,6 +59,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [teamTurns (Word Duel)](#teamturns-word-duel) | `src/sdk/formats/team-turns/teamTurns.test.ts` | 16 | 11 |
 | [defineGame](#definegame) | `src/sdk/game/defineGame.test.ts` | 14 | 6 |
 | [Settings and variants](#settings-and-variants) | `src/sdk/game/settings.test.ts` | 6 | |
+| [Playable items](#playable-items) | `src/sdk/game/poolItems.test.ts` | 2 | |
 | [Charades machine](#charades-machine) | `src/games/charades/machine.test.ts` | 22 | |
 | [Charades views](#charades-views) | `src/games/charades/views/views.test.tsx` | 8 | |
 | [App](#app) | `src/app/App.test.tsx` | 11 | |
@@ -78,6 +85,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [Review](#review) | `src/sdk/interactions/review.test.tsx` | 3 | |
 | [PromptCard](#promptcard) | `src/sdk/interactions/promptcard.test.tsx` | 3 | |
 | [MultipleChoice](#multiplechoice) | `src/sdk/interactions/multiplechoice.test.tsx` | 6 | |
+| [TypedAnswer](#typedanswer) | `src/sdk/interactions/typedanswer.test.tsx` | 6 | |
 | [FlipCard](#flipcard) | `src/sdk/interactions/flipcard.test.tsx` | 1 | |
 | [PickCard](#pickcard) | `src/sdk/interactions/pickcard.test.tsx` | 2 | |
 | [A pause after time runs out](#a-pause-after-time-runs-out) | `src/sdk/interactions/settle.test.tsx` | 3 | |
@@ -87,9 +95,10 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [Game screen](#game-screen) | `src/app/play/GameScreen.test.tsx` | 3 | |
 | [Playing Name Ten](#playing-name-ten) | `src/app/play/nameTen.test.tsx` | 1 | |
 | [Playing Pairs](#playing-pairs) | `src/app/play/pairs.test.tsx` | 1 | |
+| [Playing Fill In The Blank](#playing-fill-in-the-blank) | `src/app/play/fillInTheBlank.test.tsx` | 2 | |
 | [Playing Trivia Night](#playing-trivia-night) | `src/app/play/triviaNight.test.tsx` | 2 | |
 | [Setup screen](#setup-screen) | `src/app/setup/setup.test.tsx` | 14 | |
-| [Variant setup](#variant-setup) | `src/app/setup/variantSetup.test.tsx` | 8 | |
+| [Variant setup](#variant-setup) | `src/app/setup/variantSetup.test.tsx` | 10 | |
 | [Saved game](#saved-game) | `src/app/play/savedGame.test.ts` | 13 | |
 | [Play page](#play-page) | `src/app/play/PlayPage.test.tsx` | 3 | |
 | [Continuing a saved game](#continuing-a-saved-game) | `src/app/library/continue.test.tsx` | 7 | |
@@ -276,6 +285,26 @@ Each row is a mistake TypeScript must reject.
 | 390 | shuffle: a new order from the machine's random numbers, the same for the same seed, the original unchanged | `orderOptions` | Six options, seed 7, twice | The same options; the same order both times; the original list unchanged | A saved game shows a question's options in the same order after a refresh. |
 | 391 | alphabetical: A to Z ignoring capitals, numbers in number order | `orderOptions` | `Year 10, banana, Year 9, Apple, 12, 8` | `8, 12, Apple, banana, Year 9, Year 10` | A plain text sort puts 12 before 8 and Year 10 before Year 9. |
 
+## Typed answers
+
+`src/sdk/content/typed.test.ts`, testing `src/sdk/content/typed.ts` (ADR 0025). How a written answer is tidied and judged right, almost or wrong, and the rules for the other answers an item accepts.
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 574 | ignores capitals, spaces at the ends and in between, and a final full stop, ! ? or … | `tidyAnswer` | `  Je   Vais  au marché. `; `Bonjour !`; `Quoi?!…` | `je vais au marché`; `bonjour`; `quoi` | None of these is a mistake a learner made. |
+| 575 | makes curly apostrophes, French quotes and non-breaking spaces plain | `tidyAnswer` | `L’école`; `« oui »`; `quoi` + no-break space + `?`; a narrow no-break space | `l'école`; `" oui "`; `quoi`; `a b` | iPhones type `’` and French keyboards add no-break spaces: a right answer must not fail on them. |
+| 576 | treats an accent typed as a separate mark the same as the accented letter | `tidyAnswer` | `e` + combining acute + `cole`; `école` | The same text | Some keyboards send é as two characters. |
+| 577 | is true for one letter changed, added or dropped, or two side by side swapped | `oneSlipApart` | `aprendre`, `apprrendre`, `appremdre`, `aprpendre` against `apprendre` | True each time | The four slips a typist makes. |
+| 578 | is false for the same text, two slips, or two letters swapped apart | `oneSlipApart` | `apprendre`; `aprendr`; `epprendra`; `ab` against `abcd` | False each time | Only one slip is "almost". |
+| 579 | is right for the answer or one of the others, however it's tidied | `judgeTyped` | `VAIS`; `  chat. ` with `le chat`, `chat`; `l’école` | Right each time | Right answers are never marked down for typing details. |
+| 580 | is almost, for the accents, when only accents differ, at any length | `judgeTyped` | `ecole`/`école`; `a`/`à`; `soeur`/`sœur`; `éléve`/`élève` | Almost, accents | An accent is spelling in French, but a learner who knew the word is told what's off (ADR 0025). |
+| 581 | is almost, for the spelling, one slip away from an answer of four letters or more, accents aside | `judgeTyped` | `aprendre`/`apprendre`; `ecolle`/`école`; `vias`/`vais` | Almost, spelling | A slip is told apart from not knowing the word. |
+| 582 | is wrong for short words one letter off, two slips, another word, or nothing | `judgeTyped` | `le`/`la`; `vas`/`va`; `aprendr`/`apprendre`; `allons`/`vais`; spaces | Wrong each time | In short words one letter is a different word (le, la); an empty answer is never almost. |
+| 583 | prefers right over almost, and accents over spelling, across every answer | `judgeTyped` | `chats` with `chat`, `chats`; `cote` with `côté`, `cotes`, `côte` | Right; almost, accents | The kindest true verdict wins. |
+| 584 | reads the answers of an item: its answer, then the others | `typedAnswers` | `le chat` with `chat`; `vais` with no others | `le chat, chat`; `vais` | The list `judgeTyped` is given. |
+| 585 | accepts other answers, or none | `acceptField`, `checkAccept` | `le chat` with `chat`, `un chat`; with no `accept` | No problems | Most items need none. |
+| 586 | refuses an answer repeated, the answer itself, an empty one, or more than 10 | `acceptField`, `checkAccept` | `chat`, `Chat.`; `Le Chat` for `le chat`; a blank; 11 answers | Problems at `accept.1`, `accept.0`, `accept.0`, `accept` | Repeats compare tidied, as `judgeTyped` does, so they'd add nothing. |
+
 ## Loading packs
 
 `src/sdk/content/loadPacks.test.ts`, testing `src/sdk/content/loadPacks.ts`. Items are `{ text }` and the key is `text`. Packs are built from an id and item texts; unless noted, the file is `./content/anime.json`.
@@ -305,8 +334,9 @@ Each row is a mistake TypeScript must reject.
 | 445 | needs its id to be its file name, at least one pack, a name and contributors, and no unknown fields | `checkVariant` | File `food.json`; no packs; blank name, no contributors; a `presets` field | Problems at `id`; `packs`; `name` and `contributors`; one problem | The id is the address; a typo in a field name is caught. |
 | 507 | needs at least one category, each from the list and listed once | `checkVariant` | No categories; an empty list; `nigerian`; `party` twice | A problem at `categories`; `categories`; `categories.0`; `categories` | Browse filters by category, and one list keeps the names consistent (ADR 0021). |
 | 446 | loads every file, sorted by id, and throws one error listing every problem | `loadVariants` | Two good files; then a bad id and an empty pack list | `all-food`, `quick-food`; then one error naming both files | Every problem at once, like packs. |
-| 566 | accepts topics, filling in each one's tags default and the whole field's absence | `checkVariant` | A variant with two topics; the same variant without `topics` | The topics with each `tags` defaulted to `[]`; `topics` left out entirely | A variant with no topics (most of them) must not gain the field (ADR 0023). |
+| 566 | accepts topics, and a variant without them | `checkVariant` | A variant with two topics; the same variant without `topics` | The topics as written; `topics` left out entirely | A variant with no topics (most of them) must not gain the field (ADR 0023). |
 | 567 | needs at least two topics, each id listed once | `checkVariant` | One topic only; two topics sharing an id | A problem at `topics` both times | A single topic is just `tags`, written oddly; a shared id would make the setup toggle pick the wrong one. |
+| 571 | needs each topic to have a tag, and refuses topics with the variant's own tags | `checkVariant` | A topic with `tags: []`; a topic with no `tags`; topics plus `tags: ["anime"]` | Problems at `topics.1.tags`, `topics.1.tags`, `tags` | Picking every topic means everything now, so an empty topic is a leftover "Both"; and the setup screen filters by topics alone, so variant tags beside them would be silently ignored (ADR 0024). |
 
 ## Categories
 
@@ -604,6 +634,15 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 | 477 | freePlaySettings: the variant's, then Free Play's start, then players' changes; always one round, solo, its content | `freePlaySettings` | `quick` with Free Play at 45 s, no timer; then changes to seconds, rounds, packs; then a change that fails | 1 round, 45 s, `food`, `fruit`, solo, no timer; 90 s but still 1 round and `food`; 45 s | Free Play is one round with the variant's content, whatever was saved. |
 | 450 | isOpen: every setting on a game's own setup, only the open ones on a variant's | `isOpen` | No list; `['rounds']` | true; true for rounds, false for mode | Settings views ask it which settings to show. |
 
+## Playable items
+
+`src/sdk/game/poolItems.test.ts`, testing `src/sdk/game/poolItems.ts` (ADR 0026): the items a game plays with its settings. One pack, Quiz: `one` (options, maths), `two` (maths, no options), `three` (options, science).
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 593 | chooses by pack and tag, as choosePoolItems does, when the game says nothing about playable items | `poolItems` | No `playable`; pack Quiz, tag maths | `one`, `two` | Games without the hook are unchanged. |
+| 594 | keeps only the items the game's playable accepts, given the settings | `poolItems` | `playable` keeps items with options when `choiceOnly`; with and without a tag, and with `choiceOnly` off | `one`, `three`; `one`; all three | The count on setup, Start and Play again agree on what can really be played: Fill In The Blank with only multiple choice can't ask an item without options. |
+
 ## Charades machine
 
 `src/games/charades/machine.test.ts`, testing `src/games/charades/machine.ts` and `index.ts`: Charades on the team-turns format. Uses the real game: two teams (Lions, Eagles), 3 rounds, 60-second turns, the default points (describe 2, act 3, sing 3, skip 1), and the items of the real Back to School pack, picked with `choosePoolItems` as the app will.
@@ -860,6 +899,62 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 | 504 | is a valid game with both French packs, its settings and Free Play, and one view for card and answer | `index.ts` | The game's default export | Id `pairs`; Français–anglais and Les thèmes; its machine, settings and Free Play; one view for `turn` and `reveal`; rules with "## Odd one out" | `defineGame` checked the parts; this checks Pairs wired its own in. |
 | 505 | has a variant for each way to play, each on the pack that suits it, and each with Free Play | Variants | Each variant's settings | French Flash Cards: flip, two-way, Français–anglais; French Match-Up: match, two-way, the same; L'intrus: odd, one-way, Les thèmes; all Free Play | Match-up needs a two-way pack and odd-one-out a one-way one (ADR 0020). |
 
+## Fill In The Blank content
+
+`src/games/fill-in-the-blank/schema.test.ts`, testing `src/games/fill-in-the-blank/schema.ts` (ADR 0026). The item is "Je ___ au marché.", hint "aller, présent", answer `vais`, options vais, va, vas, tag verbs.
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 595 | accepts an item with options, or with only a prompt and an answer, filling in no tags | `itemSchema` | The item; `le chat` → `the cat`, accept `cat` | The item as written; the second with `tags: []` | Every item can be flipped or typed; options are only for multiple choice. |
+| 596 | allows one gap at most, and limits the prompt, subtitle and answer | `itemSchema` | Two gaps; a 151-character prompt; a 101-character subtitle; a blank answer | A problem at `prompt`, `prompt`, `subtitle`, `answer` | One gap is what the card draws and fills. |
+| 597 | needs the answer among the options, written the same way, and 2 to 5 options | `itemSchema` | Answer `Vais`; one option | Problems at `answer`; `options` | A pick is compared with the answer as written. |
+| 598 | refuses another answer that is the answer again, or one of the wrong options | `itemSchema` | Accept `Vais`; accept `va` (a wrong option); accept `va` with no options | `accept.0`; `accept.0`; none | An option that's wrong to tap can't be right to type. |
+| 599 | knows two items with the same prompt as the same item | `itemKey` | The item | Its prompt | Duplicates across packs are dropped by prompt. |
+
+## Fill In The Blank settings
+
+`src/games/fill-in-the-blank/config.test.ts`, testing `src/games/fill-in-the-blank/config.ts` (ADR 0026).
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 600 | asks five questions a two-minute turn, every way, unless asked | `BlankConfig` | Two teams, one pack | 3 rounds, 120 s, set questions, 5 a turn, 1 point, shuffled, kinds choice, flip, typed | Writing takes longer than tapping. |
+| 601 | takes any ways to ask, at least one, each once | `BlankConfig` | `typed`; none; `typed` twice; `spoken` | Kept; refused three times | No kinds would ask nothing. |
+
+## Fill In The Blank machine
+
+`src/games/fill-in-the-blank/machine.test.ts`, testing `src/games/fill-in-the-blank/machine.ts` (ADR 0026). Eight items, prompts "Question N: ___", the even ones with options. Lions and Eagles; each test chooses the kinds, and starts from the items `playable` keeps.
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 602 | has no mistakes validateMachine can find | Machine | The machine | No problems | Every phase reachable, every target real. |
+| 603 | asks an item only the ways it can be: multiple choice needs options | `kindsFor`, `playable` | An item with options and one without; kinds choice only, choice and typed | All three; flip and typed; not playable; playable | An item without options is never shown as multiple choice. |
+| 604 | mixes the ways to ask, question by question, among the kinds chosen | `deal` | Against the clock, every kind, 12 questions answered | Each kind fits its item; all three kinds come up | The point of the game: a mix, question by question (ADR 0026). |
+| 605 | multiple choice: deals the options in order, and a right pick is worth the points setting | `deal`, `pick` | A to Z; a right pick; 3 points; a wrong pick; option 9 | Options sorted; `reveal`, picked, `[true]`, 1; 3; `[false]`, 0; ignored | As Trivia Night's turn. |
+| 606 | typed: judges the text, scoring only right; almost and Show answer score nothing | `judge`, `pass` | The answer in capitals with spaces and a full stop; `aprendre` for `apprendre`; Show answer | Right, 1 point, the text kept; almost (spelling), 0; `reveal`, `''`, wrong, `[false]` | Almost changes what players are told, not the score (ADR 0025). |
+| 607 | typed: ignores empty or overlong text, and events for another kind | Guards | Spaces; 201 characters; `flip`; `answer` | The state unchanged each time | Events come from views, so they're checked. |
+| 608 | flip: shows the answer, then Knew it scores and Not yet doesn't | `flip`, `markKnew`, `markNotYet` | Flip; Knew it; Not yet; `continue` | `reveal`, shown, nothing recorded; next question, `[true]`; `[false]`; ignored | Flip cards are marked by the player, as in Pairs. |
+| 609 | ends the turn after the set number of questions, or keeps going against the clock until time is up | `anotherQuestion`, `anotherCard` | Two typed questions; two flip cards; against the clock, two cards, then time up | The summary after two; 2 points; still in `turn`, then the summary | Flip cards count when marked, the others when answered. |
+
+## Fill In The Blank views
+
+`src/games/fill-in-the-blank/views/views.test.tsx`, testing `src/games/fill-in-the-blank/views/TurnView.tsx` and `SettingsView.tsx` (ADR 0026). Screen tests (happy-dom), except `questionCount`. The item is "Je ___ au marché.", answer `vais`, options vais and va.
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 610 | counts questions, a flip card once marked and the others once answered | `questionCount` | A fresh question; one answered; a flip card marked; against the clock after two | Question 1 of 5; 1 of 5; 2 of 5; Question 3 | The count doesn't jump when an answer shows. |
+| 611 | shows the question the way it's asked: options, a card to flip, or a box to write in | `TurnView` | The first question with only choice, only flip, only typed; type `vais`, Enter | Options; the prompt and Show the answer; `submit` with `vais` sent | The view follows the kind the machine dealt. |
+| 612 | offers the ways to answer as checkboxes, keeping the last one ticked | `KindsChoice` | Tick Flip cards; untick Multiple choice; only Write it ticked | `choice, flip, typed`; `typed`; Write it can't be unticked | Kept in a fixed order, and never none. |
+
+## Fill In The Blank game
+
+`src/games/fill-in-the-blank/game.test.ts`, testing `src/games/fill-in-the-blank/index.ts`, its variant and its TCF pack (ADR 0026).
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 613 | is a valid game with its TCF pack, its settings, Free Play, playable items and one view for question and answer | `defineGame` | The game | Its id, the TCF pack, `playable`, the machine, settings, settings view, Free Play, one view for both phases, rules with "Write it" | `defineGame` checks the rest; a broken game fails here. |
+| 614 | has TCF Practice, with Free Play, every way to answer, and a topic per tag of its pack | Variant | TCF Practice | Free Play; `kinds` open, all three by default; topics Environnement, Passé composé, Subjonctif, Participe présent et gérondif, Mots de liaison, Métiers | The practice variant players pick from Browse. |
+| 615 | gives every item exactly one of the topics' tags, so each topic plays its own and every item is reachable | Content | Every item in the TCF pack | One topic tag each | An item with no topic tag would never be played; one with two would blur the topics. |
+
 ## Library cards
 
 `src/app/library/cards.test.tsx`, testing `src/app/registry/images.ts` and `src/app/library/GameCard.tsx` (ADR 0021): the pictures on the library's cards, and the card itself. Screen test (happy-dom) for the card.
@@ -877,9 +972,9 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 
 | # | Test | Feature | Input | Expected output | Why |
 |---|---|---|---|---|---|
-| 515 | lists every variant at /games, with a filter of the categories they use | Browse | Start at `/games` | The heading; All and the seven categories, in the list's order, All pressed; the eight variants, the first linking to `/charades/naija-back-to-school` with "Charades · 2–20 players" | Every way to play in one place; only filters that show something. |
-| 516 | filters by category, and a setup's back link returns to the same filter | Filter, back link | Tap Back to School; open Back to School Trivia; tap Games; tap All | Three variants; the setup's Games link to `/games?category=school`; Back to School still pressed with three; then all eight | The filter lives in the address, so coming back from a setup doesn't lose it. |
-| 517 | shows every game for a category it doesn't offer | Filter | Start at `/games?category=chess` | All pressed; eight variants | An old or mistyped link still shows the games. |
+| 515 | lists every variant at /games, with a filter of the categories they use | Browse | Start at `/games` | The heading; All and the seven categories, in the list's order, All pressed; the twelve variants, the first linking to `/charades/animation` with "Charades · 2–20 players" | Every way to play in one place; only filters that show something. |
+| 516 | filters by category, and a setup's back link returns to the same filter | Filter, back link | Tap Back to School; open Back to School Trivia; tap Games; tap All | Three variants; the setup's Games link to `/games?category=school`; Back to School still pressed with three; then all twelve | The filter lives in the address, so coming back from a setup doesn't lose it. |
+| 517 | shows every game for a category it doesn't offer | Filter | Start at `/games?category=chess` | All pressed; twelve variants | An old or mistyped link still shows the games. |
 | 518 | sends a setup opened by its address back to Browse for a variant, Custom game for a game, unless the card said where | `backLink` | No state for a variant; none for a game; other state; a link off the site; a card's link home | `/games` "Games"; `/custom` "Custom game"; the same; `/games`; `/` "Home" | Navigation state can be anything: only a link inside the app is followed. |
 
 ## Custom game
@@ -888,7 +983,7 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 
 | # | Test | Feature | Input | Expected output | Why |
 |---|---|---|---|---|---|
-| 519 | lists every game at /custom, each opening its own setup, which leads back here | Custom game | Start at `/custom`; tap Charades; tap Custom game; tap Home | Charades, Name Ten, Trivia Night, Pairs, linking to their setups, with players; Charades' setup; Custom game again; home | The full setup of every game, away from the home page; each page leads back the way it came. |
+| 519 | lists every game at /custom, each opening its own setup, which leads back here | Custom game | Start at `/custom`; tap Charades; tap Custom game; tap Home | Charades, Name Ten, Trivia Night, Pairs, Fill In The Blank, linking to their setups, with players; Charades' setup; Custom game again; home | The full setup of every game, away from the home page; each page leads back the way it came. |
 
 ## App
 
@@ -896,7 +991,7 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 
 | # | Test | Feature | Input | Expected output | Why |
 |---|---|---|---|---|---|
-| 465 | shows two featured variants at /, then Browse games and Custom game | Home page | Start at `/`; tap Back to School Trivia; tap Home; tap Browse games | Featured: Charades: Back to School (`/charades/naija-back-to-school`, "Charades · 2–20 players") and Back to School Trivia; links to `/games` and `/custom`; its setup; home; Browse | The home page stays short: two games to start with, and a page each to find more or set up your own (ADR 0021). |
+| 465 | shows two featured variants at /, then Browse games and Custom game | Home page | Start at `/`; tap Back to School Trivia; tap Home; tap Browse games | Featured: Animation Charades (`/charades/animation`, "Charades · 2–20 players") and Back to School Trivia; links to `/games` and `/custom`; its setup; home; Browse | The home page stays short: two games to start with, and a page each to find more or set up your own (ADR 0021). |
 | 520 | features two variants that exist | `featured` | `featuredIds` | Two, and both found in the registry | A renamed or removed variant would quietly drop off the home page. |
 | 466 | opens a variant's setup: Masculin ou féminin ? asks for teams, rounds, turn length and words a turn, nothing else | Variant setup | Start at `/games`; tap Masculin ou féminin ? | Its heading; 10 questions a turn; 60 seconds; no mode or order choice; no packs; "282 items to play" | The variant's open settings are the only ones shown. |
 | 180 | shows a game at its own address, from Custom game | Library, routing | Start at `/custom`; tap Charades | A link to `/charades` showing "2–20 players"; after the tap, Charades' setup screen | Each game's own setup is one tap from Custom game. |
@@ -1125,6 +1220,19 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 | 395 | shares the height about 65 : 35, with options at least 44px and the question giving way | Layout | The card, four options | The question `flex-[13_1_0%] min-h-0`; the options `flex-[7_0_0%]`, two columns, rows `minmax(2.75rem,1fr)`; no tile spanning a row | Pins the layout ADR 0015 chose: 2x2 for four (happy-dom doesn't lay pages out). |
 | 424 | lays out 2 as 2x1, and gives the last of an odd number the whole row | `spansRow`, layout | 2, 3 and 5 options; the card with A, B, C | Only the last of 3 and of 5 spans; C's tile has `col-span-2` | An odd number of tiles leaves no empty cell. |
 
+## TypedAnswer
+
+`src/sdk/interactions/typedanswer.test.tsx`, testing `src/sdk/interactions/TypedAnswer.tsx` and `src/sdk/content/gap.ts` (ADR 0025, 0026). Screen tests (happy-dom), except the gap helpers and `typedResultText`, plain functions. The machine's part is played by a bit of state, judging with `judgeTyped`. The prompt is "Je ___ au marché.", answer `vais`.
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 587 | counts, splits and fills a prompt's gap of three or more underscores | `countGaps`, `splitGap`, `fillGap` | Prompts with one gap, a two-underscore run and two gaps, and none | 1, 2, 0; the text either side; the gap filled; a gapless prompt unchanged | Two underscores aren't a gap; a schema refuses two gaps by counting them. |
+| 588 | shows the prompt with a blank, its hint, and a box with autocorrect off; Check waits for text | `TypedAnswer` | Open the card | The heading without the gap, a blank marked, on the themed card; the hint; autocorrect, autocomplete and spell check off; Check off | The phone mustn't fix a learner's mistake or add one. |
+| 589 | sends the text on Enter, then fills the gap, locks the box and says Right! | `TypedAnswer` | Type `Vais`, Enter | `Vais` sent; `correct` played; the heading reads "Je vais au marché."; Right!; the box read-only, still showing `Vais`; no Check | Enter is how a phone keyboard says done. |
+| 590 | says Almost with what to check, or Not quite, with the answer, and plays wrong | `TypedAnswer`, `typedResultText` | Type `vias`, Check; then the text for almost-accents and wrong | "Almost: check the spelling. It's vais."; `wrong` played; the accents and Not quite lines | Almost tells a slip from not knowing, and is worth nothing (ADR 0025). |
+| 591 | Show answer gives up: the answer, no box, and the skip sound | `TypedAnswer` | Tap Show answer | Pass reported; `skip` played; "It's vais."; no box | A player who doesn't know isn't stuck. |
+| 592 | shows a prompt with no gap as it is | `TypedAnswer` | "le chat", label Translate | The heading is the prompt; the label shows | Not every prompt is a sentence with a gap. |
+
 ## A pause after time runs out
 
 `src/sdk/interactions/settle.test.tsx`, testing `useSettled.ts`, and its use in `Summary.tsx` and `Review.tsx`, in `src/sdk/interactions/` (ADR 0016). The delay is 0 in every other test (`src/testSetup.ts`); here it's 2000 ms, with a fake clock.
@@ -1214,6 +1322,15 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 |---|---|---|---|---|---|
 | 506 | plays L'intrus alone: ten sets, picking the three that don't belong each time, then the score | Pairs, Free Play, end to end | Free Play; Start; in each set, tap the tiles not in the group, Check, go on | "Set 1 of 10" to "10 of 10", "3 of 3 right" every time; then "Your score" 30 | Odd-one-out from setup to the score, through the real app. |
 
+## Playing Fill In The Blank
+
+`src/app/play/fillInTheBlank.test.tsx`, the whole app at `/fill-in-the-blank/tcf-practice` with nothing saved (ADR 0026). The test knows each prompt's answer from the TCF pack, through the registry.
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 616 | plays TCF Practice alone, writing every answer: ten questions, then the score | Fill In The Blank, Free Play, end to end | Free Play; untick Multiple choice and Flip cards; Start; type each answer in capitals, Enter, go on | "152 items to play"; "Question 1 of 10" to "10 of 10", Right! every time; then "Your score" 10 | Written answers from setup to the score, through the real app; capitals don't matter. |
+| 617 | counts only items with options when only multiple choice is picked | `playable`, setup count | Untick Flip cards and Write it | "135 items to play" | The count is what Start will really play (ADR 0026). |
+
 ## Playing Trivia Night
 
 `src/app/play/triviaNight.test.tsx`, the whole app at `/trivia-night` with nothing saved, the way a player taps through it (ADR 0015). Fake clock and intervals, as in the game screen tests.
@@ -1265,9 +1382,11 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 | 478 | offers Competitive and Free Play; Free Play asks only for its length and starts one player, one round, no clock | Free Play tab | Trivia given the choice Free Play, a variant offering it; tap Free Play; Start | Competitive selected, with teams; then no teams or rounds, 10 questions checked; Start sends solo, You, 1 round, 10 questions, no timer, the variant's pack | Playing alone asks only what matters alone (ADR 0019). |
 | 479 | remembers the tab and Free Play's own choices, apart from Competitive's | Free Play tab | Free Play, 20 questions; open the screen again | Free Play still selected, 20 checked; Competitive's saved setup not 20 | Each tab keeps its own settings. |
 | 480 | shows no tabs on a variant that doesn't offer Free Play | Free Play tab | The same variant with `freePlay: false` | No tab list | Only variants that say so offer Free Play. |
-| 568 | shows no Topic row when the variant has none | Topics (ADR 0023) | Snack Attack (no `topics`) | No `radiogroup` named Topic | Most variants don't use topics; they must not gain a row. |
-| 569 | defaults to the first topic, and narrows the pool when another is picked | Topics | A variant with Everything (`tags: []`) and Subjects (`tags: ["subject"]`) topics; pick Subjects; Start | Everything checked first; the item count changes when Subjects is picked; Start sends `tags: ["subject"]` | The toggle actually filters the pool, the same way the hidden tag row would. |
-| 570 | remembers the topic picked, per variant | `loadTopic`, `saveTopic` | Pick Subjects; reopen the same variant's setup | Subjects still checked | A refresh or a later visit keeps what was picked, like every other setup choice. |
+| 568 | shows no Topics row when the variant has none | Topics (ADR 0023) | Snack Attack (no `topics`) | No group named Topics | Most variants don't use topics; they must not gain a row. |
+| 569 | starts with every topic picked, and plays the picked topics' tags | Topics (ADR 0024) | A variant with Subjects (`subject`) and Snacks (`snack`) topics; untick Snacks; Start | Both pressed at first; the item count changes; Start sends `tags: ["subject"]` | A variant plays everything until players narrow it, and the toggles really filter. |
+| 572 | keeps the last topic picked | Topics | Untick Snacks, then tap Subjects | Subjects still pressed | No topics would be no items to play. |
+| 570 | remembers the topics picked, per variant | `loadTopics`, `saveTopics` | Untick Subjects; reopen the same variant's setup | Subjects not pressed, Snacks pressed | A refresh or a later visit keeps what was picked, like every other setup choice. |
+| 573 | filters Free Play by the picked topics too | Topics, Free Play | Trivia with Free Play, a variant with Maths and Science topics; Free Play tab; untick Science; Start | The count changes; Start sends `solo: true`, `tags: ["maths"]` | Free Play used to ignore topics and play the variant's tags (ADR 0024). |
 
 ## Saved game
 

@@ -5,7 +5,7 @@ import { variants, type ListedVariant } from '../registry'
  * so no pull request can feature its own variant by itself. A test checks both exist.
  */
 export const featuredIds = [
-  { game: 'charades', variant: 'naija-back-to-school' },
+  { game: 'charades', variant: 'animation' },
   { game: 'trivia-night', variant: 'back-to-school' },
 ] as const
 

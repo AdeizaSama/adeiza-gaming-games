@@ -6,7 +6,7 @@ An open-source library of **single-device party games**: charades, name ten, tri
 
 The library is built to be extended. Developers can add games, designers can add themes, and anyone can add or improve the words, categories and questions the games use.
 
-> **Status: early development.** Charades, Name Ten, Trivia Night and Pairs are complete, played from ready-made variants (Naija Charades, Name Ten and Trivia in Back to School editions, and Masculin ou féminin ? and Conjugaison française for French learners) or set up from scratch. Pairs teaches French vocabulary three ways: flip cards, match-up and odd-one-out. The Trivia and Pairs variants can also be played alone, in Free Play. Each has rules, a review after every turn, and games that survive a refresh, a locked phone or a closed tab. Five themes to pick from, from sticky notes on lined paper to glass panels over a starfield, and anyone can add one as a JSON file. The other games are planned. Expect breaking changes until the first release.
+> **Status: early development.** Charades, Name Ten, Trivia Night, Pairs and Fill In The Blank are complete, played from ready-made variants (Naija Charades, Name Ten and Trivia in Back to School editions, and Masculin ou féminin ? and Conjugaison française for French learners) or set up from scratch. Pairs teaches French vocabulary three ways: flip cards, match-up and odd-one-out. Fill In The Blank (TCF Practice) mixes multiple choice, flip cards and written answers, question by question, and tells a slip from a wrong answer. The Trivia, Pairs and Fill In The Blank variants can also be played alone, in Free Play. Each has rules, a review after every turn, and games that survive a refresh, a locked phone or a closed tab. Five themes to pick from, from sticky notes on lined paper to glass panels over a starfield, and anyone can add one as a JSON file. The other games are planned. Expect breaking changes until the first release.
 
 ---
 
@@ -18,6 +18,7 @@ The library is built to be extended. Developers can add games, designers can add
 | [Name Ten](src/games/name-ten/README.md) | team-turns | Complete |
 | [Trivia Night](src/games/trivia-night/README.md) | team-turns | Complete |
 | [Pairs](src/games/pairs/README.md) | team-turns | Complete |
+| [Fill In The Blank](src/games/fill-in-the-blank/README.md) | team-turns | Complete |
 | Mafia | host-led | Planned |
 
 ## Principles

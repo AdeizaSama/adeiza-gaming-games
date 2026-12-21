@@ -1,4 +1,5 @@
 import charades from '../../games/charades'
+import fillInTheBlank from '../../games/fill-in-the-blank'
 import nameTen from '../../games/name-ten'
 import pairs from '../../games/pairs'
 import triviaNight from '../../games/trivia-night'
@@ -22,7 +23,7 @@ export type AnyGame = Game<any, any, any, any, any, any, any, any>
  * Every game players can pick. The only place in the app that imports games (standard §9): to add a game, import
  * its definition here and add it to the list.
  */
-export const games: readonly AnyGame[] = [charades, nameTen, triviaNight, pairs]
+export const games: readonly AnyGame[] = [charades, nameTen, triviaNight, pairs, fillInTheBlank]
 
 /** A variant, with the game it plays (ADR 0018). */
 export interface ListedVariant {

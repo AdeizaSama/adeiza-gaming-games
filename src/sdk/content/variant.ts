@@ -45,7 +45,10 @@ export const VariantFile = z.strictObject({
       z.strictObject({
         id: z.string().trim().min(1).max(40).meta({ description: 'Unique within this file. Not shown to players.' }),
         label: z.string().trim().min(1).max(40).meta({ description: 'The button text players see, e.g. "Anime".' }),
-        tags: z.array(Tag).default([]).meta({ description: 'The tag filter while this topic is picked. Empty plays every item in the variant.' }),
+        tags: z
+          .array(Tag)
+          .min(1, 'Give the topic at least one tag: players pick every topic to play everything')
+          .meta({ description: 'The items this topic plays: those with at least one of these tags.' }),
       }),
     )
     .min(2, 'List at least two topics, or leave "topics" out entirely')
@@ -53,7 +56,7 @@ export const VariantFile = z.strictObject({
     .optional()
     .meta({
       description:
-        'Optional (ADR 0023). A closed set of tag groups shown as a toggle on the setup screen, e.g. Anime / Comics & Cartoons / Both. The first is the default.',
+        'Optional (ADR 0023, 0024). Groups of tags players pick from on the setup screen, any number at once, e.g. Anime and Comics & Cartoons. All start picked. Leave "tags" empty when you use topics.',
     }),
   settings: z
     .record(z.string(), z.unknown())
@@ -69,6 +72,11 @@ export const VariantFile = z.strictObject({
     .meta({ description: 'Optional. true: players can also play it alone, in Free Play (ADR 0019), if its game allows that.' }),
   contributors: PackInfo.shape.contributors,
 })
+  // Topics replace the fixed filter (ADR 0024): a baseline under them goes into each topic's tags instead.
+  .refine((variant) => !(variant.topics && variant.tags.length > 0), {
+    path: ['tags'],
+    message: 'A variant with topics filters by them: leave "tags" out, and put the tags in each topic instead',
+  })
 
 export type Variant = z.output<typeof VariantFile>
 

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../../schemas/variant.schema.json",
+  "id": "tcf-practice",
+  "name": "TCF Practice",
+  "tagline": "The environment, past tenses, the subjunctive, linking words and jobs: pick, flip or write it.",
+  "categories": ["learning", "french"],
+  "packs": ["tcf"],
+  "topics": [
+    { "id": "environnement", "label": "Environnement", "tags": ["environnement"] },
+    { "id": "passe-compose", "label": "Passé composé", "tags": ["passe-compose"] },
+    { "id": "subjonctif", "label": "Subjonctif", "tags": ["subjonctif"] },
+    { "id": "participe-present", "label": "Participe présent et gérondif", "tags": ["participe-present"] },
+    { "id": "connecteurs", "label": "Mots de liaison", "tags": ["connecteurs"] },
+    { "id": "metiers", "label": "Métiers", "tags": ["metiers"] }
+  ],
+  "open": ["rounds", "seconds", "mode", "questions", "kinds"],
+  "freePlay": true,
+  "contributors": ["AdeizaSama"]
+}

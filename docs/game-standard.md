@@ -13,7 +13,7 @@ Changes to this standard, the SDK (`src/sdk/`) or the content pack format need a
 | Level | What it decides | Example | Who makes one |
 |---|---|---|---|
 | **Format** | The outer loop: how turns, rounds and scoring flow ([§7](#7-formats)) | `team-turns`, `host-led` | Core maintainers, rarely |
-| **Game** | What happens inside a turn: interaction, events, scoring rules, content shape | Charades, Name Ten, Trivia Night, Pairs | Developers |
+| **Game** | What happens inside a turn: interaction, events, scoring rules, content shape | Charades, Name Ten, Trivia Night, Pairs, Fill In The Blank | Developers |
 | **Variant** | Settings + content only. Same rules. A JSON file; what Browse lists ([ADR 0018](decisions/0018-variants.md)) | "Charades: Back to School", "Masculin ou féminin ?" | Anyone, no code |
 
 A format is the outer loop, a game fills in the turn, and a variant fills in the settings and content. Name Ten is not a Charades variant: its turn is different, so it's a separate game in the same format. Masculin ou féminin ? is a Trivia Night variant: the same turn, with its own pack and defaults. In code and docs, say **Game** (`defineGame`).
@@ -57,6 +57,7 @@ export default defineGame({
       itemSchema,
       itemKey,
     ),
+    // playable: (item, settings) => …, // optional: only the items these settings can play (ADR 0026)
   },
   config: {
     schema: CharadesConfig,          // zod schema for setup options, defaults included (§7)
@@ -86,7 +87,7 @@ export default defineGame({
 
 **Free Play** ([ADR 0019](decisions/0019-free-play.md)): a variant with `"freePlay": true` has two tabs on its setup, Competitive and Free Play (one player, at their own pace). Only a game that gives `config.freePlay` (its Free Play settings view, and where Free Play starts) can have such variants; `defineGame` checks. The choice turn gives `choiceFreePlay`: 10, 20 or 50 questions with no clock, or against the clock.
 
-**Topics** ([ADR 0023](decisions/0023-variant-topics.md)): `tags` can never be an open setting (above) — a variant's content is fixed, invisible to players. A variant that wants a visible, player-picked slice of its own pack instead lists `topics`: a closed set of named tag groups, e.g. `[{ "id": "anime", "label": "Anime", "tags": ["anime"] }, …]`. The setup screen shows them as a single-select row, the first by default, remembered per variant like the rest of its setup. Resolved entirely in the content/setup layer: it adds no setting to any game's config schema.
+**Topics** ([ADR 0023](decisions/0023-variant-topics.md), [ADR 0024](decisions/0024-pick-several-topics.md)): `tags` can never be an open setting (above) — a variant's content is fixed, invisible to players. A variant that wants a visible, player-picked slice of its own pack instead lists `topics`: named tag groups, e.g. `[{ "id": "anime", "label": "Anime", "tags": ["anime"] }, …]`, at least two, each with at least one tag. The setup screen shows them as toggles on both tabs (Competitive and Free Play); players pick any number, all at first, and at least one stays picked. The items played are those with a tag of any picked topic. Remembered per variant like the rest of its setup. A variant with topics has no `tags` of its own. Resolved entirely in the content/setup layer: it adds no setting to any game's config schema.
 
 ```json
 {
@@ -201,6 +202,7 @@ A primitive takes plain props (text, callbacks) and knows nothing about machines
 | `MultipleChoice` | A question over 2 to 5 options, as tiles two to a row (2x1, 2x2; the last of an odd number takes the whole row); after a tap, the answer in green and a wrong pick in red (Trivia Night, [ADR 0015](decisions/0015-trivia-night.md)). The question takes about two thirds of the height, the options the rest, each at least 44px | Built |
 | `FlipCard` | A flash card for learning: one side, Show the answer, then both sides with Not yet and Knew it (Pairs, [ADR 0020](decisions/0020-pairs.md)) | Built |
 | `PickCard` | Pick a set number of tiles out of many, Check, then right, wrong and missed shown (Pairs' match-up and odd-one-out, [ADR 0020](decisions/0020-pairs.md)) | Built |
+| `TypedAnswer` | A prompt (its gap, three or more underscores, drawn as a line) and a box to write the answer in; Check or Show answer, then Right!, Almost (accents or spelling) or Not quite, with the answer filled in. Sits at the top of the screen so the keyboard doesn't cover it; autocorrect off ([ADR 0025](decisions/0025-typed-answers.md)). Judged by `judgeTyped` in `src/sdk/content/typed.ts` | Built |
 | `Countdown` | Shared timer display with warnings; reports when time is up (it reads the clock only to show it) | Built |
 | `Summary` | Turn/round recap: who played, what they scored, and every team's score so far with the rounds played ([ADR 0013](decisions/0013-fit-the-screen-and-standings.md)). Next is off for 2 seconds after it appears ([ADR 0016](decisions/0016-a-pause-after-time-runs-out.md)) | Built |
 | `Review` | A turn card by card, locked until the host taps Adjust, to fix mis-taps before they count ([ADR 0007](decisions/0007-turn-review.md)). Adjust and Done are off for 2 seconds after it appears ([ADR 0016](decisions/0016-a-pause-after-time-runs-out.md)) | Built |
@@ -216,7 +218,7 @@ A format is the outer loop shared by several games: setup, turn order, rounds, s
 
 | Format | Shape | Games |
 |---|---|---|
-| `team-turns` | Teams take timed turns over N rounds; each turn uses items from the pool; points per turn | Charades, Name Ten, Trivia Night, Pairs |
+| `team-turns` | Teams take timed turns over N rounds; each turn uses items from the pool; points per turn | Charades, Name Ten, Trivia Night, Pairs, Fill In The Blank |
 | `host-led` | One device held by a host; secret roles; cyclic phases with eliminations and win conditions | Mafia/Werewolf. Built after the team-turns games. |
 
 **team-turns: what the format provides**
@@ -275,7 +277,7 @@ export const machine = teamTurns<CharadesItem, CharadesTurn, CharadesEvent>()({
 
 ## 8. v1 games
 
-These five are the whole v1 scope, built in this order. Masculin ou féminin ? is a Trivia Night variant ([ADR 0018](decisions/0018-variants.md)):
+These six are the whole v1 scope, built in this order. Masculin ou féminin ? is a Trivia Night variant ([ADR 0018](decisions/0018-variants.md)):
 
 | # | Game | Format | Content item | Turn interaction | Notes |
 |---|---|---|---|---|---|
@@ -283,7 +285,8 @@ These five are the whole v1 scope, built in this order. Masculin ou féminin ? i
 | 2 | Name Ten | team-turns | `{ category, answers[], tags[] }` | PromptCard | A judge from another team holds the phone |
 | 3 | Trivia Night | team-turns | `{ question, subtitle?, options[], answer, tags[] }` | MultipleChoice | One question a turn, a set number, or against the clock. Steals (a missed question passing to the next team) need a format extension |
 | 4 | Pairs | team-turns | `{ front, back, tags[] }` | FlipCard, PickCard | Flip cards, match-up or odd-one-out, a setting a variant picks ([ADR 0020](decisions/0020-pairs.md)). Two-way packs (a word and its partner) or one-way (a word and its group) |
-| 5 | Mafia | host-led | roles + theme skins | SecretReveal, Vote | Needs the host-led format first |
+| 5 | Fill In The Blank | team-turns | `{ prompt, subtitle?, answer, accept[]?, options[]?, tags[] }` | MultipleChoice, FlipCard, TypedAnswer | Each question asked one of the ways chosen, mixed; only items with options as multiple choice ([ADR 0026](decisions/0026-fill-in-the-blank.md)). Typed answers can be almost ([ADR 0025](decisions/0025-typed-answers.md)) |
+| 6 | Mafia | host-led | roles + theme skins | SecretReveal, Vote | Needs the host-led format first |
 
 Out of scope for v1: multiplayer or multi-device play; accounts, backends or any collection of personal data; image or media content.
 

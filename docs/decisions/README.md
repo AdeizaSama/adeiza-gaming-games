@@ -26,6 +26,10 @@ Short documents that record a decision about the project's contracts: the Game S
 | [0020](0020-pairs.md) | Pairs: flip cards, match-up and odd-one-out | Accepted |
 | [0021](0021-library-pages.md) | Library pages: home, browse, custom, categories and images | Accepted |
 | [0022](0022-feedback.md) | Feedback: sound, motion and celebration | Accepted; amends 0011 (motion rule) |
+| [0023](0023-variant-topics.md) | Variant topics | Accepted; amends 0018; amended by 0024 (pick several) |
+| [0024](0024-pick-several-topics.md) | Pick several topics | Accepted; amends 0023 |
+| [0025](0025-typed-answers.md) | Typed answers | Accepted |
+| [0026](0026-fill-in-the-blank.md) | Fill In The Blank: three ways to answer, mixed | Accepted |
 
 ## Writing one
 

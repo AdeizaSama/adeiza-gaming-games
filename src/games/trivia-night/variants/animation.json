@@ -6,7 +6,6 @@
   "categories": ["party", "trivia"],
   "packs": ["animation"],
   "topics": [
-    { "id": "both", "label": "Both", "tags": [] },
     { "id": "anime", "label": "Anime", "tags": ["anime"] },
     { "id": "comics-cartoons", "label": "Comics & Cartoons", "tags": ["comics-cartoons"] }
   ],

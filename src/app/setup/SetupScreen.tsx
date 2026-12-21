@@ -3,8 +3,8 @@ import { useEffect, useId, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
 import type { Variant } from '../../sdk/content/variant'
 import type { TeamTurnsConfig } from '../../sdk/formats/team-turns/config'
-import { choosePoolItems } from '../../sdk/formats/team-turns/pool'
 import type { Game } from '../../sdk/game/defineGame'
+import { poolItems } from '../../sdk/game/poolItems'
 import type { MachineEvent } from '../../sdk/machine/types'
 import { Button } from '../../ui/button'
 import { Input } from '../../ui/input'
@@ -17,11 +17,12 @@ import {
   loadFreePlaySetup,
   loadSetup,
   loadTab,
-  loadTopic,
+  loadTopics,
   loadVariantSetup,
   saveSetup,
   saveTab,
-  saveTopic,
+  saveTopics,
+  topicTags,
   variantSetupId,
   type SetupChoices,
   type SetupTab,
@@ -78,7 +79,7 @@ export function SetupScreen<
   GuardName extends string,
   ActionName extends string,
 >({ game, variant, onStart }: SetupScreenProps<Item, Config, Setup, Turn, Event, Phase, GuardName, ActionName>) {
-  const { packs, itemKey } = game.content
+  const { packs } = game.content
   const SettingsView = game.config.view
   // Every setting but the teams, as one draft (ADR 0008): what players chose last time on this device, or the
   // game's defaults, read from its schema so this screen can't disagree with it. A variant's starts from its own.
@@ -104,33 +105,63 @@ export function SetupScreen<
   }, [freePlay, setupId, tab, solo])
   const playingAlone = tab === 'free-play' && solo !== undefined
 
-  // A variant may offer a closed choice of topics instead of the free tag row (ADR 0023). The first is the default.
+  // A variant may offer topics to pick from instead of a fixed tag filter (ADR 0023, 0024): any number, all at first.
+  // Both tabs share them.
   const topics = variant?.topics
-  const [topicId, setTopicId] = useState(() => (topics ? loadTopic(setupId, topics) : undefined))
-  const topic = topics?.find((candidate) => candidate.id === topicId)
+  const [pickedTopics, setPickedTopics] = useState(() => (topics ? loadTopics(setupId, topics) : []))
 
   // Remember every change as it's made, so a back swipe or a refresh in the middle of setup loses nothing.
   useEffect(() => {
     saveTeams(teams)
     saveSetup(setupId, choices)
-    if (topics && topicId) saveTopic(setupId, topicId)
-  }, [setupId, teams, choices, topics, topicId])
+    if (topics) saveTopics(setupId, pickedTopics)
+  }, [setupId, teams, choices, topics, pickedTopics])
 
   // Only the chosen packs' tags are offered. A tag picked before its pack was unticked stops counting.
   const tags = [...new Set(packs.filter((pack) => chosenPacks.includes(pack.id)).flatMap((pack) => pack.items.flatMap((item) => item.tags ?? [])))].sort()
-  // A variant's topic (if it has any) picks the tag filter instead of the free row, which variants never show anyway.
-  const activeTags = topic ? topic.tags : chosenTags.filter((tag) => tags.includes(tag))
+  // A variant's picked topics (if it has any) are the tag filter, on either tab; otherwise the variant's tags, or the
+  // tags picked on the game's own setup.
+  const fromTopics = topics ? topicTags(topics, pickedTopics) : undefined
+  const activeTags = fromTopics ?? chosenTags.filter((tag) => tags.includes(tag))
 
   const settings = playingAlone
-    ? game.config.schema.safeParse({ ...solo, teams: [soloPlayer] })
+    ? game.config.schema.safeParse({ ...solo, teams: [soloPlayer], ...(fromTopics && { tags: fromTopics }) })
     : game.config.schema.safeParse({ ...choices, teams, tags: activeTags })
-  const items = playingAlone ? choosePoolItems(packs, solo, itemKey) : choosePoolItems(packs, { packs: chosenPacks, tags: activeTags }, itemKey)
+  // Only the items these settings can play (ADR 0026): the count says what Start will really play.
+  const items = playingAlone
+    ? poolItems(game.content, { ...solo, tags: fromTopics ?? solo.tags })
+    : poolItems(game.content, { ...choices, tags: activeTags })
 
   /** The schema's message for exactly this field, e.g. `('teams', 1)` for the second team's name. */
   const problem = (...path: (string | number)[]) =>
     settings.error?.issues.find((issue) => issue.path.length === path.length && path.every((part, n) => issue.path[n] === part))?.message
 
   const toggle = (list: string[], value: string) => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value])
+
+  // Topics as toggles, like the tag row (ADR 0024). The last one picked stays picked: no topics would be no items.
+  const topicRow = topics && (
+    <Section title="Topics" hint="Pick what to play: one or more.">
+      <div role="group" aria-label="Topics" className="flex flex-wrap gap-2">
+        {topics.map((topic) => {
+          const on = pickedTopics.includes(topic.id)
+          return (
+            <Button
+              key={topic.id}
+              variant={on ? 'primary' : 'outline'}
+              aria-pressed={on}
+              onClick={() => {
+                if (on && pickedTopics.length === 1) return
+                // Kept in the variant's order, whatever order they're tapped in.
+                setPickedTopics(topics.map((t) => t.id).filter((id) => (id === topic.id ? !on : pickedTopics.includes(id))))
+              }}
+            >
+              {topic.label}
+            </Button>
+          )
+        })}
+      </div>
+    </Section>
+  )
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-8 p-6">
@@ -164,6 +195,7 @@ export function SetupScreen<
         <>
           <p className="text-muted-foreground">On your own, at your own pace. Your score at the end.</p>
           <FreePlayView settings={solo} onChange={(changes) => setSolo((current) => current && { ...current, ...changes })} />
+          {topicRow}
         </>
       )}
 
@@ -226,23 +258,7 @@ export function SetupScreen<
           </Section>
         )}
 
-        {topics && (
-          <Section title="Topic">
-            <div role="radiogroup" aria-label="Topic" className="flex flex-wrap gap-2">
-              {topics.map((candidate) => (
-                <Button
-                  key={candidate.id}
-                  role="radio"
-                  aria-checked={candidate.id === topicId}
-                  variant={candidate.id === topicId ? 'primary' : 'outline'}
-                  onClick={() => setTopicId(candidate.id)}
-                >
-                  {candidate.label}
-                </Button>
-              ))}
-            </div>
-          </Section>
-        )}
+        {topicRow}
 
         {SettingsView && (
           <SettingsView settings={choices} open={variant?.open} onChange={(changes) => setChoices((current) => ({ ...current, ...changes }))} />
