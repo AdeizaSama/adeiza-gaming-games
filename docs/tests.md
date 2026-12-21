@@ -4,7 +4,7 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 
 **Keep it in sync.** A pull request that adds, removes or changes a test updates this file in the same commit. The "Test" column is the test's name in the code, so you can search for it.
 
-**Counts:** 576 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
+**Counts:** 591 runtime tests (`pnpm test`) and 31 compile-time checks (`pnpm typecheck`).
 
 | Area | File | Runtime tests | Compile-time checks |
 |---|---|---|---|
@@ -41,6 +41,9 @@ Every automated test in the repo, in plain English: what it checks, what goes in
 | [Pairs machine](#pairs-machine) | `src/games/pairs/machine.test.ts` | 10 | |
 | [Pairs views](#pairs-views) | `src/games/pairs/views/views.test.tsx` | 5 | |
 | [Pairs game](#pairs-game) | `src/games/pairs/game.test.ts` | 2 | |
+| [Fill In The Blank content](#fill-in-the-blank-content) | `src/games/fill-in-the-blank/schema.test.ts` | 5 | |
+| [Fill In The Blank settings](#fill-in-the-blank-settings) | `src/games/fill-in-the-blank/config.test.ts` | 2 | |
+| [Fill In The Blank machine](#fill-in-the-blank-machine) | `src/games/fill-in-the-blank/machine.test.ts` | 8 | |
 | [Charades settings](#charades-settings) | `src/games/charades/config.test.ts` | 5 | |
 | [JSON Schemas (scripts)](#json-schemas-scripts) | `scripts/lib/jsonSchema.test.ts` | 9 | |
 | [Loading game schemas (scripts)](#loading-game-schemas-scripts) | `scripts/lib/gameSchema.test.ts` | 4 | |
@@ -892,6 +895,42 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 |---|---|---|---|---|---|
 | 504 | is a valid game with both French packs, its settings and Free Play, and one view for card and answer | `index.ts` | The game's default export | Id `pairs`; Français–anglais and Les thèmes; its machine, settings and Free Play; one view for `turn` and `reveal`; rules with "## Odd one out" | `defineGame` checked the parts; this checks Pairs wired its own in. |
 | 505 | has a variant for each way to play, each on the pack that suits it, and each with Free Play | Variants | Each variant's settings | French Flash Cards: flip, two-way, Français–anglais; French Match-Up: match, two-way, the same; L'intrus: odd, one-way, Les thèmes; all Free Play | Match-up needs a two-way pack and odd-one-out a one-way one (ADR 0020). |
+
+## Fill In The Blank content
+
+`src/games/fill-in-the-blank/schema.test.ts`, testing `src/games/fill-in-the-blank/schema.ts` (ADR 0026). The item is "Je ___ au marché.", hint "aller, présent", answer `vais`, options vais, va, vas, tag verbs.
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 595 | accepts an item with options, or with only a prompt and an answer, filling in no tags | `itemSchema` | The item; `le chat` → `the cat`, accept `cat` | The item as written; the second with `tags: []` | Every item can be flipped or typed; options are only for multiple choice. |
+| 596 | allows one gap at most, and limits the prompt, subtitle and answer | `itemSchema` | Two gaps; a 151-character prompt; a 101-character subtitle; a blank answer | A problem at `prompt`, `prompt`, `subtitle`, `answer` | One gap is what the card draws and fills. |
+| 597 | needs the answer among the options, written the same way, and 2 to 5 options | `itemSchema` | Answer `Vais`; one option | Problems at `answer`; `options` | A pick is compared with the answer as written. |
+| 598 | refuses another answer that is the answer again, or one of the wrong options | `itemSchema` | Accept `Vais`; accept `va` (a wrong option); accept `va` with no options | `accept.0`; `accept.0`; none | An option that's wrong to tap can't be right to type. |
+| 599 | knows two items with the same prompt as the same item | `itemKey` | The item | Its prompt | Duplicates across packs are dropped by prompt. |
+
+## Fill In The Blank settings
+
+`src/games/fill-in-the-blank/config.test.ts`, testing `src/games/fill-in-the-blank/config.ts` (ADR 0026).
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 600 | asks five questions a two-minute turn, every way, unless asked | `BlankConfig` | Two teams, one pack | 3 rounds, 120 s, set questions, 5 a turn, 1 point, shuffled, kinds choice, flip, typed | Writing takes longer than tapping. |
+| 601 | takes any ways to ask, at least one, each once | `BlankConfig` | `typed`; none; `typed` twice; `spoken` | Kept; refused three times | No kinds would ask nothing. |
+
+## Fill In The Blank machine
+
+`src/games/fill-in-the-blank/machine.test.ts`, testing `src/games/fill-in-the-blank/machine.ts` (ADR 0026). Eight items, prompts "Question N: ___", the even ones with options. Lions and Eagles; each test chooses the kinds, and starts from the items `playable` keeps.
+
+| # | Test | Feature | Input | Expected output | Why |
+|---|---|---|---|---|---|
+| 602 | has no mistakes validateMachine can find | Machine | The machine | No problems | Every phase reachable, every target real. |
+| 603 | asks an item only the ways it can be: multiple choice needs options | `kindsFor`, `playable` | An item with options and one without; kinds choice only, choice and typed | All three; flip and typed; not playable; playable | An item without options is never shown as multiple choice. |
+| 604 | mixes the ways to ask, question by question, among the kinds chosen | `deal` | Against the clock, every kind, 12 questions answered | Each kind fits its item; all three kinds come up | The point of the game: a mix, question by question (ADR 0026). |
+| 605 | multiple choice: deals the options in order, and a right pick is worth the points setting | `deal`, `pick` | A to Z; a right pick; 3 points; a wrong pick; option 9 | Options sorted; `reveal`, picked, `[true]`, 1; 3; `[false]`, 0; ignored | As Trivia Night's turn. |
+| 606 | typed: judges the text, scoring only right; almost and Show answer score nothing | `judge`, `pass` | The answer in capitals with spaces and a full stop; `aprendre` for `apprendre`; Show answer | Right, 1 point, the text kept; almost (spelling), 0; `reveal`, `''`, wrong, `[false]` | Almost changes what players are told, not the score (ADR 0025). |
+| 607 | typed: ignores empty or overlong text, and events for another kind | Guards | Spaces; 201 characters; `flip`; `answer` | The state unchanged each time | Events come from views, so they're checked. |
+| 608 | flip: shows the answer, then Knew it scores and Not yet doesn't | `flip`, `markKnew`, `markNotYet` | Flip; Knew it; Not yet; `continue` | `reveal`, shown, nothing recorded; next question, `[true]`; `[false]`; ignored | Flip cards are marked by the player, as in Pairs. |
+| 609 | ends the turn after the set number of questions, or keeps going against the clock until time is up | `anotherQuestion`, `anotherCard` | Two typed questions; two flip cards; against the clock, two cards, then time up | The summary after two; 2 points; still in `turn`, then the summary | Flip cards count when marked, the others when answered. |
 
 ## Library cards
 
