@@ -1,0 +1,10 @@
+{
+  "$schema": "../../../../schemas/variant.schema.json",
+  "id": "fantasy",
+  "name": "Fantasy Name Ten",
+  "tagline": "Wizards, dragons and myths: name ten.",
+  "categories": ["party"],
+  "packs": ["fantasy"],
+  "open": ["rounds", "seconds"],
+  "contributors": ["AdeizaSama"]
+}
