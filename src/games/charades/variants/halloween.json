@@ -1,0 +1,10 @@
+{
+  "$schema": "../../../../schemas/variant.schema.json",
+  "id": "halloween",
+  "name": "Halloween Charades",
+  "tagline": "Monsters, horror films and village people.",
+  "categories": ["party"],
+  "packs": ["halloween"],
+  "open": ["rounds", "seconds", "mode"],
+  "contributors": ["AdeizaSama"]
+}

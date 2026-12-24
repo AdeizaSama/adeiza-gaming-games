@@ -1,0 +1,10 @@
+{
+  "$schema": "../../../../schemas/variant.schema.json",
+  "id": "fantasy",
+  "name": "Fantasy Charades",
+  "tagline": "Wizards, dragons and myths, described and acted.",
+  "categories": ["party"],
+  "packs": ["fantasy"],
+  "open": ["rounds", "seconds", "mode"],
+  "contributors": ["AdeizaSama"]
+}
