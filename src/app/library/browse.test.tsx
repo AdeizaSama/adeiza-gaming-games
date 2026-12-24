@@ -37,9 +37,15 @@ describe('Browse', () => {
     expect(pressed()).toBe('All')
     expect(names()).toEqual([
       'Animation Charades',
+      'Fantasy Charades',
+      'Halloween Charades',
+      'Music Charades',
       'Charades: Back to School',
       'Animation Name Ten',
       'Name Ten: Back to School',
+      'Fantasy Name Ten',
+      'General Knowledge Name Ten',
+      'Music Name Ten',
       'Animation Trivia',
       'Back to School Trivia',
       'Conjugaison française',
@@ -69,13 +75,13 @@ describe('Browse', () => {
     expect(names()).toHaveLength(3)
 
     await user.click(screen.getByRole('button', { name: 'All' }))
-    expect(names()).toHaveLength(12)
+    expect(names()).toHaveLength(18)
   })
 
   it('shows every game for a category it doesn’t offer', () => {
     renderAt('/games?category=chess')
     expect(pressed()).toBe('All')
-    expect(names()).toHaveLength(12)
+    expect(names()).toHaveLength(18)
   })
 
   it('sends a setup opened by its address back to Browse for a variant, Custom game for a game, unless the card said where', () => {

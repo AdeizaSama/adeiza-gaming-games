@@ -1,0 +1,181 @@
+{
+  "$schema": "../../../../schemas/name-ten.pack.schema.json",
+  "id": "fantasy",
+  "name": "Fantasy",
+  "description": "Harry Potter, Middle-earth, Westeros, Greek myths, fairy tales and magic.",
+  "language": "en",
+  "maturity": "everyone",
+  "contributors": ["AdeizaSama"],
+  "items": [
+    {
+      "category": "Harry Potter Spells",
+      "answers": ["Expelliarmus", "Avada Kedavra", "Wingardium Leviosa", "Expecto Patronum", "Alohomora", "Lumos", "Accio", "Obliviate", "Sectumsempra", "Crucio", "Imperio", "Petrificus Totalus", "Riddikulus", "Stupefy", "Confundo"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Harry Potter Characters",
+      "answers": ["Harry Potter", "Hermione Granger", "Ron Weasley", "Albus Dumbledore", "Severus Snape", "Lord Voldemort", "Rubeus Hagrid", "Draco Malfoy", "Sirius Black", "Bellatrix Lestrange", "Luna Lovegood", "Neville Longbottom", "Minerva McGonagall", "Ginny Weasley", "Remus Lupin", "Dobby"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Magical Creatures in Harry Potter",
+      "answers": ["Hippogriff", "Dementor", "House-elf", "Thestral", "Niffler", "Acromantula", "Boggart", "Basilisk", "Hungarian Horntail Dragon", "Phoenix", "Werewolf", "Centaur"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Harry Potter Magical Items and Artifacts",
+      "answers": ["Elder Wand", "Invisibility Cloak", "Marauder's Map", "Sorting Hat", "Golden Snitch", "Nimbus 2000", "Firebolt", "Time-Turner", "Deluminator", "Remembrall", "Philosopher's Stone", "Horcrux"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Wizarding World Locations",
+      "answers": ["Hogwarts", "Diagon Alley", "Knockturn Alley", "The Burrow", "12 Grimmauld Place", "St. Mungo's Hospital", "Ministry of Magic", "Azkaban", "Gringotts", "Hogsmeade", "Platform 9¾", "Beauxbatons Academy"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Middle-earth Characters",
+      "answers": ["Frodo Baggins", "Samwise Gamgee", "Gandalf", "Aragorn", "Legolas", "Gimli", "Bilbo Baggins", "Gollum", "Sauron", "Saruman", "Galadriel", "Boromir", "Éowyn", "Théoden"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Middle-earth Locations",
+      "answers": ["The Shire", "Mordor", "Rivendell", "Minas Tirith", "Isengard", "Moria", "Helm's Deep", "Lothlórien", "Gondor", "Rohan", "Mount Doom", "Bag End"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Creatures of Middle-earth",
+      "answers": ["Balrog", "Oliphaunt", "Warg", "Nazgûl", "Giant Eagle", "Shelob", "Smaug", "Cave Troll", "Fell Beast", "Ent", "Giant Spiders of Mirkwood"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Game of Thrones Characters",
+      "answers": ["Jon Snow", "Daenerys Targaryen", "Tyrion Lannister", "Cersei Lannister", "Arya Stark", "Sansa Stark", "Ned Stark", "Jaime Lannister", "Bran Stark", "Samwell Tarly", "Brienne of Tarth", "Theon Greyjoy", "Petyr Baelish", "Varys"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Great Houses of Westeros",
+      "answers": ["House Stark", "House Lannister", "House Targaryen", "House Baratheon", "House Tyrell", "House Martell", "House Greyjoy", "House Arryn", "House Tully", "House Bolton", "House Frey", "House Tarly"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Game of Thrones Locations",
+      "answers": ["Winterfell", "King's Landing", "The Wall", "Castle Black", "Dragonstone", "Casterly Rock", "The Eyrie", "Highgarden", "Storm's End", "Braavos", "Harrenhal", "Meereen"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Game of Thrones Villains/Antagonists",
+      "answers": ["Joffrey Baratheon", "Ramsay Bolton", "Cersei Lannister", "The Night King", "Petyr Baelish", "Walder Frey", "Euron Greyjoy", "Roose Bolton", "The Mountain", "Tywin Lannister", "Craster"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Creatures of Greek Mythology",
+      "answers": ["Cyclops", "Minotaur", "Medusa", "Cerberus", "Pegasus", "Centaur", "Hydra", "Sphinx", "Chimera", "Harpy", "Siren", "Satyr", "Scylla", "Charybdis"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Heroes of Greek Mythology",
+      "answers": ["Hercules", "Achilles", "Odysseus", "Perseus", "Theseus", "Jason", "Orpheus", "Hector", "Icarus", "Patroclus"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Places in Greek Mythology",
+      "answers": ["Mount Olympus", "The Underworld", "Troy", "Ithaca", "The Labyrinth", "The River Styx", "Elysium", "Tartarus", "Asphodel", "Delphi", "Atlantis"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Greek Gods",
+      "answers": ["Zeus", "Poseidon", "Hades", "Hera", "Athena", "Ares", "Apollo", "Artemis", "Aphrodite", "Hermes", "Hephaestus", "Demeter", "Dionysus", "Persephone"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Classic Fairy Tale Characters",
+      "answers": ["Cinderella", "Snow White", "Rapunzel", "Little Red Riding Hood", "The Big Bad Wolf", "Sleeping Beauty", "Hansel and Gretel", "Jack", "The Frog Prince", "Goldilocks", "Puss in Boots", "Pinocchio"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Fantasy Story Tropes and Clichés",
+      "answers": ["The Chosen One", "A Hidden Prophecy", "The Dark Lord", "A Magic Sword", "The Wise Old Mentor", "A Hidden Kingdom", "A Talking Animal", "An Evil Stepmother", "The Forbidden Forest", "A Secret Bloodline", "A Cursed Princess", "An Ancient Evil Awakening"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Magical Objects in Classic Fairy Tales",
+      "answers": ["Glass Slipper", "Magic Mirror", "Magic Lamp", "Poisoned Apple", "Magic Beans", "Spinning Wheel", "Golden Goose", "Golden Harp", "Pumpkin Carriage", "Fairy Godmother's Wand", "The Red Shoes"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Common Fantasy Story Settings",
+      "answers": ["Enchanted Forest", "Dark Tower", "Hidden Kingdom", "Floating City", "Underground Realm", "Frozen Wasteland", "Cursed Castle", "Magical School", "Desert Kingdom", "Volcano Lair", "Underwater Kingdom"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Fantasy Races",
+      "answers": ["Elf", "Dwarf", "Orc", "Hobbit", "Halfling", "Gnome", "Tiefling", "Goblin", "Giant", "Centaur", "Fairy", "Half-Elf"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Witches and Sorceresses",
+      "answers": ["The White Witch", "Melisandre", "Yennefer of Vengerberg", "Morgana", "Maleficent", "Elphaba/The Wicked Witch of the West", "Morrigan", "Glinda the Good Witch", "Aes Sedai Moiraine", "Triss Merigold"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Fantasy Character Classes",
+      "answers": ["Wizard", "Warrior", "Rogue", "Paladin", "Bard", "Druid", "Necromancer", "Ranger", "Cleric/Priest", "Barbarian", "Sorcerer", "Monk"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Undead Creatures in Fantasy",
+      "answers": ["Zombie", "Vampire", "Ghost", "Wraith", "Lich", "Banshee", "Skeleton", "Ghoul", "Wight / White Walker", "Draugr", "Mummy"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Fantasy Movie and TV Adaptations",
+      "answers": ["Harry Potter Films", "The Lord of the Rings Trilogy", "The Hobbit Trilogy", "Game of Thrones", "House of the Dragon", "The Rings of Power", "The Witcher", "The Chronicles of Narnia Films", "Percy Jackson and the Olympians", "The Wizard of Oz", "Wicked", "Twilight", "The Wheel of Time", "Shadow and Bone"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Types of Magic and Magic Systems",
+      "answers": ["Necromancy", "Divination", "Alchemy", "Elemental Magic", "Illusion Magic", "Enchantment", "Conjuration", "Rune Magic", "Blood Magic", "Transfiguration"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Kings and Queens of Westeros",
+      "answers": ["Robert Baratheon", "Joffrey Baratheon", "Tommen Baratheon", "Cersei Lannister", "Daenerys Targaryen", "Robb Stark", "Jon Snow", "Sansa Stark", "Stannis Baratheon", "Bran the Broken", "Aerys II, the Mad King", "Viserys I Targaryen", "Rhaenyra Targaryen", "Aegon II Targaryen"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Elemental Powers and Magic Types",
+      "answers": ["Fire Magic", "Ice Magic", "Lightning Magic", "Earth Magic", "Water Magic", "Wind Magic", "Light Magic", "Dark Magic", "Poison Magic", "Arcane Magic"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Named Dragons in Fantasy",
+      "answers": ["Smaug", "Drogon", "Rhaegal", "Viserion", "Balerion the Black Dread", "Vhagar", "Caraxes", "Syrax", "Toothless", "Falkor", "Norbert", "Saphira", "Mushu", "Haku"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Fantasy Worlds and Realms",
+      "answers": ["Middle-earth", "Westeros", "Narnia", "Oz", "Wonderland", "Neverland", "Asgard", "The Wizarding World", "Hyrule", "Earthsea", "Discworld", "The Four Lands"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Named Swords in Fantasy",
+      "answers": ["Excalibur", "Andúril", "Sting", "Glamdring", "Longclaw", "Needle", "Ice", "Oathkeeper", "Dark Sister", "Blackfyre", "Sword of Gryffindor", "Riptide", "Master Sword", "Buster Sword", "Frostmourne"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Castles and Strongholds in Fantasy",
+      "answers": ["Hogwarts", "Winterfell", "The Red Keep", "Casterly Rock", "Minas Tirith", "Helm's Deep", "Isengard / Orthanc", "Camelot", "Cair Paravel", "Kaer Morhen", "Castle Dracula", "Castle Grayskull"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Magic Words and Incantations",
+      "answers": ["Abracadabra", "Open Sesame", "Hocus Pocus", "Bibbidi-Bobbidi-Boo", "Shazam", "Presto", "Alakazam", "Expelliarmus", "Alohomora", "Avada Kedavra", "Expecto Patronum", "Klaatu Barada Nikto"],
+      "tags": ["fantasy"]
+    },
+    {
+      "category": "Animal Companions and Mounts in Fantasy",
+      "answers": ["Shadowfax", "Hedwig", "Buckbeak", "Fawkes", "Ghost", "Nymeria", "Artax", "Sven", "Roach", "Epona", "Pegasus", "Maximus"],
+      "tags": ["fantasy"]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../../schemas/variant.schema.json",
+  "id": "music",
+  "name": "Music Charades",
+  "tagline": "Chart hits and stars: describe them, act them, hum them.",
+  "categories": ["party"],
+  "packs": ["music"],
+  "topics": [
+    { "id": "afrobeats", "label": "Afrobeats", "tags": ["afrobeats"] },
+    { "id": "pop", "label": "Pop", "tags": ["pop"] },
+    { "id": "rock", "label": "Rock", "tags": ["rock"] },
+    { "id": "hip-hop", "label": "Hip-Hop", "tags": ["hip-hop"] },
+    { "id": "rnb", "label": "R&B", "tags": ["rnb"] },
+    { "id": "edm", "label": "Dance & EDM", "tags": ["edm"] }
+  ],
+  "open": ["rounds", "seconds", "mode"],
+  "contributors": ["AdeizaSama"]
+}
