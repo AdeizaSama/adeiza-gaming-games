@@ -1,0 +1,131 @@
+{
+  "$schema": "../../../../schemas/name-ten.pack.schema.json",
+  "id": "music",
+  "name": "Music",
+  "description": "Artists and songs from Afrobeats, pop, rock, hip-hop, R&B and dance.",
+  "language": "en",
+  "maturity": "teen",
+  "contributors": ["AdeizaSama"],
+  "items": [
+    {
+      "category": "Afrobeats Artists",
+      "answers": ["Burna Boy", "Wizkid", "Davido", "Rema", "Asake", "Tems", "Olamide", "Ayra Starr", "Tiwa Savage", "Fireboy DML", "2Baba", "Omah Lay", "Kizz Daniel", "Ckay", "Tekno", "Mr Eazi"],
+      "tags": ["afrobeats"]
+    },
+    {
+      "category": "Female African Singers",
+      "answers": ["Tiwa Savage", "Tems", "Ayra Starr", "Yemi Alade", "Simi", "Tyla", "Asa", "Angélique Kidjo", "Teni", "Seyi Shay", "Niniola", "Waje", "Omawumi", "Qing Madi", "Brenda Fassie", "Miriam Makeba"],
+      "tags": ["afrobeats"]
+    },
+    {
+      "category": "Naija Stars of the 2000s",
+      "answers": ["2Face", "P-Square", "D'banj", "Styl-Plus", "Tony Tetuila", "Eedris Abdulkareem", "African China", "Ruggedman", "9ice", "Timaya", "Asa", "Banky W", "Faze", "Daddy Showkey", "Sound Sultan", "Wande Coal"],
+      "tags": ["afrobeats"]
+    },
+    {
+      "category": "Wizkid Songs",
+      "answers": ["Ojuelegba", "Essence", "Come Closer", "Joro", "Soco", "Holla at Your Boy", "Pakurumo", "Don't Dull", "Ginger", "Fever", "Smile", "Bad to Me", "Manya", "Kese"],
+      "tags": ["afrobeats"]
+    },
+    {
+      "category": "Burna Boy Songs",
+      "answers": ["Last Last", "Ye", "On the Low", "City Boys", "Anybody", "Kilometre", "Gbona", "Dangote", "It's Plenty", "For My Hand", "Sittin' on Top of the World", "Big 7", "Jerusalema", "Like to Party"],
+      "tags": ["afrobeats"]
+    },
+    {
+      "category": "Davido Songs",
+      "answers": ["Fall", "If", "Dami Duro", "Unavailable", "FEM", "Fia", "Assurance", "Skelewu", "Aye", "Gobe", "Blow My Mind", "Feel", "Back When", "Ekuro"],
+      "tags": ["afrobeats"]
+    },
+    {
+      "category": "Pop Stars",
+      "answers": ["Michael Jackson", "Beyoncé", "Taylor Swift", "Rihanna", "Justin Bieber", "Ariana Grande", "Ed Sheeran", "Lady Gaga", "Madonna", "Bruno Mars", "Katy Perry", "Billie Eilish", "Dua Lipa", "Harry Styles", "Adele"],
+      "tags": ["pop"]
+    },
+    {
+      "category": "Michael Jackson Songs",
+      "answers": ["Billie Jean", "Thriller", "Beat It", "Bad", "Smooth Criminal", "Black or White", "Man in the Mirror", "Heal the World", "Earth Song", "You Are Not Alone", "The Way You Make Me Feel", "Rock with You", "Don't Stop 'Til You Get Enough", "Remember the Time", "They Don't Care About Us"],
+      "tags": ["pop"]
+    },
+    {
+      "category": "Taylor Swift Songs",
+      "answers": ["Shake It Off", "Love Story", "Blank Space", "Anti-Hero", "You Belong with Me", "Cruel Summer", "Bad Blood", "Style", "All Too Well", "We Are Never Ever Getting Back Together", "22", "Lover", "Cardigan", "The Fate of Ophelia"],
+      "tags": ["pop"]
+    },
+    {
+      "category": "Boy Bands and Girl Groups",
+      "answers": ["Backstreet Boys", "NSYNC", "Westlife", "One Direction", "BTS", "Spice Girls", "Destiny's Child", "TLC", "Boyz II Men", "Boyzone", "Jonas Brothers", "Little Mix", "Blackpink", "The Pussycat Dolls", "Fifth Harmony", "New Edition"],
+      "tags": ["pop"]
+    },
+    {
+      "category": "Rock Bands",
+      "answers": ["Queen", "The Beatles", "The Rolling Stones", "Nirvana", "Guns N' Roses", "AC/DC", "Led Zeppelin", "Pink Floyd", "Linkin Park", "Green Day", "Coldplay", "Foo Fighters", "Red Hot Chili Peppers", "U2", "Bon Jovi"],
+      "tags": ["rock"]
+    },
+    {
+      "category": "Queen Songs",
+      "answers": ["Bohemian Rhapsody", "We Will Rock You", "We Are the Champions", "Don't Stop Me Now", "Another One Bites the Dust", "Under Pressure", "Somebody to Love", "Radio Ga Ga", "I Want to Break Free", "Killer Queen", "Crazy Little Thing Called Love", "The Show Must Go On", "I Want It All", "Fat Bottomed Girls"],
+      "tags": ["rock"]
+    },
+    {
+      "category": "AC/DC Songs",
+      "answers": ["Back in Black", "Highway to Hell", "Thunderstruck", "You Shook Me All Night Long", "T.N.T.", "Hells Bells", "Shoot to Thrill", "Whole Lotta Rosie", "Dirty Deeds Done Dirt Cheap", "For Those About to Rock", "It's a Long Way to the Top", "Money Talks"],
+      "tags": ["rock"]
+    },
+    {
+      "category": "Nirvana Songs",
+      "answers": ["Smells Like Teen Spirit", "Come as You Are", "Lithium", "Heart-Shaped Box", "In Bloom", "All Apologies", "About a Girl", "The Man Who Sold the World", "Polly", "Drain You", "Breed", "Aneurysm", "You Know You're Right"],
+      "tags": ["rock"]
+    },
+    {
+      "category": "Guns N' Roses Songs",
+      "answers": ["Sweet Child O' Mine", "Welcome to the Jungle", "November Rain", "Paradise City", "Knockin' on Heaven's Door", "Patience", "Don't Cry", "Live and Let Die", "You Could Be Mine", "Estranged", "Mr. Brownstone", "Civil War", "Nightrain"],
+      "tags": ["rock"]
+    },
+    {
+      "category": "Rock Guitarists",
+      "answers": ["Jimi Hendrix", "Eric Clapton", "Jimmy Page", "Eddie Van Halen", "Slash", "David Gilmour", "Brian May", "Keith Richards", "Carlos Santana", "Angus Young", "Pete Townshend", "Stevie Ray Vaughan", "Mark Knopfler", "Chuck Berry"],
+      "tags": ["rock"]
+    },
+    {
+      "category": "Rappers",
+      "answers": ["Jay-Z", "Eminem", "2Pac", "Drake", "Kendrick Lamar", "Kanye West", "50 Cent", "Snoop Dogg", "The Notorious B.I.G.", "Lil Wayne", "Nicki Minaj", "J. Cole", "Travis Scott", "Cardi B", "Nas", "Dr. Dre"],
+      "tags": ["hip-hop"]
+    },
+    {
+      "category": "Nigerian Rappers",
+      "answers": ["Olamide", "M.I Abaga", "Phyno", "Falz", "Ice Prince", "Reminisce", "Vector", "Ycee", "Zlatan", "Odumodublvck", "Ruggedman", "Eedris Abdulkareem", "Naeto C", "Illbliss", "Blaqbonez", "Dagrin"],
+      "tags": ["hip-hop"]
+    },
+    {
+      "category": "Drake Songs",
+      "answers": ["Hotline Bling", "God's Plan", "One Dance", "In My Feelings", "Started from the Bottom", "Hold On, We're Going Home", "Nice for What", "Passionfruit", "Toosie Slide", "Take Care", "Best I Ever Had", "Laugh Now Cry Later", "Rich Flex"],
+      "tags": ["hip-hop"]
+    },
+    {
+      "category": "R&B Singers",
+      "answers": ["Usher", "Chris Brown", "Beyoncé", "Mariah Carey", "Alicia Keys", "Ne-Yo", "The Weeknd", "SZA", "Whitney Houston", "John Legend", "Mary J. Blige", "Toni Braxton", "Aaliyah", "Frank Ocean", "R. Kelly", "Trey Songz"],
+      "tags": ["rnb"]
+    },
+    {
+      "category": "Beyoncé Songs",
+      "answers": ["Single Ladies", "Halo", "Crazy in Love", "Irreplaceable", "Love On Top", "Formation", "Run the World", "If I Were a Boy", "Drunk in Love", "Cuff It", "Break My Soul", "Baby Boy", "Texas Hold 'Em", "Listen"],
+      "tags": ["rnb"]
+    },
+    {
+      "category": "Rihanna Songs",
+      "answers": ["Umbrella", "Diamonds", "Work", "We Found Love", "Only Girl", "Rude Boy", "Stay", "Don't Stop the Music", "Disturbia", "SOS", "Pon de Replay", "What's My Name?", "Needed Me", "Lift Me Up", "Take a Bow"],
+      "tags": ["rnb"]
+    },
+    {
+      "category": "DJs and Dance Music Acts",
+      "answers": ["David Guetta", "Calvin Harris", "Avicii", "Marshmello", "Martin Garrix", "Skrillex", "Tiësto", "Daft Punk", "The Chainsmokers", "Major Lazer", "Kygo", "DJ Snake", "Swedish House Mafia", "Alan Walker", "Deadmau5", "Steve Aoki"],
+      "tags": ["edm"]
+    },
+    {
+      "category": "Dance Floor Anthems",
+      "answers": ["One More Time", "Titanium", "Levels", "Wake Me Up", "Lean On", "Animals", "Sandstorm", "Don't You Worry Child", "Faded", "Closer", "Turn Down for What", "Clarity", "Blue (Da Ba Dee)", "Better Off Alone"],
+      "tags": ["edm"]
+    }
+  ]
+}
