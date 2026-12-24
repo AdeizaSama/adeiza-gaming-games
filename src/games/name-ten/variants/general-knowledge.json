@@ -1,0 +1,10 @@
+{
+  "$schema": "../../../../schemas/variant.schema.json",
+  "id": "general-knowledge",
+  "name": "General Knowledge Name Ten",
+  "tagline": "Everyday things, the wider world and Naija: name ten.",
+  "categories": ["party", "trivia"],
+  "packs": ["general-knowledge"],
+  "open": ["rounds", "seconds"],
+  "contributors": ["AdeizaSama"]
+}

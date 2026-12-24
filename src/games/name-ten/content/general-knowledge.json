@@ -1,0 +1,336 @@
+{
+  "$schema": "../../../../schemas/name-ten.pack.schema.json",
+  "id": "general-knowledge",
+  "name": "General Knowledge",
+  "description": "Everyday things, the wider world and a good helping of Nigeria.",
+  "language": "en",
+  "maturity": "everyone",
+  "contributors": ["AdeizaSama"],
+  "items": [
+    {
+      "category": "Things you find in a kitchen",
+      "answers": ["Fridge", "Spatula", "Blender", "Knife", "Cutting board", "Oven", "Toaster", "Fork", "Spoon", "Cabinet", "Sink", "Kettle", "Plate", "Gas cylinder", "Pestle and mortar"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Yellow things",
+      "answers": ["Banana", "Sun", "Danfo bus", "Cashew", "Cheese", "Pikachu", "Yellow taxi", "Minion", "Mango", "Egg yolk", "School bus"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Pizza toppings",
+      "answers": ["Pepperoni", "Olives", "Sausage", "Bell pepper", "Onion", "Ham", "Bacon", "Spinach", "Chicken", "Basil"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Things with wheels",
+      "answers": ["Car", "Bike", "Skateboard", "Shopping cart", "Wheelchair", "Scooter", "Wagon", "Rollerblades", "Office chair", "Tractor"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Breakfast foods",
+      "answers": ["Akara and pap", "Golden Morn", "Yam and egg", "Pancakes", "Cereal", "Oatmeal", "Fried plantain", "Bread and tea", "Sausages", "Custard"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Things in a doctor's office",
+      "answers": ["Stethoscope", "Thermometer", "Scale", "Exam table", "Tongue depressor", "Blood pressure cuff", "Syringe", "X-ray", "Clipboard", "Scrubs", "Gloves", "Mask", "Otoscope", "Bandages"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Olympic sports",
+      "answers": ["Swimming", "Gymnastics", "Track and field", "Basketball", "Football", "Tennis", "Volleyball", "Boxing", "Wrestling", "Cycling", "Rowing", "Fencing", "Archery", "Skateboarding"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Things that are cold",
+      "answers": ["Ice cream", "Snow", "Ice cube", "Popsicle", "Freezer", "Antarctica", "Iceberg", "Frozen pizza", "Milkshake", "Polar bear", "Winter", "Ice skating rink", "Frost", "Slush"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Board games",
+      "answers": ["Monopoly", "Scrabble", "Clue", "Risk", "Sorry!", "Catan", "Ticket to Ride", "Chess", "Checkers", "Candy Land", "Life", "Pictionary", "Battleship", "Ludo"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Things in a backpack",
+      "answers": ["Pencil", "Notebook", "Laptop", "Water bottle", "Snack", "Phone charger", "Textbook", "Headphones", "Lunchbox", "Calculator", "Eraser", "Folder", "Wallet", "Keys"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Famous wizards",
+      "answers": ["Gandalf", "Harry Potter", "Dumbledore", "Merlin", "Saruman", "Voldemort", "Hermione", "Doctor Strange", "Yen Sid", "Snape", "McGonagall", "Wizard of Oz"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Things at the beach",
+      "answers": ["Sand", "Umbrella", "Towel", "Sunscreen", "Shells", "Surfboard", "Bucket", "Shovel", "Seagull", "Beach ball", "Cooler", "Flip-flops", "Lifeguard", "Crab"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Nigerian states",
+      "answers": ["Lagos", "Kano", "Rivers", "Oyo", "Ogun", "Kaduna", "Enugu", "Anambra", "Edo", "Delta", "Cross River", "Plateau", "Sokoto", "Borno", "Imo", "Akwa Ibom", "Abia", "Kwara"],
+      "tags": ["naija"]
+    },
+    {
+      "category": "Nigerian dishes",
+      "answers": ["Jollof rice", "Egusi soup", "Eba", "Pounded yam", "Fufu", "Ofada rice", "Amala", "Banga soup", "Efo riro", "Ogbono soup", "Suya", "Moi moi", "Akara", "Nkwobi", "Edikang ikong"],
+      "tags": ["naija"]
+    },
+    {
+      "category": "Lagos neighbourhoods",
+      "answers": ["Lekki", "Victoria Island", "Ikoyi", "Surulere", "Yaba", "Ikeja", "Ajah", "Festac", "Apapa", "Ikorodu", "Magodo", "Maryland", "Ojuelegba", "Mushin", "Gbagada"],
+      "tags": ["naija"]
+    },
+    {
+      "category": "Naija street foods",
+      "answers": ["Suya", "Puff puff", "Boli", "Gala", "Plantain chips", "Kuli kuli", "Chin chin", "Akara", "Fried yam", "Doughnut", "Agege bread", "Buns", "Akamu", "Robo", "Fish roll"],
+      "tags": ["naija"]
+    },
+    {
+      "category": "Things in a danfo bus",
+      "answers": ["Conductor", "Change", "Fare", "Stickers", "Side mirror", "Broken seat", "Loud music", "Passengers", "Spare tyre", "Gear stick", "Religious sticker", "Side door", "Dust", "Smell of fuel", "Horn"],
+      "tags": ["naija"]
+    },
+    {
+      "category": "Nollywood actors",
+      "answers": ["Genevieve Nnaji", "Patience Ozokwor", "Pete Edochie", "RMD", "Funke Akindele", "Nkem Owoh", "Mercy Johnson", "Jim Iyke", "Ramsey Nouah", "Omotola Jalade", "Olu Jacobs", "Joke Silva", "Mr Ibu", "Sam Loco Efe", "Kanayo O. Kanayo"],
+      "tags": ["naija"]
+    },
+    {
+      "category": "Nigerian musicians",
+      "answers": ["Burna Boy", "Wizkid", "Davido", "Tiwa Savage", "Tems", "Asake", "Fireboy DML", "Rema", "Ayra Starr", "Olamide", "2Baba", "Phyno", "P-Square", "Falz"],
+      "tags": ["naija"]
+    },
+    {
+      "category": "Soft drinks in Nigeria",
+      "answers": ["Coke", "Fanta", "Sprite", "Pepsi", "Mirinda", "7Up", "Bigi", "Maltina", "Malta Guiness", "Chivita", "Five Alive", "La Casera", "Goya", "Schweppes", "Mountain Dew"],
+      "tags": ["naija"]
+    },
+    {
+      "category": "Nigerian banks",
+      "answers": ["GTBank", "Access Bank", "Zenith Bank", "UBA", "First Bank", "Sterling Bank", "Stanbic IBTC", "Wema", "Polaris", "Fidelity", "FCMB", "Union Bank", "Ecobank", "Keystone", "Opay"],
+      "tags": ["naija"]
+    },
+    {
+      "category": "Nigerian soup ingredients",
+      "answers": ["Egusi", "Ogbono", "Palm oil", "Crayfish", "Scotch bonnet", "Iru (locust beans)", "Bitter leaf", "Ugu", "Scent leaf", "Stockfish", "Dried fish", "Periwinkle", "Pomo", "Cow leg", "Beef"],
+      "tags": ["naija"]
+    },
+    {
+      "category": "African countries",
+      "answers": ["Nigeria", "Ghana", "Egypt", "Kenya", "South Africa", "Morocco", "Senegal", "Ethiopia", "Cameroon", "Tanzania", "Uganda", "Algeria", "Tunisia", "Zimbabwe", "Côte d'Ivoire"],
+      "tags": ["world"]
+    },
+    {
+      "category": "EPL football clubs",
+      "answers": ["Manchester United", "Manchester City", "Liverpool", "Chelsea", "Arsenal", "Tottenham", "Newcastle", "Aston Villa", "Brighton", "West Ham", "Crystal Palace", "Everton", "Wolves", "Brentford", "Fulham"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Pokémon starters",
+      "answers": ["Bulbasaur", "Charmander", "Squirtle", "Chikorita", "Cyndaquil", "Totodile", "Treecko", "Torchic", "Mudkip", "Turtwig", "Chimchar", "Piplup", "Snivy", "Tepig", "Oshawott"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Months of the year",
+      "answers": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Types of pasta",
+      "answers": ["Spaghetti", "Penne", "Fettuccine", "Lasagna", "Ravioli", "Macaroni", "Linguine", "Rigatoni", "Fusilli", "Farfalle", "Gnocchi", "Tortellini", "Orzo", "Ziti"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Star Wars characters",
+      "answers": ["Luke Skywalker", "Darth Vader", "Yoda", "Princess Leia", "Han Solo", "Chewbacca", "R2-D2", "C-3PO", "Obi-Wan Kenobi", "Anakin Skywalker", "Emperor Palpatine", "Rey", "Kylo Ren", "Mace Windu", "Boba Fett"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Things at a Nigerian wedding",
+      "answers": ["Aso ebi", "Jollof rice", "MC", "Owambe vibes", "Small chops", "Photographer", "DJ", "Spraying money", "Traditional drummer", "Gele", "Aso oke", "Party favour", "Dance floor", "Agbada", "Native attire"],
+      "tags": ["naija"]
+    },
+    {
+      "category": "Things in a Nigerian market",
+      "answers": ["Tomatoes", "Peppers", "Onions", "Yam", "Plantain", "Market women", "Wheelbarrow boy", "Bargaining", "Naira notes", "Fish", "Beef", "Palm oil", "Polythene bag", "Basket", "Garri"],
+      "tags": ["naija"]
+    },
+    {
+      "category": "Pidgin words & phrases",
+      "answers": ["Wahala", "Abeg", "Oga", "Sabi", "Chop", "Wetin", "Naija", "Jara", "Comot", "Padi", "Sharp sharp", "Gist", "Gbege", "How far", "Japa"],
+      "tags": ["naija"]
+    },
+    {
+      "category": "US states",
+      "answers": ["California", "Texas", "Florida", "New York", "Illinois", "Pennsylvania", "Ohio", "Georgia", "North Carolina", "Michigan", "New Jersey", "Virginia", "Washington", "Arizona", "Massachusetts"],
+      "tags": ["world"]
+    },
+    {
+      "category": "European Union countries",
+      "answers": ["France", "Germany", "Spain", "Italy", "Portugal", "Netherlands", "Belgium", "Poland", "Sweden", "Denmark", "Ireland", "Austria", "Greece", "Finland", "Croatia"],
+      "tags": ["world"]
+    },
+    {
+      "category": "South American countries",
+      "answers": ["Argentina", "Bolivia", "Brazil", "Chile", "Colombia", "Ecuador", "Guyana", "Paraguay", "Peru", "Suriname", "Uruguay", "Venezuela"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Periodic table elements",
+      "answers": ["Hydrogen", "Helium", "Carbon", "Nitrogen", "Oxygen", "Sodium", "Magnesium", "Aluminium", "Silicon", "Phosphorus", "Sulfur", "Chlorine", "Calcium", "Iron", "Gold"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Books of the Bible",
+      "answers": ["Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy", "Joshua", "Judges", "Ruth", "Samuel", "Kings", "Chronicles", "Psalms", "Proverbs", "Matthew", "Revelation"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Nigerian heads of state",
+      "answers": ["Nnamdi Azikiwe", "Johnson Aguiyi-Ironsi", "Yakubu Gowon", "Murtala Muhammed", "Olusegun Obasanjo", "Shehu Shagari", "Muhammadu Buhari", "Ibrahim Babangida", "Ernest Shonekan", "Sani Abacha", "Abdulsalami Abubakar", "Umaru Musa Yar'Adua", "Goodluck Jonathan", "Bola Tinubu"],
+      "tags": ["naija"]
+    },
+    {
+      "category": "Nigerian universities",
+      "answers": ["University of Lagos", "University of Ibadan", "Obafemi Awolowo University", "Ahmadu Bello University", "University of Nigeria", "University of Benin", "University of Ilorin", "Lagos State University", "Covenant University", "Babcock University", "Bayero University Kano", "University of Port Harcourt", "Federal University of Technology Akure", "Nnamdi Azikiwe University", "Afe Babalola University"],
+      "tags": ["naija"]
+    },
+    {
+      "category": "Capital cities of African countries",
+      "answers": ["Abuja", "Accra", "Cairo", "Nairobi", "Addis Ababa", "Pretoria", "Cape Town", "Rabat", "Dakar", "Kigali", "Kampala", "Dodoma", "Harare", "Lusaka", "Yaounde"],
+      "tags": ["world"]
+    },
+    {
+      "category": "World currencies",
+      "answers": ["Naira", "US dollar", "Euro", "Pound sterling", "Japanese yen", "Chinese yuan", "Swiss franc", "Canadian dollar", "Australian dollar", "Indian rupee", "South African rand", "Ghanaian cedi", "Kenyan shilling", "Brazilian real", "Mexican peso"],
+      "tags": ["world"]
+    },
+    {
+      "category": "FIFA World Cup host countries",
+      "answers": ["Italy", "France", "Brazil", "Switzerland", "Sweden", "Chile", "England", "Mexico", "Germany", "Argentina", "Spain", "United States", "Japan", "South Korea", "South Africa", "Russia", "Qatar", "Canada", "Uruguay"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Fast food restaurant chains",
+      "answers": ["McDonald's", "KFC", "Burger King", "Subway", "Pizza Hut", "Domino's", "Starbucks", "Taco Bell", "Wendy's", "Popeyes", "Five Guys", "Nando's"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Car brands",
+      "answers": ["Toyota", "Honda", "Ford", "Chevrolet", "Mercedes-Benz", "BMW", "Audi", "Volkswagen", "Nissan", "Hyundai", "Kia", "Tesla", "Ferrari", "Porsche", "Lexus"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Popular social media platforms",
+      "answers": ["Facebook", "Instagram", "TikTok", "YouTube", "WhatsApp", "X", "Snapchat", "LinkedIn", "Reddit", "Pinterest", "Telegram", "Discord", "Twitch", "Threads", "WeChat"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Famous Abuja Landmarks",
+      "answers": ["Aso Rock", "National Mosque", "National Cathedral", "Millennium Park", "Zuma Rock", "Jabi Lake", "Chida Hotel", "Dunes Center", "Aso Villa", "Transcorp Hilton Abuja", "Nigerian National Museum Abuja", "Eagle Square"],
+      "tags": ["naija"]
+    },
+    {
+      "category": "Things in a Bathroom",
+      "answers": ["Toothbrush", "Toothpaste", "Soap", "Towel", "Mirror", "Sink", "Toilet", "Shower", "Shampoo", "Sponge", "Toilet paper", "Bucket", "Comb", "Razor"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Animals You See at a Zoo",
+      "answers": ["Lion", "Elephant", "Giraffe", "Monkey", "Zebra", "Tiger", "Snake", "Crocodile", "Hippo", "Gorilla", "Ostrich", "Camel", "Peacock", "Tortoise"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Fruits",
+      "answers": ["Mango", "Banana", "Orange", "Pineapple", "Apple", "Watermelon", "Pawpaw", "Grape", "Strawberry", "Guava", "Coconut", "Pear", "Cherry", "Kiwi", "Soursop"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Things That Fly",
+      "answers": ["Aeroplane", "Bird", "Helicopter", "Kite", "Balloon", "Drone", "Bee", "Butterfly", "Bat", "Rocket", "Mosquito", "Housefly", "Frisbee", "Hot air balloon"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Parts of the Body",
+      "answers": ["Head", "Hand", "Leg", "Eye", "Nose", "Mouth", "Ear", "Arm", "Knee", "Elbow", "Shoulder", "Neck", "Stomach", "Back", "Finger"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Jobs and Professions",
+      "answers": ["Doctor", "Teacher", "Lawyer", "Engineer", "Nurse", "Pilot", "Chef", "Police officer", "Banker", "Accountant", "Farmer", "Driver", "Architect", "Tailor", "Barber"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Sports Played With a Ball",
+      "answers": ["Football", "Basketball", "Volleyball", "Tennis", "Table tennis", "Golf", "Cricket", "Rugby", "Baseball", "Handball", "Netball", "Snooker", "Bowling", "Polo"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Musical Instruments",
+      "answers": ["Piano", "Guitar", "Drums", "Violin", "Flute", "Trumpet", "Saxophone", "Talking drum", "Shekere", "Harmonica", "Cello", "Harp", "Xylophone", "Tambourine"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Countries in Asia",
+      "answers": ["China", "Japan", "India", "South Korea", "Thailand", "Indonesia", "Vietnam", "Malaysia", "Philippines", "Pakistan", "Saudi Arabia", "Singapore", "Bangladesh", "Nepal", "Sri Lanka"],
+      "tags": ["world"]
+    },
+    {
+      "category": "World Capital Cities",
+      "answers": ["London", "Paris", "Washington, D.C.", "Abuja", "Tokyo", "Beijing", "Berlin", "Rome", "Madrid", "Moscow", "Ottawa", "Cairo", "Canberra", "New Delhi", "Brasília"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Famous Landmarks Around the World",
+      "answers": ["Eiffel Tower", "Statue of Liberty", "Great Wall of China", "Pyramids of Giza", "Big Ben", "Taj Mahal", "Colosseum", "Leaning Tower of Pisa", "Burj Khalifa", "Christ the Redeemer", "Stonehenge", "Machu Picchu", "Sydney Opera House", "Mount Rushmore"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Famous Scientists and Inventors",
+      "answers": ["Albert Einstein", "Isaac Newton", "Marie Curie", "Thomas Edison", "Nikola Tesla", "Galileo", "Charles Darwin", "Stephen Hawking", "Alexander Graham Bell", "Wright Brothers", "Leonardo da Vinci", "Louis Pasteur", "Ada Lovelace", "Philip Emeagwali"],
+      "tags": ["world"]
+    },
+    {
+      "category": "World Leaders Past and Present",
+      "answers": ["Nelson Mandela", "Barack Obama", "Donald Trump", "Vladimir Putin", "Queen Elizabeth II", "Winston Churchill", "Abraham Lincoln", "Mahatma Gandhi", "Kwame Nkrumah", "Xi Jinping", "Angela Merkel", "Joe Biden", "Julius Caesar", "Napoleon"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Famous Footballers",
+      "answers": ["Lionel Messi", "Cristiano Ronaldo", "Pelé", "Diego Maradona", "Kylian Mbappé", "Neymar", "Mohamed Salah", "Jay-Jay Okocha", "Nwankwo Kanu", "Didier Drogba", "Samuel Eto’o", "Victor Osimhen", "Erling Haaland", "Zinedine Zidane", "Ronaldinho"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Tech Companies",
+      "answers": ["Apple", "Google", "Microsoft", "Samsung", "Amazon", "Meta", "Sony", "Nvidia", "Intel", "IBM", "Huawei", "Nokia", "Netflix", "Tecno", "Infinix"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Cartoon Characters Everyone Knows",
+      "answers": ["Mickey Mouse", "Tom", "Jerry", "SpongeBob", "Bugs Bunny", "Scooby-Doo", "Homer Simpson", "Donald Duck", "Shrek", "Popeye", "Dora", "Pink Panther", "Peppa Pig", "Ben 10"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Things You Take When You Travel",
+      "answers": ["Passport", "Suitcase", "Ticket", "Phone charger", "Clothes", "Toothbrush", "Money", "Visa", "Camera", "Headphones", "Shoes", "Medicine", "Sunglasses", "Power bank"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Red Things",
+      "answers": ["Blood", "Tomato", "Fire engine", "Stop sign", "Apple", "Strawberry", "Pepper", "Rose", "Ketchup", "Heart", "Lipstick", "Ladybird", "Red carpet", "Palm oil"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Things in the Sky",
+      "answers": ["Sun", "Moon", "Stars", "Clouds", "Aeroplane", "Bird", "Rainbow", "Kite", "Helicopter", "Lightning", "Planets", "Satellite", "Comet", "Drone"],
+      "tags": ["world"]
+    },
+    {
+      "category": "Ice Cream Flavours",
+      "answers": ["Vanilla", "Chocolate", "Strawberry", "Cookies and cream", "Mint", "Caramel", "Mango", "Coffee", "Pistachio", "Banana", "Coconut", "Bubblegum", "Butter pecan", "Rum and raisin"],
+      "tags": ["world"]
+    }
+  ]
+}
