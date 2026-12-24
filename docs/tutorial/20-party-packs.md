@@ -36,4 +36,4 @@ Tests that count shipped items or list variants now expect the new numbers. A ga
 
 `pnpm validate-content && pnpm test`, then run the app and open Browse: six new cards.
 
-**Worth knowing:** the app loads every pack up front, so the main bundle grew from about 227 KB to 251 KB gzipped. Loading packs only when a game is opened would be the fix if it keeps growing.
+**Worth knowing:** the app loads every pack up front, so the main bundle grew from about 227 KB to 257 KB gzipped. Loading packs only when a game is opened would be the fix if it keeps growing.
