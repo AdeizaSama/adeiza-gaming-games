@@ -39,7 +39,7 @@ describe('card pictures', () => {
       games,
     )
     expect(problems).toEqual([
-      "../../games/charades/images/naija.webp: name it game, or after one of Charades's variants: animation, naija-back-to-school",
+      "../../games/charades/images/naija.webp: name it game, or after one of Charades's variants: animation, fantasy, halloween, music, naija-back-to-school",
       "../../games/chess/images/game.webp: not in a game's images folder",
       '../../games/charades/images/game.png: charades already has a picture called game',
     ])

@@ -972,9 +972,9 @@ Each is a game passed to `teamTurns` with one mistake, and must be a type error 
 
 | # | Test | Feature | Input | Expected output | Why |
 |---|---|---|---|---|---|
-| 515 | lists every variant at /games, with a filter of the categories they use | Browse | Start at `/games` | The heading; All and the seven categories, in the list's order, All pressed; the twelve variants, the first linking to `/charades/animation` with "Charades · 2–20 players" | Every way to play in one place; only filters that show something. |
-| 516 | filters by category, and a setup's back link returns to the same filter | Filter, back link | Tap Back to School; open Back to School Trivia; tap Games; tap All | Three variants; the setup's Games link to `/games?category=school`; Back to School still pressed with three; then all twelve | The filter lives in the address, so coming back from a setup doesn't lose it. |
-| 517 | shows every game for a category it doesn't offer | Filter | Start at `/games?category=chess` | All pressed; twelve variants | An old or mistyped link still shows the games. |
+| 515 | lists every variant at /games, with a filter of the categories they use | Browse | Start at `/games` | The heading; All and the seven categories, in the list's order, All pressed; the eighteen variants, the first linking to `/charades/animation` with "Charades · 2–20 players" | Every way to play in one place; only filters that show something. |
+| 516 | filters by category, and a setup's back link returns to the same filter | Filter, back link | Tap Back to School; open Back to School Trivia; tap Games; tap All | Three variants; the setup's Games link to `/games?category=school`; Back to School still pressed with three; then all eighteen | The filter lives in the address, so coming back from a setup doesn't lose it. |
+| 517 | shows every game for a category it doesn't offer | Filter | Start at `/games?category=chess` | All pressed; eighteen variants | An old or mistyped link still shows the games. |
 | 518 | sends a setup opened by its address back to Browse for a variant, Custom game for a game, unless the card said where | `backLink` | No state for a variant; none for a game; other state; a link off the site; a card's link home | `/games` "Games"; `/custom` "Custom game"; the same; `/games`; `/` "Home" | Navigation state can be anything: only a link inside the app is followed. |
 
 ## Custom game

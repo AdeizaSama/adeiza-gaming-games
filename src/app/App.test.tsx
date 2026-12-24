@@ -76,7 +76,7 @@ describe('App', () => {
     await user.click(nameTen)
     expect(screen.getByRole('heading', { level: 1, name: 'Name Ten' })).toBeDefined()
     expect(screen.getByRole('group', { name: 'Answers on the board' })).toBeDefined()
-    expect(screen.getByText('125 items to play')).toBeDefined() // every pack, the animation one included
+    expect(screen.getByText('248 items to play')).toBeDefined() // every pack
   })
 
   it('lists Trivia Night too, with its own icon and setup', async () => {
